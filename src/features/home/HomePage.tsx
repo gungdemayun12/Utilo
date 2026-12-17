@@ -1,0 +1,569 @@
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Check,
+  Minus,
+  ShieldCheck,
+} from "lucide-react";
+import { Link } from "react-router-dom";
+import { Faq } from "../../components/tools/Faq";
+import { getHomeFaq } from "../../content/toolCopy";
+import { getTools, type ToolDefinition } from "../../content/tools";
+import { getRouteSeo } from "../../content/seo";
+import { useLocale } from "../../contexts/LocaleContext";
+import { formatBytes, formatPercent, reductionPercent } from "../../lib/format/bytes";
+import { faqSchema, websiteSchema } from "../../lib/seo/schema";
+import { Seo } from "../../lib/seo/Seo";
+
+const SAMPLE_BEFORE = 2.4 * 1024 * 1024;
+const SAMPLE_AFTER = 480 * 1024;
+const SAMPLE_REDUCTION = reductionPercent(SAMPLE_BEFORE, SAMPLE_AFTER);
+
+const BUTTON_BASE =
+  "inline-flex min-h-13 items-center justify-center gap-2 rounded-control px-5 text-[15px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500";
+
+function ToolCard({ tool }: { tool: ToolDefinition }) {
+  const Icon = tool.icon;
+
+  return (
+    <Link
+      to={tool.route}
+      className="group flex min-h-[132px] flex-col justify-between rounded-panel border border-paper-300 bg-surface p-4 transition-colors duration-150 hover:border-accent-500 hover:bg-accent-50/30"
+    >
+      <div className="flex items-start justify-between gap-3">
+        <span className="flex h-10 w-10 items-center justify-center rounded-[6px] border border-paper-200 bg-paper-50">
+          <Icon className="h-[18px] w-[18px] text-paper-700" aria-hidden="true" />
+        </span>
+        <ArrowUpRight
+          className="h-4 w-4 text-paper-400 transition-colors duration-150 group-hover:text-accent-600"
+          aria-hidden="true"
+        />
+      </div>
+      <div className="mt-4">
+        <h3 className="text-[15px] font-medium leading-snug text-paper-900">
+          {tool.name}
+        </h3>
+        <p className="mt-1 text-xs leading-relaxed text-paper-600">
+          {tool.description}
+        </p>
+      </div>
+    </Link>
+  );
+}
+
+function ToolGroup({
+  title,
+  count,
+  description,
+  tools,
+  subtitle,
+}: {
+  title: string;
+  count: number;
+  description: string;
+  tools: ToolDefinition[];
+  subtitle?: string;
+}) {
+  const { t } = useLocale();
+
+  return (
+    <div>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-paper-200 pb-2">
+        <h3 className="font-display text-[22px] leading-none tracking-tight text-paper-900">
+          {title}
+        </h3>
+        <p className="num text-[11px] tracking-wide text-paper-500">
+          {t(`${count} alat`, `${count} tools`)}
+        </p>
+      </div>
+      {subtitle ? (
+        <p className="num mt-2 text-[11px] tracking-wide text-paper-500">{subtitle}</p>
+      ) : null}
+      <p className="mt-2 max-w-[60ch] text-xs leading-relaxed text-paper-600">
+        {description}
+      </p>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+        {tools.map((tool) => (
+          <ToolCard key={tool.id} tool={tool} />
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const PDF_EDIT_IDS = new Set([
+  "merge-pdf",
+  "split-pdf",
+  "rotate-pdf",
+  "delete-pages",
+  "reorder-pages",
+  "crop-pdf",
+  "page-numbers",
+  "watermark-pdf",
+  "sign-pdf",
+  "redact-pdf",
+  "lock-pdf",
+  "unlock-pdf",
+  "flatten-pdf",
+  "metadata-pdf",
+  "compare-pdf",
+]);
+
+const PDF_CONVERT_IDS = new Set([
+  "pdf-to-jpg",
+  "pdf-to-png",
+  "pdf-to-text",
+  "pdf-to-word",
+  "grayscale-pdf",
+  "images-to-pdf",
+  "text-to-pdf",
+]);
+
+export function HomePage() {
+  const { locale, t } = useLocale();
+  const tools = getTools(locale);
+  const homeFaq = getHomeFaq(locale);
+  const seo = getRouteSeo(locale).home;
+
+  const featured = tools[0];
+  const FeaturedIcon = featured.icon;
+  const pdfEditTools = tools.filter(
+    (tool) => tool.id !== featured.id && PDF_EDIT_IDS.has(tool.id),
+  );
+  const pdfConvertTools = tools.filter((tool) => PDF_CONVERT_IDS.has(tool.id));
+  const imageTools = tools.filter((tool) => tool.category === "image");
+  const documentTools = tools.filter((tool) => tool.category === "document");
+  const utilityTools = tools.filter((tool) => tool.category === "utility");
+
+  const capabilities =
+    locale === "en"
+      ? [
+          "Compress, merge, split, rotate, delete, and reorder PDF pages",
+          "Crop margins, add page numbers, watermarks, and signatures",
+          "Redact sensitive areas and flatten form fields",
+          "Compare two PDF versions and manage PDF metadata",
+          "Convert PDF pages to JPG or PNG, or PDF to grayscale",
+          "Extract PDF text, convert PDF to Word (.docx), and turn text or TXT into a PDF",
+          "Images to PDF, compress, convert, rotate, resize, crop",
+          "Resume builder with tidy templates and PDF output",
+          "Invoice maker with four layouts and PDF output",
+          "Digital signature PNG from drawing, text, or a photo",
+          "ID photos (2x3, 3x4, 4x6) and QR codes",
+          "Password, hash, JSON, Base64/URL/JWT utilities",
+          "Word counter, case converter, and Lorem Ipsum generator",
+          "Unit, percentage, timestamp, and color converters",
+        ]
+      : [
+          "Kompres, gabung, pisah, putar, hapus, dan susun halaman PDF",
+          "Pangkas margin, nomor halaman, watermark, dan tanda tangan",
+          "Sensor area sensitif dan ratakan isian formulir",
+          "Bandingkan dua versi PDF dan kelola metadata",
+          "Ubah PDF jadi JPG atau PNG, atau jadikan hitam putih",
+          "Ambil teks dari PDF, ubah PDF ke Word (.docx), dan ubah teks atau TXT jadi PDF",
+          "Gambar ke PDF, kompres, konversi, putar, ubah ukuran, pangkas",
+          "Pembuat CV dengan template rapi dan hasil PDF",
+          "Pembuat invoice dengan empat tata letak dan hasil PDF",
+          "Tanda tangan digital PNG dari coretan, teks, atau foto",
+          "Pas foto 2x3, 3x4, 4x6 dan QR code",
+          "Password, hash, JSON, dan Base64/URL/JWT",
+          "Hitung kata, ubah kapital, dan generator Lorem Ipsum",
+          "Konversi satuan, persen, timestamp, dan warna",
+        ];
+
+  const notSupported =
+    locale === "en"
+      ? [
+          "Pixel-exact Office document conversions.",
+          "Removing a PDF password without knowing the password.",
+          "Cloud sync and cross-device file history.",
+        ]
+      : [
+          "Konversi Office dengan layout yang tetap presisi.",
+          "Menghapus password PDF tanpa mengetahui passwordnya.",
+          "Sinkronisasi cloud dan riwayat lintas perangkat.",
+        ];
+
+  return (
+    <>
+      <Seo
+        {...seo}
+        schema={[websiteSchema(locale), faqSchema(homeFaq)]}
+      />
+
+      <section className="container-page pb-10 pt-10 md:pb-14 md:pt-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16">
+          <div className="max-w-[640px]">
+            <p className="rule-label max-w-[320px]">
+              {t("Alat dokumen untuk kerja harian", "Document tools for everyday work")}
+            </p>
+
+            <h1 className="mt-5 font-display text-[46px] leading-[0.98] tracking-[-0.02em] text-paper-900 sm:text-[62px] lg:text-[70px]">
+              {t("PDF dan gambar,", "PDFs and images,")}{" "}
+              <span className="block text-accent-600">
+                {t("selesai tanpa ribet.", "done without friction.")}
+              </span>
+            </h1>
+
+            <p className="mt-6 max-w-[54ch] text-[16px] leading-relaxed text-paper-700 md:text-[17px]">
+              {t(
+                "Kompres, gabung, putar, dan ubah dokumen dalam satu tempat. Gratis dan tanpa akun, dengan hasil yang rapi.",
+                "Compress, merge, rotate, and convert documents in one place. Free and accountless, with polished results.",
+              )}
+            </p>
+
+            <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <Link
+                to="/kompres-pdf"
+                className={`${BUTTON_BASE} bg-accent-solid text-white hover:bg-accent-solid-hover active:bg-accent-solid-active`}
+              >
+                {t("Mulai kompres PDF", "Start compressing PDF")}
+                <ArrowRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+              <Link
+                to="/#alat"
+                className={`${BUTTON_BASE} border border-paper-500 bg-surface text-paper-900 hover:bg-paper-100 active:bg-paper-200`}
+              >
+                {t("Lihat semua alat", "Browse all tools")}
+              </Link>
+            </div>
+
+            <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-paper-600">
+              <ShieldCheck
+                className="mt-0.5 h-4 w-4 shrink-0 text-accent-600"
+                aria-hidden="true"
+              />
+              {t(
+                "Tanpa akun, tanpa cap di dokumen, dan hasil tidak disimpan setelah sesi selesai.",
+                "No account, no in-document stamp, and outputs are not stored after the session ends.",
+              )}
+            </p>
+          </div>
+
+          <figure className="relative mx-auto w-full max-w-[400px] lg:mx-0">
+            <div aria-hidden="true" className="relative h-[360px] sm:h-[380px]">
+              <div className="absolute inset-x-10 top-6 h-[300px] rotate-[3deg] rounded-[12px] border border-paper-300 bg-paper-200/80" />
+              <div className="absolute inset-x-6 top-10 h-[300px] rotate-[-1.5deg] rounded-[12px] border border-paper-300 bg-paper-100" />
+
+              <div className="absolute inset-x-2 top-14 rotate-[-0.5deg] rounded-[12px] border border-paper-300 bg-surface p-4 shadow-card sm:p-5">
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0">
+                    <p className="truncate text-[13px] font-medium text-paper-900">
+                      {t("Laporan.pdf", "Report.pdf")}
+                    </p>
+                    <p className="num mt-0.5 text-[10px] text-paper-500">
+                      {t("PDF / 12 halaman", "PDF / 12 pages")}
+                    </p>
+                  </div>
+                  <span className="num shrink-0 rounded-[3px] border border-paper-200 bg-paper-50 px-1.5 py-0.5 text-[9px] text-paper-600">
+                    {formatBytes(SAMPLE_BEFORE)}
+                  </span>
+                </div>
+
+                <div className="mt-4 h-px bg-paper-200" />
+
+                <div className="mt-4 space-y-2.5">
+                  <div className="h-1.5 w-full rounded-full bg-paper-200" />
+                  <div className="h-1.5 w-[92%] rounded-full bg-paper-200" />
+                  <div className="h-1.5 w-[76%] rounded-full bg-paper-200" />
+                </div>
+
+                <div className="mt-5 rounded-[6px] border border-paper-200 bg-paper-50 px-3 py-2.5">
+                  <div className="flex items-baseline justify-between gap-3">
+                    <span className="text-[10px] text-paper-600">
+                      {t("Sebelum", "Before")}
+                    </span>
+                    <span className="num text-[10px] text-paper-800">
+                      {formatBytes(SAMPLE_BEFORE)}
+                    </span>
+                  </div>
+                  <div className="mt-2 h-1 overflow-hidden rounded-full bg-paper-200">
+                    <div
+                      className="h-full rounded-full bg-accent-500"
+                      style={{ width: `${Math.max(6, 100 - SAMPLE_REDUCTION)}%` }}
+                    />
+                  </div>
+                  <div className="mt-2 flex items-baseline justify-between gap-3">
+                    <span className="text-[10px] text-paper-600">
+                      {t("Sesudah", "After")}
+                    </span>
+                    <span className="num text-[10px] font-medium text-paper-900">
+                      {formatBytes(SAMPLE_AFTER)}
+                    </span>
+                  </div>
+                  <p className="num mt-1.5 text-right text-[10px] text-accent-700">
+                    {t(
+                      `${formatPercent(SAMPLE_REDUCTION)} lebih kecil`,
+                      `${formatPercent(SAMPLE_REDUCTION)} smaller`,
+                    )}
+                  </p>
+                </div>
+              </div>
+
+              <div className="absolute -bottom-1 right-1 rotate-[-8deg] rounded-[3px] border-[3px] border-double border-accent-600/70 px-3 py-1.5 text-center text-accent-700">
+                <p className="font-mono text-[8px] leading-[1.4] tracking-[0.16em]">
+                  {t("HASIL BERSIH", "CLEAN OUTPUT")}
+                </p>
+                <p className="font-mono text-[8px] leading-[1.4] tracking-[0.16em]">
+                  {t("TANPA CAP DI ISI", "NO STAMP IN CONTENT")}
+                </p>
+              </div>
+            </div>
+
+            <figcaption className="mt-4 text-center text-[11px] leading-relaxed text-paper-500 lg:text-left">
+              {t(
+                "Contoh hasil kompres. Bukan data pengguna dan bukan statistik.",
+                "Sample compression preview. Not user data and not a usage claim.",
+              )}
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section className="border-y border-paper-200 bg-surface/70">
+        <div className="container-page flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
+          <p className="flex items-start gap-2 text-sm text-paper-700">
+            <ShieldCheck
+              className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+              aria-hidden="true"
+            />
+            {t(
+              `${tools.length} alat untuk PDF, gambar, dan utilitas. Tanpa biaya tersembunyi.`,
+              `${tools.length} tools for PDFs, images, and utilities. No hidden fees.`,
+            )}
+          </p>
+          <Link
+            to="/privasi"
+            className="link-quiet inline-flex min-h-9 items-center text-sm"
+          >
+            {t("Cara kami menjaga file", "How we handle files")}
+          </Link>
+        </div>
+      </section>
+
+      <section id="alat" className="container-page pt-14 md:pt-20">
+        <div className="flex flex-col gap-4 border-b border-paper-300 pb-4 md:flex-row md:items-end md:justify-between">
+          <div>
+            <p className="kicker">{t("01 / Alat", "01 / Tools")}</p>
+            <h2 className="mt-2 font-display text-[34px] leading-none tracking-tight text-paper-900 md:text-[42px]">
+              {t("Pilih alat.", "Pick a tool.")}
+            </h2>
+          </div>
+          <p className="max-w-[380px] text-sm leading-relaxed text-paper-600">
+            {t(
+              `${tools.length} alat untuk dokumen, gambar, dan utilitas. Semua alat gratis dan tanpa akun.`,
+              `${tools.length} tools for documents, images, and utilities. Every tool is free and requires no account.`,
+            )}
+          </p>
+        </div>
+
+        <Link
+          to={featured.route}
+          className="group mt-6 grid gap-6 rounded-panel border border-paper-300 bg-surface p-5 shadow-card transition-colors duration-150 hover:border-accent-500 hover:bg-accent-50/20 sm:p-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12"
+        >
+          <div>
+            <div className="flex items-center justify-between gap-3">
+              <span className="num text-[11px] tracking-wide text-paper-500">
+                {t("01 / Alat utama", "01 / Primary tool")}
+              </span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-[6px] border border-paper-200 bg-paper-50">
+                <FeaturedIcon
+                  className="h-[18px] w-[18px] text-paper-700"
+                  aria-hidden="true"
+                />
+              </span>
+            </div>
+
+            <h3 className="mt-8 font-display text-[38px] leading-none tracking-tight text-paper-900 md:text-[44px]">
+              {featured.name}
+            </h3>
+            <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-paper-700">
+              {featured.detail}
+            </p>
+
+            <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent-700">
+              {t("Buka alat", "Open tool")}
+              <ArrowRight
+                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
+                aria-hidden="true"
+              />
+            </span>
+          </div>
+
+          <div className="rounded-card border border-paper-200 bg-paper-50 p-4">
+            <div className="flex items-baseline justify-between gap-3">
+              <span className="num text-[10px] text-paper-600">
+                {formatBytes(SAMPLE_BEFORE)}
+              </span>
+              <span className="num text-[10px] text-accent-700">
+                {formatBytes(SAMPLE_AFTER)}
+              </span>
+            </div>
+            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-paper-200">
+              <div
+                className="h-full rounded-full bg-accent-500"
+                style={{ width: `${Math.max(6, 100 - SAMPLE_REDUCTION)}%` }}
+              />
+            </div>
+            <p className="mt-3 text-[11px] leading-relaxed text-paper-500">
+              {t(
+                "Contoh hasil. Angka sebenarnya tergantung isi PDF dan target yang kamu pilih.",
+                "Sample result. Actual size depends on your PDF contents and chosen target.",
+              )}
+            </p>
+          </div>
+        </Link>
+
+        <div className="mt-10 space-y-10 md:mt-12 md:space-y-12">
+          <ToolGroup
+            title="PDF"
+            count={pdfEditTools.length + pdfConvertTools.length + 1}
+            description={t(
+              "Dari mengecilkan berkas lamaran sampai merapikan halaman hasil scan.",
+              "From shrinking application packets to tidying scanned pages.",
+            )}
+            tools={pdfEditTools}
+            subtitle={t("Ubah dan sunting", "Edit and organize")}
+          />
+          <ToolGroup
+            title={t("Konversi PDF", "PDF conversion")}
+            count={pdfConvertTools.length}
+            description={t(
+              "Ubah isi PDF ke format lain, atau sebaliknya.",
+              "Move PDF content into other formats, or back again.",
+            )}
+            tools={pdfConvertTools}
+          />
+          <ToolGroup
+            title={t("Gambar", "Images")}
+            count={imageTools.length}
+            description={t(
+              "Untuk foto formulir, katalog, dan kebutuhan cetak.",
+              "For form photos, catalogs, and print-ready files.",
+            )}
+            tools={imageTools}
+          />
+          <ToolGroup
+            title={t("Karier & dokumen", "Career & documents")}
+            count={documentTools.length}
+            description={t(
+              "Susun CV dan tanda tangan digital tanpa mengatur tata letak dari nol.",
+              "Build a resume and a digital signature without laying anything out from scratch.",
+            )}
+            tools={documentTools}
+          />
+          <ToolGroup
+            title={t("Utilitas", "Utilities")}
+            count={utilityTools.length}
+            description={t(
+              "Alat serba guna untuk teks, angka, kode, dan konversi.",
+              "General-purpose tools for text, numbers, code, and conversions.",
+            )}
+            tools={utilityTools}
+          />
+        </div>
+      </section>
+
+      <section className="mt-14 border-y border-paper-200 bg-paper-100 md:mt-20">
+        <div className="container-page grid gap-8 py-12 md:grid-cols-[0.85fr_1.15fr] md:gap-16 md:py-16">
+          <div>
+            <p className="kicker">{t("02 / Batas", "02 / Limits")}</p>
+            <h2 className="mt-2 font-display text-[34px] leading-none tracking-tight text-paper-900 md:text-[42px]">
+              {t("Batas yang jelas.", "Clear limits.")}
+            </h2>
+            <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-paper-700">
+              {t(
+                "Yang tidak ada di sini bukan karena lupa. Fitur yang butuh mesin konversi berat belum masuk. Lebih baik jujur soal batas daripada menawarkan tombol yang tidak bekerja.",
+                "What is missing here is intentional. Features requiring heavy server conversion engines are left out. Being upfront about limits beats offering broken buttons.",
+              )}
+            </p>
+          </div>
+
+          <div className="grid gap-6 sm:grid-cols-2">
+            <div>
+              <h3 className="text-sm font-medium text-paper-900">
+                {t("Sudah tersedia", "Available now")}
+              </h3>
+              <ul className="mt-3 space-y-2">
+                {capabilities.map((item) => (
+                  <li key={item} className="flex gap-2.5">
+                    <Check
+                      className="mt-0.5 h-4 w-4 shrink-0 text-accent-600"
+                      aria-hidden="true"
+                    />
+                    <span className="text-sm leading-relaxed text-paper-700">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="text-sm font-medium text-paper-900">
+                {t("Belum didukung", "Not supported")}
+              </h3>
+              <ul className="mt-3 space-y-2">
+                {notSupported.map((item) => (
+                  <li key={item} className="flex gap-2.5">
+                    <Minus
+                      className="mt-0.5 h-4 w-4 shrink-0 text-paper-500"
+                      aria-hidden="true"
+                    />
+                    <span className="text-sm leading-relaxed text-paper-600">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-4 text-xs leading-relaxed text-paper-600">
+                {t(
+                  "PDF terkunci perlu dibuka di aplikasi lain sebelum diproses di Utilo.",
+                  "Locked PDFs must be unlocked in another app before processing in Utilo.",
+                )}
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="container-page py-14 md:py-20">
+        <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
+          <div>
+            <p className="kicker">{t("03 / Tanya", "03 / FAQ")}</p>
+            <p className="mt-3 font-display text-[30px] leading-[1.05] tracking-tight text-paper-900 md:text-[36px]">
+              {t(
+                "Jawaban singkat, tanpa syarat tersembunyi.",
+                "Short answers, with no hidden catches.",
+              )}
+            </p>
+            <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-paper-600">
+              {t(
+                "Jika masih ada yang mengganjal, mulai dari kebijakan privasi atau coba satu alat dengan file kecil.",
+                "If anything feels unclear, start with the privacy policy or test a tool with a small file.",
+              )}
+            </p>
+            <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
+              <Link
+                to="/privasi"
+                className="link-quiet inline-flex min-h-9 items-center text-sm"
+              >
+                {t("Baca kebijakan privasi", "Read privacy policy")}
+              </Link>
+              <Link
+                to="/kompres-pdf"
+                className="link-quiet inline-flex min-h-9 items-center text-sm"
+              >
+                {t("Mulai dengan Kompres PDF", "Start with Compress PDF")}
+              </Link>
+            </div>
+          </div>
+
+          <Faq
+            items={homeFaq}
+            title={t("Pertanyaan yang sering muncul", "Frequently asked questions")}
+          />
+        </div>
+      </section>
+    </>
+  );
+}

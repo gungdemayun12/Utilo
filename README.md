@@ -1,0 +1,156 @@
+# Utilo
+
+Alat PDF dan gambar untuk pekerjaan sehari-hari. Utilo kecilkan berkas lamaran, gabung lampiran, rapikan halaman hasil scan, siapkan pas foto, buat tanda tangan, susun CV, dan konversi format tanpa akun, tanpa biaya, dan tanpa watermark.
+
+Situs ini berupa aplikasi React yang dimuat sekali, lalu bekerja di tab yang sedang dipakai. File yang kamu pilih dibaca oleh halaman alat, tidak dikirim ke endpoint unggah, dan tidak disimpan setelah sesi selesai.
+
+Nama file hasil unduhan selalu ditandai akhiran `-utilo` sebelum ekstensi (mis. `laporan.pdf` menjadi `laporan-utilo.pdf`) supaya berkas yang pernah lewat Utilo mudah dikenali. Isi dokumen tetap bersih: tidak ada cap air, logo, atau tulisan Utilo di dalam halaman PDF.
+
+Antarmuka mendukung mode tema Terang, Gelap, dan mengikuti Sistem (dengan transisi View Transitions yang mematuhi `prefers-reduced-motion`), serta dukungan dwibahasa penuh Bahasa Indonesia (`id`) dan Bahasa Inggris (`en`).
+
+## Daftar alat
+
+### PDF: ubah dan sunting
+
+- **Kompres PDF** (`/kompres-pdf`): target 200 KB, 500 KB, 1 MB, 2 MB, atau ukuran kustom.
+- **Gabung PDF** (`/gabung-pdf`): satukan beberapa PDF dengan urutan yang bisa diatur.
+- **Pisah PDF** (`/pisah-pdf`): ambil rentang halaman, halaman tertentu, atau pecah per halaman.
+- **Putar PDF** (`/putar-pdf`): putar 90, 180, atau 270 derajat untuk semua atau sebagian halaman.
+- **Hapus Halaman** (`/hapus-halaman-pdf`): buang halaman lewat thumbnail atau rentang.
+- **Susun Halaman** (`/susun-halaman-pdf`): ubah urutan halaman lewat tombol naik, turun, atau balik urutan.
+- **Pangkas PDF** (`/pangkas-pdf`): potong margin atas, kanan, bawah, dan kiri dengan pratinjau area.
+- **Nomor Halaman** (`/nomor-halaman-pdf`): nomor otomatis dengan format, posisi, ukuran, dan nomor awal.
+- **Watermark PDF** (`/watermark-pdf`): watermark teks dengan ukuran, arah, dan transparansi.
+- **Tanda Tangan PDF** (`/tanda-tangan-pdf`): tempel gambar tanda tangan pada posisi dan ukuran pilihan.
+- **Sensor PDF** (`/sensor-pdf`): tutup area sensitif dengan blok hitam yang ikut tersimpan.
+- **Ratakan PDF** (`/ratakan-pdf`): jadikan isian formulir bagian dari halaman, opsional bersihkan anotasi dan transparansi.
+- **Metadata PDF** (`/metadata-pdf`): lihat, ubah, atau hapus judul, penulis, subjek, kata kunci, pembuat, dan produsen.
+- **Bandingkan PDF** (`/bandingkan-pdf`): bandingkan dua versi per halaman secara visual dan teks.
+
+### Konversi PDF
+
+- **PDF ke Teks** (`/pdf-ke-teks`): baca lapisan teks dan simpan sebagai TXT.
+- **PDF ke JPG** (`/pdf-ke-jpg`): render halaman jadi JPG pada 72, 150, atau 300 DPI.
+- **PDF ke PNG** (`/pdf-ke-png`): render halaman jadi PNG.
+- **PDF Hitam Putih** (`/pdf-hitam-putih`): ubah halaman jadi abu-abu atau hitam putih pada 150, 200, atau 300 DPI.
+- **Gambar ke PDF** (`/gambar-ke-pdf`): susun JPG, PNG, dan WebP ke halaman A4 atau F4.
+- **Teks ke PDF** (`/teks-ke-pdf`): ubah teks tempelan atau file TXT jadi PDF rapi (A4, F4, Letter).
+
+### Gambar
+
+- **Kompres Gambar** (`/kompres-gambar`): target ukuran, dimensi maksimum, dan format keluaran.
+- **Konversi Gambar** (`/konversi-gambar`): ubah JPG, PNG, dan WebP secara batch.
+- **Ubah Ukuran** (`/ubah-ukuran-gambar`): atur sisi terpanjang dengan rasio tetap.
+- **Putar Gambar** (`/putar-gambar`): putar 90, 180, atau 270 derajat dan balik horizontal/vertikal secara batch.
+- **Pangkas Gambar** (`/pangkas-gambar`): potong ke rasio 1:1, 16:9, atau bebas dengan zoom dan posisi.
+- **QR Code** (`/qr-code`): buat QR code dari tautan atau teks dengan pratinjau langsung, unduh PNG atau SVG.
+- **Pas Foto** (`/pas-foto`): potong ke 2x3, 3x4, atau 4x6 cm pada 300 DPI.
+- **Ganti Latar Foto** (`/ganti-latar`): hapus latar belakang otomatis, lalu ganti warna merah, biru, putih, atau kustom. Semua proses di perangkat, tanpa AI atau unggahan server.
+
+### Karier & dokumen
+
+- **Pembuat Tanda Tangan** (`/tanda-tangan`): gambar, ketik, atau unggah tanda tangan, lalu unduh PNG transparan.
+- **Pembuat CV** (`/buat-cv`): isi data diri, pengalaman, pendidikan, keahlian, bahasa, dan sertifikasi; pilih template, warna aksen, ukuran kertas, margin, kerapatan, serta ukuran huruf; hasilnya PDF siap kirim.
+
+## Stack
+
+- Vite 7, React 19, TypeScript strict
+- Tailwind CSS 4 dengan token warna dan font di `src/index.css`
+- React Router 7 dengan lazy route per alat
+- `pdfjs-dist` untuk membaca dan merender PDF
+- `pdf-lib` untuk menulis PDF baru
+- `jszip` untuk hasil batch
+- `qrcode` untuk membuat QR code PNG dan SVG
+- `lucide-react` untuk ikon
+- `@fontsource/*` untuk font kursif tanda tangan yang di-host sendiri
+- `vite-plugin-pwa` untuk manifest dan service worker
+
+## Menjalankan
+
+```bash
+npm install
+npm run dev        # server pengembangan
+npm run typecheck  # cek TypeScript
+npm run lint       # ESLint
+npm run build      # build produksi + PWA
+npm run preview    # cek hasil build
+```
+
+Build produksi menghasilkan `dist/`, `dist/sw.js`, dan precache Workbox. PWA hanya aktif pada hasil build, bukan server pengembangan.
+
+## Struktur
+
+```
+src/
+  components/
+    files/      Dropzone, FileList, thumbnail, size delta
+    layout/     Header, Footer, PageShell, skip link, PWA prompt
+    tools/      ToolPage, ToolWorkbench, ResultCard, progress, FAQ
+    ui/         Button, Field, Alert, Badge, ProgressBar
+  content/      definisi alat, terjemahan EN, copy, SEO, schema
+  contexts/     ThemeContext (Terang/Gelap/Sistem) dan LocaleContext (id/en)
+  features/     satu folder per alat dan halaman legal
+  hooks/        useJob, useFilePicker, usePdfThumbs, useResultReveal, useStoredState
+  lib/
+    errors/     katalog error dan pemetaan exception
+    files/      pembentukan source file
+    format/     byte, nama file, angka
+    fs/         unduhan, share, ZIP
+    i18n/       store bahasa aktif dan helper terjemahan non-React
+    image/      decode, encode, resize, putar, crop pas foto, avatar bulat, hapus latar (cutout.ts)
+    pdf/        pdfjs, pdf-lib, kompresi, susun/pangkas/edit halaman,
+                transparansi, ratakan, metadata, hitam putih, bandingkan,
+                teks ke PDF, mesin CV (resume)
+    seo/        metadata dan JSON-LD
+    signature/  render kanvas tanda tangan dan ekspor PNG
+    theme/      transisi tema View Transitions
+    validation/ batas perangkat, tipe file, rentang halaman
+```
+
+## Batas
+
+Batas mengikuti perangkat dan memori yang tersedia:
+
+- PDF: 100 MB dan 500 halaman di desktop, 50 MB dan 200 halaman di perangkat mobile.
+- Gambar: 25 MB per file, maksimal 50 file, total 200 MB per batch.
+- PDF terkunci kata sandi harus dibuka di aplikasi lain sebelum diproses.
+- PDF hasil scan tanpa lapisan teks tidak bisa diekstrak. Utilo tidak menjalankan OCR.
+- Kompresi memakai rasterisasi opsional. Mode teks mempertahankan teks tetapi pengurangan ukuran biasanya lebih kecil.
+- PDF Hitam Putih merender ulang halaman sebagai gambar, jadi lapisan teks ikut hilang pada hasil.
+- Perbandingan PDF memakai thumbnail beresolusi rendah untuk bagian visual; perubahan sangat kecil mungkin hanya terlihat di perbandingan teks.
+- Pembuat CV: maksimal 6 pengalaman, 4 pendidikan, 4 bahasa, dan 4 sertifikasi. Foto profil dipotong bulat dan diperkecil ke 480 px sebelum disimpan sebagai draf.
+- Ganti Latar Foto memakai algoritma piksel sendiri (kromatisitas Lab + flood fill dari tepi), bukan model AI, supaya tetap nol request dan jalan offline. Hasil paling rapi pada latar polos; latar ramai atau bertekstur bisa menyisakan tepi. Tidak ada kuas manual. Pas Foto tetap fokus ke crop dan resize saja.
+
+## Privasi
+
+Tidak ada endpoint unggah, analytics pihak ketiga, atau cookie pelacakan. Berkas yang kamu pilih dibaca langsung oleh halaman alat, dan hasilnya hanya ada di memori tab sampai kamu mengunduhnya.
+
+Beberapa data memang ditulis ke `localStorage` dengan awalan `utilo:`: preferensi seperti tema, bahasa, dan pilihan terakhir tiap alat; draf CV beserta foto profilnya; serta teks tanda tangan. Draf CV bisa dihapus lewat tombol Hapus draf di halaman Pembuat CV, dan seluruhnya bisa dihapus lewat pengaturan situs. Service worker hanya menyimpan aset aplikasi.
+
+Font kursif untuk Pembuat Tanda Tangan ikut dibundel bersama aplikasi (`@fontsource`), jadi halaman alat tidak memuat font, skrip, atau apa pun dari domain lain.
+
+Semua nama unduhan diberi akhiran `-utilo` sebelum ekstensi lewat `providerName()` di `src/lib/format/names.ts`. Penanda ini hanya menyentuh nama berkas, bukan isi berkas: halaman PDF, gambar, dan teks di dalamnya tetap bersih.
+
+Penjelasan lengkap ada di `/privasi` dan `/syarat`.
+
+## Deployment
+
+Konfigurasi `vercel.json` menangani rewrite SPA, redirect alias, dan header keamanan. Build command `npm run build`, output `dist`. Untuk domain lain, set `VITE_SITE_URL` agar metadata memakai alamat yang benar, lalu sesuaikan juga `public/sitemap.xml` dan `public/robots.txt` karena keduanya berkas statis.
+
+## Pengujian
+
+Skrip QA manual ada di `.screens/`:
+
+```bash
+node .screens/flows.mjs             # alur fungsional semua alat
+node .screens/a11y.mjs              # axe, keyboard, fokus rute, offline
+node .screens/check.mjs             # screenshot dan cek overflow 320-1440
+node .screens/verify-cv.mjs         # pemeriksaan khusus Pembuat CV
+node .screens/verify-signature.mjs  # pemeriksaan khusus Pembuat Tanda Tangan
+node .screens/verify-cutout.mjs     # pemeriksaan khusus Ganti Latar Foto
+node .screens/cv-variants.mjs       # tulis ketiga template CV jadi PDF
+node .screens/pdf-pages.mjs .screens/downloads/cv-test.pdf  # teks per halaman PDF
+node .screens/pdf-view.mjs .screens/downloads/cv-test.pdf .screens/cv-pdf-a4.png  # render PDF CV jadi gambar
+```
+
+Jalankan `npm run preview -- --port 4174` lebih dulu. Skrip memakai `BASE_URL` jika port berbeda.

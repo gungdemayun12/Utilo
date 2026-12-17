@@ -1,0 +1,70 @@
+{
+  "buildCommand": "npm run build",
+  "outputDirectory": "dist",
+  "redirects": [
+    { "source": "/foto-ke-pdf", "destination": "/gambar-ke-pdf", "permanent": true },
+    { "source": "/image-to-pdf", "destination": "/gambar-ke-pdf", "permanent": true },
+    { "source": "/compress-pdf", "destination": "/kompres-pdf", "permanent": true },
+    { "source": "/merge-pdf", "destination": "/gabung-pdf", "permanent": true },
+    { "source": "/split-pdf", "destination": "/pisah-pdf", "permanent": true },
+    { "source": "/rotate-pdf", "destination": "/putar-pdf", "permanent": true },
+    { "source": "/delete-pages", "destination": "/hapus-halaman-pdf", "permanent": true },
+    { "source": "/page-numbers", "destination": "/nomor-halaman-pdf", "permanent": true },
+    { "source": "/watermark", "destination": "/watermark-pdf", "permanent": true },
+    { "source": "/pdf-to-text", "destination": "/pdf-ke-teks", "permanent": true },
+    { "source": "/pdf-to-jpg", "destination": "/pdf-ke-jpg", "permanent": true },
+    { "source": "/pdf-to-png", "destination": "/pdf-ke-png", "permanent": true },
+    { "source": "/image-compress", "destination": "/kompres-gambar", "permanent": true },
+    { "source": "/convert-image", "destination": "/konversi-gambar", "permanent": true },
+    { "source": "/resize-image", "destination": "/ubah-ukuran-gambar", "permanent": true },
+    { "source": "/pasfoto", "destination": "/pas-foto", "permanent": true },
+    { "source": "/change-background", "destination": "/ganti-latar", "permanent": true },
+    { "source": "/remove-background", "destination": "/ganti-latar", "permanent": true },
+    { "source": "/ganti-background", "destination": "/ganti-latar", "permanent": true },
+    { "source": "/reorder-pages", "destination": "/susun-halaman-pdf", "permanent": true },
+    { "source": "/crop-pdf", "destination": "/pangkas-pdf", "permanent": true },
+    { "source": "/rotate-image", "destination": "/putar-gambar", "permanent": true },
+    { "source": "/qr", "destination": "/qr-code", "permanent": true },
+    { "source": "/qr-generator", "destination": "/qr-code", "permanent": true },
+    { "source": "/sign-pdf", "destination": "/tanda-tangan-pdf", "permanent": true },
+    { "source": "/signature", "destination": "/tanda-tangan-pdf", "permanent": true },
+    { "source": "/redact", "destination": "/sensor-pdf", "permanent": true },
+    { "source": "/redact-pdf", "destination": "/sensor-pdf", "permanent": true },
+    { "source": "/crop-image", "destination": "/pangkas-gambar", "permanent": true },
+    { "source": "/compare-pdf", "destination": "/bandingkan-pdf", "permanent": true },
+    { "source": "/flatten-pdf", "destination": "/ratakan-pdf", "permanent": true },
+    { "source": "/grayscale-pdf", "destination": "/pdf-hitam-putih", "permanent": true },
+    { "source": "/pdf-grayscale", "destination": "/pdf-hitam-putih", "permanent": true },
+    { "source": "/pdf-metadata", "destination": "/metadata-pdf", "permanent": true },
+    { "source": "/text-to-pdf", "destination": "/teks-ke-pdf", "permanent": true },
+    { "source": "/txt-to-pdf", "destination": "/teks-ke-pdf", "permanent": true },
+    { "source": "/cv", "destination": "/buat-cv", "permanent": true },
+    { "source": "/resume", "destination": "/buat-cv", "permanent": true },
+    { "source": "/buat-resume", "destination": "/buat-cv", "permanent": true },
+    { "source": "/signature-maker", "destination": "/tanda-tangan", "permanent": true },
+    { "source": "/lock-pdf", "destination": "/kunci-pdf", "permanent": true },
+    { "source": "/unlock-pdf", "destination": "/buka-pdf", "permanent": true },
+    { "source": "/invoice", "destination": "/buat-invoice", "permanent": true },
+    { "source": "/buat-faktur", "destination": "/buat-invoice", "permanent": true },
+    { "source": "/table-to-csv", "destination": "/tabel-ke-csv", "permanent": true },
+    { "source": "/pdf-to-word", "destination": "/pdf-ke-word", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Permissions-Policy", "value": "camera=(self), microphone=(), geolocation=()" }
+      ]
+    },
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    }
+  ]
+}
