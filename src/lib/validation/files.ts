@@ -2,7 +2,7 @@ import { AppError } from "../errors/AppError";
 import { tPick } from "../i18n/locale";
 import { LIMITS, type DeviceLimits } from "./limits";
 
-export type FileKind = "pdf" | "image";
+export type FileKind = "pdf" | "image" | "docx" | "pptx" | "xlsx" | "csv" | "text";
 
 export type SourceFile = {
   id: string;
@@ -14,10 +14,19 @@ export type SourceFile = {
   width?: number;
   height?: number;
   previewUrl?: string;
+  detail?: string;
 };
 
 export const PDF_ACCEPT = "application/pdf,.pdf";
 export const IMAGE_ACCEPT = "image/jpeg,image/png,image/webp,.jpg,.jpeg,.png,.webp";
+export const DOCX_ACCEPT =
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document,.docx";
+export const PPTX_ACCEPT =
+  "application/vnd.openxmlformats-officedocument.presentationml.presentation,.pptx";
+export const XLSX_ACCEPT =
+  "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.xlsx";
+export const CSV_ACCEPT = "text/csv,text/plain,.csv,.txt";
+export const TEXT_ACCEPT = "text/plain,.txt,.md,.markdown,.log,.csv";
 
 export const IMAGE_MIME_TYPES = new Set([
   "image/jpeg",
@@ -41,6 +50,46 @@ export function isPdfFile(file: File): boolean {
 export function isImageFile(file: File): boolean {
   if (IMAGE_MIME_TYPES.has(file.type)) return true;
   return /\.(jpe?g|png|webp)$/i.test(file.name);
+}
+
+export function isDocxFile(file: File): boolean {
+  return (
+    file.type ===
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document" ||
+    /\.docx$/i.test(file.name)
+  );
+}
+
+export function isPptxFile(file: File): boolean {
+  return (
+    file.type ===
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation" ||
+    /\.pptx$/i.test(file.name)
+  );
+}
+
+export function isXlsxFile(file: File): boolean {
+  return (
+    file.type ===
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ||
+    /\.xlsx$/i.test(file.name)
+  );
+}
+
+export function isCsvFile(file: File): boolean {
+  return (
+    file.type === "text/csv" ||
+    file.type === "application/csv" ||
+    /\.csv$/i.test(file.name)
+  );
+}
+
+export function isTextFile(file: File): boolean {
+  return (
+    file.type === "text/plain" ||
+    file.type === "text/markdown" ||
+    /\.(txt|md|markdown|log|csv)$/i.test(file.name)
+  );
 }
 
 export function validatePdfBasics(file: File, limits: DeviceLimits): void {
@@ -137,11 +186,91 @@ export function validateImageDimensions(
   }
 }
 
+export type DocKind = "docx" | "pptx" | "xlsx" | "csv" | "text";
+
+const DOC_LABELS: Record<DocKind, { id: string; en: string; limit: number }> = {
+  docx: { id: "Word (.docx)", en: "Word (.docx)", limit: 50 * 1024 * 1024 },
+  pptx: { id: "PowerPoint (.pptx)", en: "PowerPoint (.pptx)", limit: 50 * 1024 * 1024 },
+  xlsx: { id: "Excel (.xlsx)", en: "Excel (.xlsx)", limit: 50 * 1024 * 1024 },
+  csv: { id: "CSV", en: "CSV", limit: 25 * 1024 * 1024 },
+  text: { id: "teks", en: "text", limit: 25 * 1024 * 1024 },
+};
+
+export function validateDocBasics(file: File, kind: DocKind): void {
+  const label = DOC_LABELS[kind];
+  const matches =
+    kind === "docx"
+      ? isDocxFile(file)
+      : kind === "pptx"
+        ? isPptxFile(file)
+        : kind === "xlsx"
+          ? isXlsxFile(file)
+          : kind === "csv"
+            ? isCsvFile(file)
+            : isTextFile(file);
+
+  if (!matches) {
+    throw new AppError(
+      "UTI-002",
+      tPick(
+        `"${file.name}" bukan berkas ${label.id}.`,
+        `"${file.name}" is not a ${label.en} file.`,
+      ),
+    );
+  }
+
+  if (file.size <= 0) {
+    throw new AppError(
+      "UTI-019",
+      tPick(`"${file.name}" kosong (0 byte).`, `"${file.name}" is empty (0 bytes).`),
+    );
+  }
+
+  if (file.size > label.limit) {
+    const limitMb = Math.round(label.limit / (1024 * 1024));
+    throw new AppError(
+      "UTI-001",
+      tPick(
+        `"${file.name}" terlalu besar. Batas ${label.id} ${limitMb} MB.`,
+        `"${file.name}" is too large. ${label.en} limit is ${limitMb} MB.`,
+      ),
+    );
+  }
+}
+
 export async function verifyFileSignature(
   file: Blob,
   kind: FileKind,
   fileName = "file",
 ): Promise<void> {
+  const isOffice = kind === "docx" || kind === "pptx" || kind === "xlsx";
+  if (isOffice) {
+    let head: Uint8Array;
+    try {
+      head = new Uint8Array(await file.slice(0, 4).arrayBuffer());
+    } catch {
+      throw new AppError("UTI-002");
+    }
+    const isZip =
+      head.length >= 4 &&
+      head[0] === 0x50 &&
+      head[1] === 0x4b &&
+      (head[2] === 0x03 || head[2] === 0x05 || head[2] === 0x07) &&
+      (head[3] === 0x04 || head[3] === 0x06 || head[3] === 0x08);
+    if (!isZip) {
+      throw new AppError(
+        kind === "pptx" ? "UTI-017" : kind === "xlsx" ? "UTI-018" : "UTI-014",
+        tPick(
+          `"${fileName}" bukan dokumen Office yang valid.`,
+          `"${fileName}" is not a valid Office document.`,
+        ),
+      );
+    }
+    return;
+  }
+
+  if (kind === "csv" || kind === "text") return;
+
   const sliceSize = kind === "pdf" ? 1024 : 16;
   let bytes: Uint8Array;
   try {

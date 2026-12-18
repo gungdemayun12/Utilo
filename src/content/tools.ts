@@ -43,8 +43,9 @@ import {
   WholeWord,
   type LucideIcon,
 } from "lucide-react";
+import { OFFICE_TOOLS, type OfficeToolId } from "./officeTools";
 
-export type ToolCategory = "pdf" | "image" | "utility" | "document";
+export type ToolCategory = "pdf" | "image" | "utility" | "document" | "office";
 
 export type ToolId =
   | "compress-pdf"
@@ -91,7 +92,8 @@ export type ToolId =
   | "table-to-csv"
   | "signature-maker"
   | "cv-builder"
-  | "invoice";
+  | "invoice"
+  | OfficeToolId;
 
 export type ToolDefinition = {
   id: ToolId;
@@ -777,6 +779,7 @@ export const TOOLS: ToolDefinition[] = [
     seoTitle: "Hapus Password PDF Online",
     seoDescription: "Lepas proteksi password dari PDF. Masukkan password yang benar dan unduh versi PDF tanpa password. Proses berjalan di perangkatmu.",
   },
+  ...OFFICE_TOOLS,
 ];
 
 import type { Locale } from "../lib/i18n/locale";

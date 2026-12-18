@@ -3,12 +3,19 @@ import {
   ArrowUpRight,
   Check,
   Minus,
+  Search,
   ShieldCheck,
+  X,
 } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Faq } from "../../components/tools/Faq";
 import { getHomeFaq } from "../../content/toolCopy";
-import { getTools, type ToolDefinition } from "../../content/tools";
+import {
+  getTools,
+  type ToolCategory,
+  type ToolDefinition,
+} from "../../content/tools";
 import { getRouteSeo } from "../../content/seo";
 import { useLocale } from "../../contexts/LocaleContext";
 import { formatBytes, formatPercent, reductionPercent } from "../../lib/format/bytes";
@@ -92,6 +99,7 @@ function ToolGroup({
 }
 
 const PDF_EDIT_IDS = new Set([
+  "compress-pdf",
   "merge-pdf",
   "split-pdf",
   "rotate-pdf",
@@ -119,21 +127,111 @@ const PDF_CONVERT_IDS = new Set([
   "text-to-pdf",
 ]);
 
+type CategoryFilter = "all" | ToolCategory;
+
+const CATEGORY_ORDER: CategoryFilter[] = [
+  "all",
+  "pdf",
+  "office",
+  "image",
+  "document",
+  "utility",
+];
+
+function normalizeSearch(value: string): string {
+  return value
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+}
+
 export function HomePage() {
   const { locale, t } = useLocale();
   const tools = getTools(locale);
   const homeFaq = getHomeFaq(locale);
   const seo = getRouteSeo(locale).home;
 
+  const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<CategoryFilter>("all");
+  const searchRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    function handleKeyDown(event: KeyboardEvent) {
+      const target = event.target as HTMLElement | null;
+      const typing =
+        target !== null &&
+        (target.tagName === "INPUT" ||
+          target.tagName === "TEXTAREA" ||
+          target.tagName === "SELECT" ||
+          target.isContentEditable);
+
+      if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+        event.preventDefault();
+        searchRef.current?.focus();
+        searchRef.current?.select();
+        return;
+      }
+
+      if (event.key === "Escape" && document.activeElement === searchRef.current) {
+        setQuery("");
+        searchRef.current?.blur();
+      }
+    }
+
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const normalizedQuery = normalizeSearch(query.trim());
+  const queryTokens = normalizedQuery.split(/\s+/).filter(Boolean);
+  const categoryActive = category !== "all";
+  const filtering = queryTokens.length > 0 || categoryActive;
+
+  const filtered = useMemo(() => {
+    return tools.filter((tool) => {
+      if (categoryActive && tool.category !== category) return false;
+      if (queryTokens.length === 0) return true;
+      const haystack = normalizeSearch(
+        [
+          tool.name,
+          tool.wordmark,
+          tool.description,
+          tool.detail,
+          tool.h1,
+        ].join(" "),
+      );
+      return queryTokens.every((token) => haystack.includes(token));
+    });
+  }, [category, categoryActive, queryTokens, tools]);
+
   const featured = tools[0];
   const FeaturedIcon = featured.icon;
-  const pdfEditTools = tools.filter(
-    (tool) => tool.id !== featured.id && PDF_EDIT_IDS.has(tool.id),
+  const showFeatured = !filtering;
+  const pdfEditTools = filtered.filter(
+    (tool) =>
+      PDF_EDIT_IDS.has(tool.id) && (filtering || tool.id !== featured.id),
   );
-  const pdfConvertTools = tools.filter((tool) => PDF_CONVERT_IDS.has(tool.id));
-  const imageTools = tools.filter((tool) => tool.category === "image");
-  const documentTools = tools.filter((tool) => tool.category === "document");
-  const utilityTools = tools.filter((tool) => tool.category === "utility");
+  const pdfConvertTools = filtered.filter((tool) =>
+    PDF_CONVERT_IDS.has(tool.id),
+  );
+  const officeTools = filtered.filter((tool) => tool.category === "office");
+  const imageTools = filtered.filter((tool) => tool.category === "image");
+  const documentTools = filtered.filter((tool) => tool.category === "document");
+  const utilityTools = filtered.filter((tool) => tool.category === "utility");
+
+  const categoryLabels: Record<CategoryFilter, string> = {
+    all: t("Semua", "All"),
+    pdf: "PDF",
+    office: "Office",
+    image: t("Gambar", "Images"),
+    document: t("Karier & dokumen", "Career & docs"),
+    utility: t("Utilitas", "Utilities"),
+  };
+
+  function clearFilters() {
+    setQuery("");
+    setCategory("all");
+  }
 
   const capabilities =
     locale === "en"
@@ -144,6 +242,8 @@ export function HomePage() {
           "Compare two PDF versions and manage PDF metadata",
           "Convert PDF pages to JPG or PNG, or PDF to grayscale",
           "Extract PDF text, convert PDF to Word (.docx), and turn text or TXT into a PDF",
+          "Word to PDF, Word to text, extract pages from Word, and text to Word (.docx)",
+          "PowerPoint (.pptx) to PDF, Excel (.xlsx) to CSV, CSV to Excel, and CSV to JSON",
           "Images to PDF, compress, convert, rotate, resize, crop",
           "Resume builder with tidy templates and PDF output",
           "Invoice maker with four layouts and PDF output",
@@ -160,6 +260,8 @@ export function HomePage() {
           "Bandingkan dua versi PDF dan kelola metadata",
           "Ubah PDF jadi JPG atau PNG, atau jadikan hitam putih",
           "Ambil teks dari PDF, ubah PDF ke Word (.docx), dan ubah teks atau TXT jadi PDF",
+          "Word ke PDF, Word ke teks, potong halaman Word, dan teks ke Word (.docx)",
+          "PowerPoint (.pptx) ke PDF, Excel (.xlsx) ke CSV, CSV ke Excel, dan CSV ke JSON",
           "Gambar ke PDF, kompres, konversi, putar, ubah ukuran, pangkas",
           "Pembuat CV dengan template rapi dan hasil PDF",
           "Pembuat invoice dengan empat tata letak dan hasil PDF",
@@ -174,11 +276,13 @@ export function HomePage() {
     locale === "en"
       ? [
           "Pixel-exact Office document conversions.",
+          "Convert legacy .doc, .ppt, or .xls files directly.",
           "Removing a PDF password without knowing the password.",
           "Cloud sync and cross-device file history.",
         ]
       : [
           "Konversi Office dengan layout yang tetap presisi.",
+          "Mengubah file lama .doc, .ppt, atau .xls secara langsung.",
           "Menghapus password PDF tanpa mengetahui passwordnya.",
           "Sinkronisasi cloud dan riwayat lintas perangkat.",
         ];
@@ -198,7 +302,7 @@ export function HomePage() {
             </p>
 
             <h1 className="mt-5 font-display text-[46px] leading-[0.98] tracking-[-0.02em] text-paper-900 sm:text-[62px] lg:text-[70px]">
-              {t("PDF dan gambar,", "PDFs and images,")}{" "}
+              {t("PDF, Office, gambar,", "PDFs, Office, images,")}{" "}
               <span className="block text-accent-600">
                 {t("selesai tanpa ribet.", "done without friction.")}
               </span>
@@ -206,8 +310,8 @@ export function HomePage() {
 
             <p className="mt-6 max-w-[54ch] text-[16px] leading-relaxed text-paper-700 md:text-[17px]">
               {t(
-                "Kompres, gabung, putar, dan ubah dokumen dalam satu tempat. Gratis dan tanpa akun, dengan hasil yang rapi.",
-                "Compress, merge, rotate, and convert documents in one place. Free and accountless, with polished results.",
+                "Kompres, gabung, putar, dan ubah dokumen serta presentasi dalam satu tempat. Gratis dan tanpa akun, dengan hasil yang rapi.",
+                "Compress, merge, rotate, and convert documents and presentations in one place. Free and accountless, with polished results.",
               )}
             </p>
 
@@ -327,8 +431,8 @@ export function HomePage() {
               aria-hidden="true"
             />
             {t(
-              `${tools.length} alat untuk PDF, gambar, dan utilitas. Tanpa biaya tersembunyi.`,
-              `${tools.length} tools for PDFs, images, and utilities. No hidden fees.`,
+              `${tools.length} alat untuk PDF, Office, gambar, dan utilitas. Tanpa biaya tersembunyi.`,
+              `${tools.length} tools for PDFs, Office, images, and utilities. No hidden fees.`,
             )}
           </p>
           <Link
@@ -350,13 +454,111 @@ export function HomePage() {
           </div>
           <p className="max-w-[380px] text-sm leading-relaxed text-paper-600">
             {t(
-              `${tools.length} alat untuk dokumen, gambar, dan utilitas. Semua alat gratis dan tanpa akun.`,
-              `${tools.length} tools for documents, images, and utilities. Every tool is free and requires no account.`,
+              `${tools.length} alat untuk dokumen, presentasi, gambar, dan utilitas. Semua alat gratis dan tanpa akun.`,
+              `${tools.length} tools for documents, presentations, images, and utilities. Every tool is free and requires no account.`,
             )}
           </p>
         </div>
 
-        <Link
+        <div className="mt-6 rounded-panel border border-paper-300 bg-surface p-4 shadow-card md:p-5">
+          <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
+            <div className="relative min-w-0 flex-1">
+              <Search
+                className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-paper-500"
+                aria-hidden="true"
+              />
+              <input
+                ref={searchRef}
+                type="search"
+                value={query}
+                onChange={(event) => setQuery(event.target.value)}
+                placeholder={t(
+                  "Cari alat: word, excel, kompres, tanda tangan...",
+                  "Search tools: word, excel, compress, signature...",
+                )}
+                aria-label={t("Cari alat", "Search tools")}
+                className="min-h-11 w-full rounded-control border border-paper-500 bg-surface pl-10 pr-20 text-sm text-paper-900 placeholder:text-paper-500 transition-colors duration-150 focus-visible:border-accent-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+              />
+              {query ? (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setQuery("");
+                    searchRef.current?.focus();
+                  }}
+                  aria-label={t("Hapus pencarian", "Clear search")}
+                  className="absolute right-2 top-1/2 inline-flex h-8 min-w-8 -translate-y-1/2 cursor-pointer items-center justify-center gap-1 rounded-[4px] px-2 text-paper-600 transition-colors duration-150 hover:bg-paper-100 hover:text-paper-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+                >
+                  <X className="h-4 w-4" aria-hidden="true" />
+                </button>
+              ) : (
+                <kbd
+                  aria-hidden="true"
+                  className="num pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-[3px] border border-paper-300 bg-paper-50 px-1.5 py-0.5 text-[10px] text-paper-500 sm:inline-block"
+                >
+                  /
+                </kbd>
+              )}
+            </div>
+
+            <div
+              role="group"
+              aria-label={t("Filter kategori", "Filter by category")}
+              className="flex flex-wrap gap-2"
+            >
+              {CATEGORY_ORDER.map((item) => {
+                const active = category === item;
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setCategory(item)}
+                    className={[
+                      "inline-flex min-h-10 cursor-pointer items-center rounded-control border px-3 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500",
+                      active
+                        ? "border-accent-500 bg-accent-50 font-medium text-accent-700"
+                        : "border-paper-400 bg-surface text-paper-800 hover:bg-paper-100",
+                    ].join(" ")}
+                  >
+                    {categoryLabels[item]}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <p
+            className="mt-3 text-xs leading-relaxed text-paper-600"
+            aria-live="polite"
+          >
+            {filtering ? (
+              <>
+                {t(
+                  `${filtered.length} dari ${tools.length} alat cocok`,
+                  `${filtered.length} of ${tools.length} tools match`,
+                )}
+                {normalizedQuery ? ` · “${query.trim()}”` : ""}
+                {" · "}
+                <button
+                  type="button"
+                  onClick={clearFilters}
+                  className="inline-flex min-h-6 cursor-pointer items-center text-accent-700 underline decoration-paper-400 underline-offset-2 hover:text-accent-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+                >
+                  {t("Bersihkan filter", "Clear filters")}
+                </button>
+              </>
+            ) : (
+              t(
+                `Tekan / untuk langsung mencari, atau pilih kategori. ${tools.length} alat siap dipakai.`,
+                `Press / to jump to search, or pick a category. ${tools.length} tools ready to use.`,
+              )
+            )}
+          </p>
+        </div>
+
+        {showFeatured ? (
+          <Link
           to={featured.route}
           className="group mt-6 grid gap-6 rounded-panel border border-paper-300 bg-surface p-5 shadow-card transition-colors duration-150 hover:border-accent-500 hover:bg-accent-50/20 sm:p-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12"
         >
@@ -411,56 +613,99 @@ export function HomePage() {
               )}
             </p>
           </div>
-        </Link>
+          </Link>
+        ) : null}
 
-        <div className="mt-10 space-y-10 md:mt-12 md:space-y-12">
-          <ToolGroup
-            title="PDF"
-            count={pdfEditTools.length + pdfConvertTools.length + 1}
-            description={t(
-              "Dari mengecilkan berkas lamaran sampai merapikan halaman hasil scan.",
-              "From shrinking application packets to tidying scanned pages.",
-            )}
-            tools={pdfEditTools}
-            subtitle={t("Ubah dan sunting", "Edit and organize")}
-          />
-          <ToolGroup
-            title={t("Konversi PDF", "PDF conversion")}
-            count={pdfConvertTools.length}
-            description={t(
-              "Ubah isi PDF ke format lain, atau sebaliknya.",
-              "Move PDF content into other formats, or back again.",
-            )}
-            tools={pdfConvertTools}
-          />
-          <ToolGroup
-            title={t("Gambar", "Images")}
-            count={imageTools.length}
-            description={t(
-              "Untuk foto formulir, katalog, dan kebutuhan cetak.",
-              "For form photos, catalogs, and print-ready files.",
-            )}
-            tools={imageTools}
-          />
-          <ToolGroup
-            title={t("Karier & dokumen", "Career & documents")}
-            count={documentTools.length}
-            description={t(
-              "Susun CV dan tanda tangan digital tanpa mengatur tata letak dari nol.",
-              "Build a resume and a digital signature without laying anything out from scratch.",
-            )}
-            tools={documentTools}
-          />
-          <ToolGroup
-            title={t("Utilitas", "Utilities")}
-            count={utilityTools.length}
-            description={t(
-              "Alat serba guna untuk teks, angka, kode, dan konversi.",
-              "General-purpose tools for text, numbers, code, and conversions.",
-            )}
-            tools={utilityTools}
-          />
-        </div>
+        {filtering && filtered.length === 0 ? (
+          <div className="mt-8 rounded-panel border border-dashed border-paper-400 bg-paper-50 px-5 py-10 text-center">
+            <p className="font-display text-2xl tracking-tight text-paper-900">
+              {t("Belum ada alat yang cocok.", "No matching tools yet.")}
+            </p>
+            <p className="mx-auto mt-2 max-w-[46ch] text-sm leading-relaxed text-paper-600">
+              {t(
+                "Coba kata lain seperti word, excel, pdf, atau gambar, atau bersihkan filter untuk melihat semua alat.",
+                "Try another word such as word, excel, pdf, or image, or clear the filters to see every tool.",
+              )}
+            </p>
+            <button
+              type="button"
+              onClick={clearFilters}
+              className="mt-5 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-control bg-accent-solid px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent-solid-hover active:bg-accent-solid-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+            >
+              {t("Bersihkan filter", "Clear filters")}
+            </button>
+          </div>
+        ) : (
+          <div className="mt-10 space-y-10 md:mt-12 md:space-y-12">
+            {!filtering || pdfEditTools.length > 0 ? (
+              <ToolGroup
+                title="PDF"
+                count={pdfEditTools.length + pdfConvertTools.length + (showFeatured ? 1 : 0)}
+                description={t(
+                  "Dari mengecilkan berkas lamaran sampai merapikan halaman hasil scan.",
+                  "From shrinking application packets to tidying scanned pages.",
+                )}
+                tools={pdfEditTools}
+                subtitle={t("Ubah dan sunting", "Edit and organize")}
+              />
+            ) : null}
+            {!filtering || pdfConvertTools.length > 0 ? (
+              <ToolGroup
+                title={t("Konversi PDF", "PDF conversion")}
+                count={pdfConvertTools.length}
+                description={t(
+                  "Ubah isi PDF ke format lain, atau sebaliknya.",
+                  "Move PDF content into other formats, or back again.",
+                )}
+                tools={pdfConvertTools}
+              />
+            ) : null}
+            {!filtering || officeTools.length > 0 ? (
+              <ToolGroup
+                title="Office"
+                count={officeTools.length}
+                description={t(
+                  "Word, PowerPoint, Excel, dan CSV. Ubah dokumen kerja tanpa aplikasi Office di perangkatmu.",
+                  "Word, PowerPoint, Excel, and CSV. Convert work documents without Office installed on your device.",
+                )}
+                tools={officeTools}
+              />
+            ) : null}
+            {!filtering || imageTools.length > 0 ? (
+              <ToolGroup
+                title={t("Gambar", "Images")}
+                count={imageTools.length}
+                description={t(
+                  "Untuk foto formulir, katalog, dan kebutuhan cetak.",
+                  "For form photos, catalogs, and print-ready files.",
+                )}
+                tools={imageTools}
+              />
+            ) : null}
+            {!filtering || documentTools.length > 0 ? (
+              <ToolGroup
+                title={t("Karier & dokumen", "Career & documents")}
+                count={documentTools.length}
+                description={t(
+                  "Susun CV, faktur, dan tanda tangan digital tanpa mengatur tata letak dari nol.",
+                  "Build a resume, invoice, and digital signature without laying anything out from scratch.",
+                )}
+                tools={documentTools}
+              />
+            ) : null}
+            {!filtering || utilityTools.length > 0 ? (
+              <ToolGroup
+                title={t("Utilitas", "Utilities")}
+                count={utilityTools.length}
+                description={t(
+                  "Alat serba guna untuk teks, angka, kode, dan konversi.",
+                  "General-purpose tools for text, numbers, code, and conversions.",
+                )}
+                tools={utilityTools}
+              />
+            ) : null}
+          </div>
+        )}
       </section>
 
       <section className="mt-14 border-y border-paper-200 bg-paper-100 md:mt-20">

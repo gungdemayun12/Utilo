@@ -1,3 +1,4 @@
+import { OFFICE_TOOL_COPY_EN } from "./officeCopy.en";
 import type { FaqItem, ToolCopy } from "./toolCopy";
 import type { ToolId } from "./tools";
 
@@ -2283,6 +2284,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       { question: "What happens if the password is wrong?", answer: "The process fails and Utilo shows an error message. Try again with the correct password." },
     ],
   },
+  ...OFFICE_TOOL_COPY_EN,
 };
 
 export const HOME_FAQ_EN: FaqItem[] = [

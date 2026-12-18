@@ -16,7 +16,11 @@ export type ErrorCode =
   | "UTI-013"
   | "UTI-014"
   | "UTI-015"
-  | "UTI-016";
+  | "UTI-016"
+  | "UTI-017"
+  | "UTI-018"
+  | "UTI-019"
+  | "UTI-020";
 
 type ErrorCopy = {
   title: string;
@@ -105,6 +109,26 @@ export const ERROR_CATALOG: Record<ErrorCode, ErrorCopy> = {
     message: "Terjadi kesalahan. Coba lagi atau muat ulang halaman.",
     recovery: "Muat ulang halaman, lalu ulangi proses.",
   },
+  "UTI-017": {
+    title: "Bukan file PPTX",
+    message: "File ini bukan presentasi PowerPoint (.pptx). Simpan sebagai PPTX lalu coba lagi.",
+    recovery: "Ekspor ulang presentasi dari PowerPoint, Keynote, atau Google Slides.",
+  },
+  "UTI-018": {
+    title: "Bukan file XLSX",
+    message: "File ini bukan spreadsheet Excel (.xlsx). Simpan sebagai XLSX lalu coba lagi.",
+    recovery: "Ekspor ulang spreadsheet dari Excel, Numbers, atau Google Sheets.",
+  },
+  "UTI-019": {
+    title: "Dokumen kosong",
+    message: "Dokumen ini tidak berisi teks yang bisa diproses.",
+    recovery: "Periksa isi dokumen, lalu pilih file lain.",
+  },
+  "UTI-020": {
+    title: "Halaman tidak valid",
+    message: "Rentang halaman di luar jangkauan dokumen.",
+    recovery: "Pilih nomor halaman yang tersedia, lalu coba lagi.",
+  },
 };
 
 export const ERROR_CATALOG_EN: Record<ErrorCode, ErrorCopy> = {
@@ -187,6 +211,26 @@ export const ERROR_CATALOG_EN: Record<ErrorCode, ErrorCopy> = {
     title: "Something went wrong",
     message: "An error occurred. Try again or reload the page.",
     recovery: "Reload the page and repeat the action.",
+  },
+  "UTI-017": {
+    title: "Not a PPTX file",
+    message: "This file is not a PowerPoint presentation (.pptx). Save as PPTX and try again.",
+    recovery: "Re-export the presentation from PowerPoint, Keynote, or Google Slides.",
+  },
+  "UTI-018": {
+    title: "Not an XLSX file",
+    message: "This file is not an Excel spreadsheet (.xlsx). Save as XLSX and try again.",
+    recovery: "Re-export the spreadsheet from Excel, Numbers, or Google Sheets.",
+  },
+  "UTI-019": {
+    title: "Empty document",
+    message: "This document has no text that can be processed.",
+    recovery: "Check the document contents, then choose another file.",
+  },
+  "UTI-020": {
+    title: "Invalid page",
+    message: "The page range is outside the document.",
+    recovery: "Pick a page number that exists, then try again.",
   },
 };
 

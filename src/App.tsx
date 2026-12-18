@@ -149,6 +149,30 @@ const UnlockPdfPage = lazy(async () => ({
 const InvoicePage = lazy(async () => ({
   default: (await import("./features/invoice/InvoicePage")).InvoicePage,
 }));
+const WordToPdfPage = lazy(async () => ({
+  default: (await import("./features/office/WordToPdfPage")).WordToPdfPage,
+}));
+const WordToTextPage = lazy(async () => ({
+  default: (await import("./features/office/WordToTextPage")).WordToTextPage,
+}));
+const WordExtractPage = lazy(async () => ({
+  default: (await import("./features/office/WordExtractPage")).WordExtractPage,
+}));
+const PptxToPdfPage = lazy(async () => ({
+  default: (await import("./features/office/PptxToPdfPage")).PptxToPdfPage,
+}));
+const XlsxToCsvPage = lazy(async () => ({
+  default: (await import("./features/office/XlsxToCsvPage")).XlsxToCsvPage,
+}));
+const CsvToXlsxPage = lazy(async () => ({
+  default: (await import("./features/office/CsvToXlsxPage")).CsvToXlsxPage,
+}));
+const TextToWordPage = lazy(async () => ({
+  default: (await import("./features/office/TextToWordPage")).TextToWordPage,
+}));
+const CsvToJsonPage = lazy(async () => ({
+  default: (await import("./features/office/CsvToJsonPage")).CsvToJsonPage,
+}));
 const PrivacyPage = lazy(async () => ({
   default: (await import("./features/legal/PrivacyPage")).PrivacyPage,
 }));
@@ -284,6 +308,14 @@ export default function App() {
             <Route path="/buat-cv" element={<CvBuilderPage />} />
             <Route path="/buat-invoice" element={<InvoicePage />} />
             <Route path="/buka-pdf" element={<UnlockPdfPage />} />
+            <Route path="/word-ke-pdf" element={<WordToPdfPage />} />
+            <Route path="/word-ke-teks" element={<WordToTextPage />} />
+            <Route path="/potong-word" element={<WordExtractPage />} />
+            <Route path="/ppt-ke-pdf" element={<PptxToPdfPage />} />
+            <Route path="/excel-ke-csv" element={<XlsxToCsvPage />} />
+            <Route path="/csv-ke-excel" element={<CsvToXlsxPage />} />
+            <Route path="/teks-ke-word" element={<TextToWordPage />} />
+            <Route path="/csv-ke-json" element={<CsvToJsonPage />} />
             <Route path="/privasi" element={<PrivacyPage />} />
             <Route path="/syarat" element={<TermsPage />} />
             <Route path="/tentang" element={<AboutPage />} />
@@ -458,8 +490,48 @@ export default function App() {
               element={<Navigate to="/buka-pdf" replace />}
             />
             <Route
-              path="/ganti-latar"
-              element={<Navigate to="/404" replace />}
+              path="/word-to-pdf"
+              element={<Navigate to="/word-ke-pdf" replace />}
+            />
+            <Route
+              path="/word-to-text"
+              element={<Navigate to="/word-ke-teks" replace />}
+            />
+            <Route
+              path="/extract-word-pages"
+              element={<Navigate to="/potong-word" replace />}
+            />
+            <Route
+              path="/ppt-to-pdf"
+              element={<Navigate to="/ppt-ke-pdf" replace />}
+            />
+            <Route
+              path="/pptx-to-pdf"
+              element={<Navigate to="/ppt-ke-pdf" replace />}
+            />
+            <Route
+              path="/powerpoint-to-pdf"
+              element={<Navigate to="/ppt-ke-pdf" replace />}
+            />
+            <Route
+              path="/excel-to-csv"
+              element={<Navigate to="/excel-ke-csv" replace />}
+            />
+            <Route
+              path="/csv-to-excel"
+              element={<Navigate to="/csv-ke-excel" replace />}
+            />
+            <Route
+              path="/text-to-word"
+              element={<Navigate to="/teks-ke-word" replace />}
+            />
+            <Route
+              path="/txt-to-word"
+              element={<Navigate to="/teks-ke-word" replace />}
+            />
+            <Route
+              path="/csv-to-json"
+              element={<Navigate to="/csv-ke-json" replace />}
             />
 
             <Route path="*" element={<NotFoundPage />} />

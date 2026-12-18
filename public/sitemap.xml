@@ -21,6 +21,14 @@
   <url><loc>https://utilo.vercel.app/pdf-ke-teks</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://utilo.vercel.app/pdf-ke-word</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://utilo.vercel.app/teks-ke-pdf</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://utilo.vercel.app/word-ke-pdf</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://utilo.vercel.app/word-ke-teks</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://utilo.vercel.app/potong-word</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://utilo.vercel.app/ppt-ke-pdf</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://utilo.vercel.app/excel-ke-csv</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://utilo.vercel.app/csv-ke-excel</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://utilo.vercel.app/teks-ke-word</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://utilo.vercel.app/csv-ke-json</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://utilo.vercel.app/pdf-ke-jpg</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://utilo.vercel.app/pdf-ke-png</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://utilo.vercel.app/gambar-ke-pdf</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
@@ -31,7 +39,6 @@
   <url><loc>https://utilo.vercel.app/pangkas-gambar</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://utilo.vercel.app/qr-code</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://utilo.vercel.app/pas-foto</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://utilo.vercel.app/ganti-latar</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://utilo.vercel.app/generator-password</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://utilo.vercel.app/format-json</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://utilo.vercel.app/base64-url</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>

@@ -5,7 +5,9 @@ import { readPdfInfo } from "../pdf/pdfjs";
 import type { DeviceLimits } from "../validation/limits";
 import {
   createFileId,
+  type DocKind,
   type SourceFile,
+  validateDocBasics,
   validateImageBasics,
   validateImageDimensions,
   validatePdfBasics,
@@ -99,4 +101,29 @@ export function revokeSourcePreview(source: SourceFile): void {
   if (source.previewUrl) {
     URL.revokeObjectURL(source.previewUrl);
   }
+}
+
+const DOC_DETAIL: Record<DocKind, string> = {
+  docx: "Word DOCX",
+  pptx: "PowerPoint PPTX",
+  xlsx: "Excel XLSX",
+  csv: "CSV",
+  text: "Teks",
+};
+
+export async function buildDocSource(
+  file: File,
+  kind: DocKind,
+): Promise<SourceFile> {
+  validateDocBasics(file, kind);
+  await verifyFileSignature(file, kind, file.name);
+
+  return {
+    id: createFileId(),
+    file,
+    kind,
+    name: file.name,
+    size: file.size,
+    detail: DOC_DETAIL[kind],
+  };
 }

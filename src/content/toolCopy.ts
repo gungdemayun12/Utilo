@@ -1,4 +1,5 @@
 import type { Locale } from "../lib/i18n/locale";
+import { OFFICE_TOOL_COPY } from "./officeCopy";
 import { HOME_FAQ_EN, TOOL_COPY_EN } from "./toolCopy.en";
 import type { ToolId } from "./tools";
 
@@ -2301,6 +2302,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       { question: "Apa yang terjadi jika password salah?", answer: "Proses gagal dan Utilo menampilkan pesan error. Coba lagi dengan password yang benar." },
     ],
   },
+  ...OFFICE_TOOL_COPY,
 };
 
 export const HOME_FAQ: FaqItem[] = [

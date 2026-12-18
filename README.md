@@ -1,6 +1,6 @@
 # Utilo
 
-Alat PDF dan gambar untuk pekerjaan sehari-hari. Utilo kecilkan berkas lamaran, gabung lampiran, rapikan halaman hasil scan, siapkan pas foto, buat tanda tangan, susun CV, dan konversi format tanpa akun, tanpa biaya, dan tanpa watermark.
+Alat PDF, Office, dan gambar untuk pekerjaan sehari-hari. Utilo kecilkan berkas lamaran, gabung lampiran, rapikan halaman hasil scan, ubah Word/PowerPoint/Excel, siapkan pas foto, buat tanda tangan, susun CV, dan konversi format tanpa akun, tanpa biaya, dan tanpa watermark.
 
 Situs ini berupa aplikasi React yang dimuat sekali, lalu bekerja di tab yang sedang dipakai. File yang kamu pilih dibaca oleh halaman alat, tidak dikirim ke endpoint unggah, dan tidak disimpan setelah sesi selesai.
 
@@ -36,6 +36,17 @@ Antarmuka mendukung mode tema Terang, Gelap, dan mengikuti Sistem (dengan transi
 - **Gambar ke PDF** (`/gambar-ke-pdf`): susun JPG, PNG, dan WebP ke halaman A4 atau F4.
 - **Teks ke PDF** (`/teks-ke-pdf`): ubah teks tempelan atau file TXT jadi PDF rapi (A4, F4, Letter).
 
+### Office
+
+- **Word ke PDF** (`/word-ke-pdf`): susun DOCX menjadi PDF (A4, F4, Letter) dengan paragraf, daftar, dan tabel.
+- **Word ke Teks** (`/word-ke-teks`): ambil teks polos dari DOCX untuk disalin atau diunduh sebagai TXT.
+- **Potong Halaman Word** (`/potong-word`): ubah DOCX ke PDF dulu untuk melihat jumlah halaman, lalu ambil halaman pilihan sebagai PDF baru.
+- **PPT ke PDF** (`/ppt-ke-pdf`): ubah presentasi PPTX menjadi PDF dengan satu halaman per slide.
+- **Excel ke CSV** (`/excel-ke-csv`): pilih sheet dari XLSX lalu unduh sebagai CSV (satu sheet atau ZIP).
+- **CSV ke Excel** (`/csv-ke-excel`): susun CSV atau TXT berpemisah menjadi XLSX dengan angka tetap numerik.
+- **Teks ke Word** (`/teks-ke-word`): tulis atau tempel teks, atau muat TXT, lalu simpan sebagai DOCX dengan judul dan daftar.
+- **CSV ke JSON** (`/csv-ke-json`): ubah CSV menjadi array of objects atau array of arrays, dengan pratinjau JSON.
+
 ### Gambar
 
 - **Kompres Gambar** (`/kompres-gambar`): target ukuran, dimensi maksimum, dan format keluaran.
@@ -45,7 +56,6 @@ Antarmuka mendukung mode tema Terang, Gelap, dan mengikuti Sistem (dengan transi
 - **Pangkas Gambar** (`/pangkas-gambar`): potong ke rasio 1:1, 16:9, atau bebas dengan zoom dan posisi.
 - **QR Code** (`/qr-code`): buat QR code dari tautan atau teks dengan pratinjau langsung, unduh PNG atau SVG.
 - **Pas Foto** (`/pas-foto`): potong ke 2x3, 3x4, atau 4x6 cm pada 300 DPI.
-- **Ganti Latar Foto** (`/ganti-latar`): hapus latar belakang otomatis, lalu ganti warna merah, biru, putih, atau kustom. Semua proses di perangkat, tanpa AI atau unggahan server.
 
 ### Karier & dokumen
 
@@ -92,6 +102,7 @@ src/
   features/     satu folder per alat dan halaman legal
   hooks/        useJob, useFilePicker, usePdfThumbs, useResultReveal, useStoredState
   lib/
+    doc/        parser & penulis OOXML: DOCX, PPTX, XLSX, CSV, teks ke DOCX
     errors/     katalog error dan pemetaan exception
     files/      pembentukan source file
     format/     byte, nama file, angka
@@ -119,7 +130,7 @@ Batas mengikuti perangkat dan memori yang tersedia:
 - PDF Hitam Putih merender ulang halaman sebagai gambar, jadi lapisan teks ikut hilang pada hasil.
 - Perbandingan PDF memakai thumbnail beresolusi rendah untuk bagian visual; perubahan sangat kecil mungkin hanya terlihat di perbandingan teks.
 - Pembuat CV: maksimal 6 pengalaman, 4 pendidikan, 4 bahasa, dan 4 sertifikasi. Foto profil dipotong bulat dan diperkecil ke 480 px sebelum disimpan sebagai draf.
-- Ganti Latar Foto memakai algoritma piksel sendiri (kromatisitas Lab + flood fill dari tepi), bukan model AI, supaya tetap nol request dan jalan offline. Hasil paling rapi pada latar polos; latar ramai atau bertekstur bisa menyisakan tepi. Tidak ada kuas manual. Pas Foto tetap fokus ke crop dan resize saja.
+- Office: hanya format modern `.docx`, `.pptx`, dan `.xlsx` (format lama `.doc`, `.ppt`, `.xls` belum didukung). DOCX ke PDF memakai font standar sehingga ukuran dan spasi bisa berbeda tipis; gambar dan grafik tidak ikut digambar. Potong Halaman Word bekerja dalam dua tahap dan hasil akhirnya PDF, bukan DOCX. Excel ke CSV memakai nilai terakhir yang tersimpan untuk sel rumus.
 
 ## Privasi
 
@@ -147,7 +158,7 @@ node .screens/a11y.mjs              # axe, keyboard, fokus rute, offline
 node .screens/check.mjs             # screenshot dan cek overflow 320-1440
 node .screens/verify-cv.mjs         # pemeriksaan khusus Pembuat CV
 node .screens/verify-signature.mjs  # pemeriksaan khusus Pembuat Tanda Tangan
-node .screens/verify-cutout.mjs     # pemeriksaan khusus Ganti Latar Foto
+node .screens/verify-office.mjs     # pemeriksaan khusus alat Office dan pencarian/filter beranda
 node .screens/cv-variants.mjs       # tulis ketiga template CV jadi PDF
 node .screens/pdf-pages.mjs .screens/downloads/cv-test.pdf  # teks per halaman PDF
 node .screens/pdf-view.mjs .screens/downloads/cv-test.pdf .screens/cv-pdf-a4.png  # render PDF CV jadi gambar

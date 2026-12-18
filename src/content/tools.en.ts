@@ -1,4 +1,5 @@
 import type { ToolDefinition, ToolId } from "./tools";
+import { OFFICE_TOOLS_EN } from "./officeTools.en";
 
 export type ToolLocalizedFields = Pick<
   ToolDefinition,
@@ -495,4 +496,5 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     seoTitle: "Remove PDF Password Online",
     seoDescription: "Strip password protection from a PDF. Enter the correct password and download an unlocked version. Processed on your device.",
   },
+  ...OFFICE_TOOLS_EN,
 };

@@ -27,9 +27,11 @@ export function FileRow({
           `${formatCount(file.pages ?? 0)} halaman`,
           `${formatCount(file.pages ?? 0)} pages`,
         )
-      : file.width && file.height
-        ? `${formatCount(file.width)} x ${formatCount(file.height)} px`
-        : t("Gambar", "Image");
+      : file.kind === "image"
+        ? file.width && file.height
+          ? `${formatCount(file.width)} x ${formatCount(file.height)} px`
+          : t("Gambar", "Image")
+        : file.detail ?? t("Dokumen", "Document");
 
   return (
     <li className="flex min-h-14 items-center gap-3 px-3 py-2 transition-colors duration-150 hover:bg-paper-100">
