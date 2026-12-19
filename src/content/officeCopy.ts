@@ -373,4 +373,155 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       },
     ],
   },
+  "xlsx-to-pdf": {
+    intro: [
+      "Excel nyaman untuk menghitung, tetapi PDF lebih aman dikirim atau dicetak karena tata letaknya tidak bergeser. Utilo membaca workbook .xlsx, menyusun setiap sheet menjadi tabel di halaman PDF, dan mengulang baris judul di setiap halaman.",
+      "Pilih sheet, ukuran kertas A4, F4, atau Letter, orientasi, serta skala kolom. Semua proses berjalan di browser tanpa mengunggah file.",
+    ],
+    when: [
+      {
+        title: "Mengirim laporan ke atasan atau klien",
+        text: "Ubah sheet laporan menjadi PDF rapi agar tampil sama di perangkat mana pun.",
+      },
+      {
+        title: "Mencetak data untuk arsip",
+        text: "Atur kertas dan orientasi agar kolom muat, lalu tambahkan nomor halaman.",
+      },
+      {
+        title: "Mengunggah dokumen ke portal",
+        text: "Banyak portal hanya menerima PDF. Konversi spreadsheet tanpa perlu membuka Excel.",
+      },
+    ],
+    steps: [
+      "Pilih berkas Excel (.xlsx).",
+      "Pilih sheet tertentu atau semua sheet.",
+      "Atur kertas, orientasi, skala kolom, dan nomor halaman.",
+      "Tekan Excel ke PDF lalu unduh hasilnya.",
+    ],
+    limits: [
+      "Hanya mendukung .xlsx. File .xls lama simpan ulang sebagai .xlsx dulu.",
+      "Rumus diganti nilai terakhir yang tersimpan; perhitungan ulang tidak dilakukan.",
+      "Grafik dan gambar tidak digambar; hanya isi sel teks dan angka yang dipindahkan.",
+      "Karakter yang tidak didukung font PDF disederhanakan dan jumlahnya dilaporkan setelah proses.",
+      "Skala Muat halaman mengecilkan semua kolom agar muat dalam lebar halaman; Utamakan terbaca memakai huruf lebih besar dan bisa membagi kolom lebar ke beberapa halaman.",
+    ],
+    privacy: PRIVACY_NOTE,
+    faq: [
+      {
+        question: "Apakah rumus dihitung ulang?",
+        answer:
+          "Tidak. Utilo memakai nilai terakhir yang tersimpan di file. Jika baru mengubah rumus, buka dan simpan ulang di Excel terlebih dahulu.",
+      },
+      {
+        question: "Bagaimana baris judul ditangani?",
+        answer:
+          "Baris pertama sheet dianggap judul kolom dan diulang di bagian atas setiap halaman, dengan gaya tebal.",
+      },
+      {
+        question: "Bisakah semua sheet sekaligus diubah?",
+        answer:
+          "Bisa. Pilih Semua sheet. Setiap sheet dimulai di halaman baru dengan judul sheet sebagai judul bagian.",
+      },
+    ],
+  },
+  "xlsx-to-json": {
+    intro: [
+      "Data spreadsheet sering perlu dipakai di aplikasi, API, atau skrip. Utilo membaca workbook .xlsx, lalu mengubah isi sheet menjadi JSON yang rapi dalam bentuk array of objects atau array of arrays.",
+      "Pilih sheet, atur baris judul, dan lihat pratinjau JSON sebelum mengunduh file .json.",
+    ],
+    when: [
+      {
+        title: "Menyiapkan data untuk API",
+        text: "Ubah tabel Excel menjadi array objek JSON yang siap ditempel ke kode atau alat uji.",
+      },
+      {
+        title: "Memindahkan data ke database NoSQL",
+        text: "Dokumen JSON lebih alami untuk database berbasis dokumen dibanding spreadsheet.",
+      },
+      {
+        title: "Memeriksa isi workbook",
+        text: "Lihat pratinjau JSON untuk memastikan kolom, angka, dan baris sudah terbaca dengan benar.",
+      },
+    ],
+    steps: [
+      "Pilih berkas Excel (.xlsx).",
+      "Pilih sheet tertentu atau semua sheet.",
+      "Pilih bentuk array of objects atau array of arrays.",
+      "Atur baris judul dan format rapi, lalu tekan Excel ke JSON.",
+    ],
+    limits: [
+      "Hanya mendukung .xlsx. File .xls lama simpan ulang sebagai .xlsx dulu.",
+      "Rumus diganti nilai terakhir yang tersimpan; tanggal tetap ditulis sebagai teks.",
+      "Angka sederhana menjadi angka JSON, sedangkan angka sangat panjang tetap teks agar tidak kehilangan presisi.",
+      "Jika semua sheet dipilih dan lebih dari satu sheet berisi data, hasilnya objek JSON dengan nama sheet sebagai kunci.",
+    ],
+    privacy: PRIVACY_NOTE,
+    faq: [
+      {
+        question: "Bagaimana nama properti ditentukan?",
+        answer:
+          "Dari baris judul. Nama yang kosong atau ganda diberi akhiran angka agar tidak saling menimpa.",
+      },
+      {
+        question: "Apakah tanggal berubah jadi objek tanggal?",
+        answer:
+          "Tidak. Tanggal dari Excel ditulis sebagai teks format YYYY-MM-DD agar tidak bergeser karena zona waktu.",
+      },
+      {
+        question: "Bisakah hasilnya berupa array of arrays?",
+        answer:
+          "Bisa. Pilih bentuk Array of arrays di panel pengaturan untuk menulis setiap baris sebagai array nilai.",
+      },
+    ],
+  },
+  "json-to-csv": {
+    intro: [
+      "JSON cocok untuk aplikasi, tetapi untuk dibuka di Excel atau dibagikan sebagai tabel, CSV lebih nyaman. Utilo membaca file .json lalu menyusun baris dan kolom yang bisa langsung dibuka di spreadsheet.",
+      "Mendukung array objek, array baris, objek tunggal, dan daftar nilai. Pratinjau CSV tampil sebelum kamu mengunduh.",
+    ],
+    when: [
+      {
+        title: "Membuka data JSON di Excel atau Sheets",
+        text: "Ubah ekspor JSON menjadi CSV agar tim bisa memeriksa, memfilter, dan membuat pivot.",
+      },
+      {
+        title: "Memindahkan data dari API",
+        text: "Tempel respons API berupa array objek lalu unduh sebagai tabel CSV.",
+      },
+      {
+        title: "Merapikan data bersarang",
+        text: "Objek bertingkat diratakan menjadi kolom dengan nama berpunkt, seperti alamat.kota.",
+      },
+    ],
+    steps: [
+      "Pilih berkas JSON (.json).",
+      "Pilih pemisah kolom: koma, titik koma, tab, atau pipa.",
+      "Atur baris judul dan perataan objek bertingkat.",
+      "Tekan JSON ke CSV, lalu unduh file .csv.",
+    ],
+    limits: [
+      "Teks JSON dibatasi sekitar 8 juta karakter per file.",
+      "JSON harus berupa array atau objek, bukan teks atau angka lepas.",
+      "Nilai null ditulis kosong, sedangkan objek atau array yang tidak diratakan ditulis sebagai teks JSON.",
+      "Jika perataan dimatikan, objek bertingkat ditulis sebagai teks JSON di satu sel.",
+    ],
+    privacy: PRIVACY_NOTE,
+    faq: [
+      {
+        question: "Bentuk JSON apa saja yang didukung?",
+        answer:
+          "Array objek, array berisi array baris, satu objek, dan daftar nilai seperti [1, 2, 3]. Semua bentuk ditulis menjadi tabel yang sesuai.",
+      },
+      {
+        question: "Bagaimana objek bertingkat ditangani?",
+        answer:
+          "Secara bawaan kunci digabung dengan titik, misalnya nama.depan menjadi satu kolom. Matikan ratakan objek jika ingin menyimpannya sebagai teks JSON.",
+      },
+      {
+        question: "Mengapa muncul error JSON tidak valid?",
+        answer:
+          "Periksa koma berlebih, tanda kutip yang hilang, atau teks di luar kurung siku atau kurawal. Utilo menampilkan pesan bila isi file tidak bisa dibaca sebagai JSON.",
+      },
+    ],
+  },
 };

@@ -18,7 +18,10 @@ export type OfficeToolId =
   | "xlsx-to-csv"
   | "csv-to-xlsx"
   | "text-to-word"
-  | "csv-to-json";
+  | "csv-to-json"
+  | "xlsx-to-pdf"
+  | "xlsx-to-json"
+  | "json-to-csv";
 
 export type OfficeToolDefinition = {
   id: OfficeToolId;
@@ -154,5 +157,50 @@ export const OFFICE_TOOLS: OfficeToolDefinition[] = [
     seoTitle: "CSV ke JSON Online: Konversi Tabel ke JSON",
     seoDescription:
       "Konversi CSV ke JSON dengan header kolom, deteksi pemisah otomatis, dan pratinjau hasil. Berjalan di perangkatmu tanpa unggahan.",
+  },
+  {
+    id: "xlsx-to-pdf",
+    route: "/excel-ke-pdf",
+    name: "Excel ke PDF",
+    wordmark: "Excel ke PDF",
+    description: "Ubah spreadsheet Excel (.xlsx) jadi PDF yang rapi.",
+    detail:
+      "Pilih sheet, ukuran kertas, orientasi, dan skala kolom. Baris judul diulang di setiap halaman dan nomor halaman bisa ditambahkan.",
+    icon: FileDown,
+    category: "office",
+    h1: "Ubah spreadsheet Excel menjadi PDF.",
+    seoTitle: "Excel ke PDF Online: XLSX Jadi PDF Rapi",
+    seoDescription:
+      "Konversi Excel XLSX ke PDF dengan pilihan sheet, kertas A4/F4/Letter, orientasi, skala kolom, dan nomor halaman. Berjalan di browser tanpa unggah.",
+  },
+  {
+    id: "xlsx-to-json",
+    route: "/excel-ke-json",
+    name: "Excel ke JSON",
+    wordmark: "Excel ke JSON",
+    description: "Ubah spreadsheet Excel (.xlsx) menjadi data JSON.",
+    detail:
+      "Pilih sheet, bentuk array of objects atau array of arrays, baris judul, dan format rapi.",
+    icon: FileJson,
+    category: "office",
+    h1: "Ubah spreadsheet Excel menjadi JSON.",
+    seoTitle: "Excel ke JSON Online: XLSX Jadi JSON",
+    seoDescription:
+      "Konversi Excel XLSX ke JSON: pilih sheet, bentuk array of objects atau arrays, baris judul, dan format rapi. Pratinjau langsung, tanpa unggah.",
+  },
+  {
+    id: "json-to-csv",
+    route: "/json-ke-csv",
+    name: "JSON ke CSV",
+    wordmark: "JSON ke CSV",
+    description: "Ubah file JSON jadi CSV yang siap dibuka di Excel.",
+    detail:
+      "Mendukung array objek, array baris, objek tunggal, dan daftar nilai. Objek bertingkat diratakan dengan titik.",
+    icon: FileSpreadsheet,
+    category: "office",
+    h1: "Ubah JSON menjadi CSV.",
+    seoTitle: "JSON ke CSV Online: Konversi JSON ke Tabel",
+    seoDescription:
+      "Konversi file JSON ke CSV: array objek, array baris, atau objek tunggal. Ratakan objek bertingkat, pilih pemisah, pratinjau hasil. Tanpa unggah.",
   },
 ];

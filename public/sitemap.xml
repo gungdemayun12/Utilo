@@ -29,6 +29,16 @@
   <url><loc>https://utilo.vercel.app/csv-ke-excel</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://utilo.vercel.app/teks-ke-word</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://utilo.vercel.app/csv-ke-json</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://utilo.vercel.app/excel-ke-pdf</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://utilo.vercel.app/excel-ke-json</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://utilo.vercel.app/json-ke-csv</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://utilo.vercel.app/rapikan-teks</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://utilo.vercel.app/bandingkan-teks</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://utilo.vercel.app/hapus-metadata-foto</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://utilo.vercel.app/scan-qr</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://utilo.vercel.app/kalkulator-tanggal</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://utilo.vercel.app/kalkulator-diskon</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://utilo.vercel.app/kalkulator-bmi</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://utilo.vercel.app/pdf-ke-jpg</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://utilo.vercel.app/pdf-ke-png</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
   <url><loc>https://utilo.vercel.app/gambar-ke-pdf</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>

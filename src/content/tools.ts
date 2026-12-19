@@ -1,9 +1,12 @@
 import {
+  BadgePercent,
   Binary,
   Braces,
+  CalendarDays,
   Crop,
   Contrast,
   Droplets,
+  Eraser,
   EyeOff,
   FileSearch,
   FileText,
@@ -12,9 +15,11 @@ import {
   Frame,
   GitCompareArrows,
   Hash,
+  HeartPulse,
   IdCard,
   Image,
   ImageDown,
+  ImageOff,
   Images,
   KeyRound,
   Layers,
@@ -32,6 +37,7 @@ import {
   RotateCw,
   Ruler,
   ScanFace,
+  ScanQrCode,
   Scaling,
   Scissors,
   Signature,
@@ -93,6 +99,13 @@ export type ToolId =
   | "signature-maker"
   | "cv-builder"
   | "invoice"
+  | "clean-text"
+  | "compare-text"
+  | "remove-photo-metadata"
+  | "scan-qr"
+  | "date-calculator"
+  | "discount-calculator"
+  | "bmi-calculator"
   | OfficeToolId;
 
 export type ToolDefinition = {
@@ -778,6 +791,114 @@ export const TOOLS: ToolDefinition[] = [
     h1: "Hapus password dari PDF.",
     seoTitle: "Hapus Password PDF Online",
     seoDescription: "Lepas proteksi password dari PDF. Masukkan password yang benar dan unduh versi PDF tanpa password. Proses berjalan di perangkatmu.",
+  },
+  {
+    id: "clean-text",
+    route: "/rapikan-teks",
+    name: "Rapikan Teks",
+    wordmark: "Rapikan teks",
+    description:
+      "Rapikan teks: hapus duplikat, baris kosong, spasi ganda, dan karakter tak terlihat.",
+    detail:
+      "Tempel teks berantakan, pilih aturan rapikan, urutkan baris bila perlu, lalu salin atau unduh sebagai .txt.",
+    icon: Eraser,
+    category: "utility",
+    h1: "Rapikan teks berantakan jadi bersih.",
+    seoTitle: "Rapikan Teks Online: Hapus Duplikat & Spasi Ganda",
+    seoDescription:
+      "Rapikan teks langsung di browser: hapus baris duplikat dan kosong, rapatkan spasi, buang karakter tak terlihat, urutkan baris. Gratis tanpa unggah.",
+  },
+  {
+    id: "compare-text",
+    route: "/bandingkan-teks",
+    name: "Bandingkan Teks",
+    wordmark: "Bandingkan teks",
+    description:
+      "Bandingkan dua teks per baris atau per kata dan lihat bagian yang berubah.",
+    detail:
+      "Tempel teks lama dan teks baru. Perbedaan ditandai hijau untuk tambahan dan merah untuk yang dihapus.",
+    icon: GitCompareArrows,
+    category: "utility",
+    h1: "Bandingkan dua teks dan temukan perbedaannya.",
+    seoTitle: "Bandingkan Teks Online: Diff per Baris & Kata",
+    seoDescription:
+      "Bandingkan dua teks untuk melihat tambahan, penghapusan, dan bagian yang sama per baris atau per kata. Berjalan di browser tanpa mengunggah teks.",
+  },
+  {
+    id: "remove-photo-metadata",
+    route: "/hapus-metadata-foto",
+    name: "Hapus Metadata Foto",
+    wordmark: "Hapus metadata",
+    description: "Buang EXIF, lokasi GPS, XMP, dan metadata lain dari foto.",
+    detail:
+      "Lihat metadata yang tertanam sebelum dihapus, lalu unduh foto bersih yang disimpan ulang tanpa metadata.",
+    icon: ImageOff,
+    category: "image",
+    h1: "Hapus metadata dan lokasi GPS dari foto.",
+    seoTitle: "Hapus Metadata Foto: EXIF & GPS Online",
+    seoDescription:
+      "Inspeksi dan hapus metadata EXIF, lokasi GPS, XMP, komentar, dan profil warna dari foto JPG, PNG, atau WebP. Proses di browser tanpa unggah.",
+  },
+  {
+    id: "scan-qr",
+    route: "/scan-qr",
+    name: "Pembaca QR Code",
+    wordmark: "Pembaca QR",
+    description: "Baca isi QR code dari gambar JPG, PNG, atau WebP secara offline.",
+    detail:
+      "Unggah screenshot atau foto QR code, lalu lihat teks hasilnya. Tautan http atau https bisa dibuka langsung.",
+    icon: ScanQrCode,
+    category: "image",
+    h1: "Baca QR code dari gambar.",
+    seoTitle: "Pembaca QR Code Online dari Gambar",
+    seoDescription:
+      "Scan dan baca QR code dari gambar JPG, PNG, atau WebP. Hasil teks bisa disalin atau diunduh. Diproses di browser tanpa unggah.",
+  },
+  {
+    id: "date-calculator",
+    route: "/kalkulator-tanggal",
+    name: "Kalkulator Tanggal",
+    wordmark: "Tanggal",
+    description:
+      "Hitung selisih tanggal, tambah/kurang hari, minggu, bulan, tahun, dan usia.",
+    detail:
+      "Tiga mode: selisih dua tanggal, geser tanggal maju atau mundur, dan hitung usia lengkap dengan hari ulang tahun berikutnya.",
+    icon: CalendarDays,
+    category: "utility",
+    h1: "Hitung selisih tanggal, tambah hari, dan usia.",
+    seoTitle: "Kalkulator Tanggal Online: Selisih, Tambah, Usia",
+    seoDescription:
+      "Hitung selisih dua tanggal, tambah atau kurangi hari, minggu, bulan, tahun, dan hitung usia dari tanggal lahir. Akurat dan berjalan di browser.",
+  },
+  {
+    id: "discount-calculator",
+    route: "/kalkulator-diskon",
+    name: "Kalkulator Diskon",
+    wordmark: "Diskon",
+    description: "Hitung harga setelah diskon, diskon bertumpuk, dan pajak.",
+    detail:
+      "Masukkan harga, diskon utama, diskon tambahan, dan pajak. Rincian hemat dan harga akhir langsung tampil.",
+    icon: BadgePercent,
+    category: "utility",
+    h1: "Hitung harga akhir setelah diskon dan pajak.",
+    seoTitle: "Kalkulator Diskon Online: Harga Akhir, Diskon Ganda, Pajak",
+    seoDescription:
+      "Hitung harga setelah diskon, diskon bertumpuk, dan pajak dengan rincian lengkap. Cocok untuk belanja online dan kasir.",
+  },
+  {
+    id: "bmi-calculator",
+    route: "/kalkulator-bmi",
+    name: "Kalkulator BMI",
+    wordmark: "BMI",
+    description: "Hitung indeks massa tubuh (BMI) dan rentang berat sehat.",
+    detail:
+      "Masukkan berat dalam kg dan tinggi dalam cm. Lihat nilai BMI, kategori WHO, rentang sehat, dan saran berat.",
+    icon: HeartPulse,
+    category: "utility",
+    h1: "Hitung BMI dan rentang berat sehat.",
+    seoTitle: "Kalkulator BMI Online: Indeks Massa Tubuh & Rentang Sehat",
+    seoDescription:
+      "Hitung BMI dari berat dan tinggi badan, lihat kategori WHO, rentang berat sehat, dan selisih menuju rentang ideal. Gratis di browser.",
   },
   ...OFFICE_TOOLS,
 ];

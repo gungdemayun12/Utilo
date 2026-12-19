@@ -1,6 +1,6 @@
 # Utilo
 
-Alat PDF, Office, dan gambar untuk pekerjaan sehari-hari. Utilo kecilkan berkas lamaran, gabung lampiran, rapikan halaman hasil scan, ubah Word/PowerPoint/Excel, siapkan pas foto, buat tanda tangan, susun CV, dan konversi format tanpa akun, tanpa biaya, dan tanpa watermark.
+Alat PDF, Office, gambar, dan utilitas untuk pekerjaan sehari-hari. Utilo kecilkan berkas lamaran, gabung lampiran, rapikan halaman hasil scan, ubah Word/PowerPoint/Excel, siapkan pas foto, buat tanda tangan, susun CV, rapikan teks, dan konversi format tanpa akun, tanpa biaya, dan tanpa watermark.
 
 Situs ini berupa aplikasi React yang dimuat sekali, lalu bekerja di tab yang sedang dipakai. File yang kamu pilih dibaca oleh halaman alat, tidak dikirim ke endpoint unggah, dan tidak disimpan setelah sesi selesai.
 
@@ -46,6 +46,9 @@ Antarmuka mendukung mode tema Terang, Gelap, dan mengikuti Sistem (dengan transi
 - **CSV ke Excel** (`/csv-ke-excel`): susun CSV atau TXT berpemisah menjadi XLSX dengan angka tetap numerik.
 - **Teks ke Word** (`/teks-ke-word`): tulis atau tempel teks, atau muat TXT, lalu simpan sebagai DOCX dengan judul dan daftar.
 - **CSV ke JSON** (`/csv-ke-json`): ubah CSV menjadi array of objects atau array of arrays, dengan pratinjau JSON.
+- **Excel ke PDF** (`/excel-ke-pdf`): ubah workbook XLSX jadi PDF dengan pilihan sheet, kertas A4/F4/Letter, orientasi, skala kolom, dan nomor halaman.
+- **Excel ke JSON** (`/excel-ke-json`): ubah sheet XLSX jadi array of objects atau array of arrays, dengan baris judul opsional dan pratinjau JSON.
+- **JSON ke CSV** (`/json-ke-csv`): ubah JSON (array objek, array baris, objek tunggal, daftar nilai) jadi CSV dengan perataan objek bertingkat dan pemisah pilihan.
 
 ### Gambar
 
@@ -56,6 +59,16 @@ Antarmuka mendukung mode tema Terang, Gelap, dan mengikuti Sistem (dengan transi
 - **Pangkas Gambar** (`/pangkas-gambar`): potong ke rasio 1:1, 16:9, atau bebas dengan zoom dan posisi.
 - **QR Code** (`/qr-code`): buat QR code dari tautan atau teks dengan pratinjau langsung, unduh PNG atau SVG.
 - **Pas Foto** (`/pas-foto`): potong ke 2x3, 3x4, atau 4x6 cm pada 300 DPI.
+- **Hapus Metadata Foto** (`/hapus-metadata-foto`): periksa EXIF, GPS, XMP, komentar, dan profil warna, lalu unduh foto bersih tanpa metadata.
+- **Pembaca QR** (`/scan-qr`): baca isi QR code dari gambar JPG, PNG, atau WebP secara offline; salin teks, unduh `.txt`, atau buka tautan http/https.
+
+### Utilitas
+
+- **Rapikan Teks** (`/rapikan-teks`): hapus baris duplikat dan kosong, rapatkan spasi, buang karakter tak terlihat, dan urutkan baris.
+- **Bandingkan Teks** (`/bandingkan-teks`): lihat perbedaan dua teks per baris atau per kata dengan penanda tambahan dan penghapusan.
+- **Kalkulator Tanggal** (`/kalkulator-tanggal`): hitung selisih dua tanggal, tambah/kurang hari, minggu, bulan, tahun, dan hitung usia.
+- **Kalkulator Diskon** (`/kalkulator-diskon`): hitung harga setelah diskon, diskon bertumpuk, dan pajak lengkap dengan rincian hemat.
+- **Kalkulator BMI** (`/kalkulator-bmi`): hitung indeks massa tubuh, kategori dewasa WHO, dan rentang berat sehat.
 
 ### Karier & dokumen
 
@@ -69,7 +82,8 @@ Antarmuka mendukung mode tema Terang, Gelap, dan mengikuti Sistem (dengan transi
 - React Router 7 dengan lazy route per alat
 - `pdfjs-dist` untuk membaca dan merender PDF
 - `pdf-lib` untuk menulis PDF baru
-- `jszip` untuk hasil batch
+- `jszip` untuk hasil batch dan membaca/menulis paket XLSX
+- `jsqr` untuk membaca QR code dari gambar
 - `qrcode` untuk membuat QR code PNG dan SVG
 - `lucide-react` untuk ikon
 - `@fontsource/*` untuk font kursif tanda tangan yang di-host sendiri
@@ -115,6 +129,7 @@ src/
     seo/        metadata dan JSON-LD
     signature/  render kanvas tanda tangan dan ekspor PNG
     theme/      transisi tema View Transitions
+    utility/    hitungan tanggal, diskon, BMI, rapikan teks, perbandingan teks
     validation/ batas perangkat, tipe file, rentang halaman
 ```
 
@@ -130,7 +145,10 @@ Batas mengikuti perangkat dan memori yang tersedia:
 - PDF Hitam Putih merender ulang halaman sebagai gambar, jadi lapisan teks ikut hilang pada hasil.
 - Perbandingan PDF memakai thumbnail beresolusi rendah untuk bagian visual; perubahan sangat kecil mungkin hanya terlihat di perbandingan teks.
 - Pembuat CV: maksimal 6 pengalaman, 4 pendidikan, 4 bahasa, dan 4 sertifikasi. Foto profil dipotong bulat dan diperkecil ke 480 px sebelum disimpan sebagai draf.
-- Office: hanya format modern `.docx`, `.pptx`, dan `.xlsx` (format lama `.doc`, `.ppt`, `.xls` belum didukung). DOCX ke PDF memakai font standar sehingga ukuran dan spasi bisa berbeda tipis; gambar dan grafik tidak ikut digambar. Potong Halaman Word bekerja dalam dua tahap dan hasil akhirnya PDF, bukan DOCX. Excel ke CSV memakai nilai terakhir yang tersimpan untuk sel rumus.
+- Office: hanya format modern `.docx`, `.pptx`, `.xlsx`, dan `.json` (format lama `.doc`, `.ppt`, `.xls` belum didukung). DOCX ke PDF memakai font standar sehingga ukuran dan spasi bisa berbeda tipis; gambar dan grafik tidak ikut digambar. Potong Halaman Word bekerja dalam dua tahap dan hasil akhirnya PDF, bukan DOCX. Excel ke PDF/JSON dan Excel ke CSV memakai nilai terakhir yang tersimpan untuk sel rumus.
+- Teks: Rapikan Teks menerima sampai 100.000 karakter; Bandingkan Teks sampai 200.000 karakter gabungan dan 12.000 potongan perbandingan.
+- JSON ke CSV: teks JSON dibatasi sekitar 8 juta karakter; JSON harus berupa array atau objek.
+- Gambar: Hapus Metadata Foto memproses satu foto sampai 25 MB dan menulis ulang gambar (JPG kualitas 92%, WebP 95%, PNG tanpa profil warna) sehingga kualitas visual sedikit berubah. Pembaca QR memproses satu gambar sampai 25 MB dan hanya membaca QR code, bukan barcode satu dimensi; gambar buram atau terpotong bisa gagal terbaca.
 
 ## Privasi
 
@@ -159,6 +177,7 @@ node .screens/check.mjs             # screenshot dan cek overflow 320-1440
 node .screens/verify-cv.mjs         # pemeriksaan khusus Pembuat CV
 node .screens/verify-signature.mjs  # pemeriksaan khusus Pembuat Tanda Tangan
 node .screens/verify-office.mjs     # pemeriksaan khusus alat Office dan pencarian/filter beranda
+node .screens/verify-tools.mjs      # pemeriksaan 10 alat baru: Excel, JSON, teks, metadata, QR, kalkulator
 node .screens/cv-variants.mjs       # tulis ketiga template CV jadi PDF
 node .screens/pdf-pages.mjs .screens/downloads/cv-test.pdf  # teks per halaman PDF
 node .screens/pdf-view.mjs .screens/downloads/cv-test.pdf .screens/cv-pdf-a4.png  # render PDF CV jadi gambar

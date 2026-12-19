@@ -2,7 +2,15 @@ import { AppError } from "../errors/AppError";
 import { tPick } from "../i18n/locale";
 import { LIMITS, type DeviceLimits } from "./limits";
 
-export type FileKind = "pdf" | "image" | "docx" | "pptx" | "xlsx" | "csv" | "text";
+export type FileKind =
+  | "pdf"
+  | "image"
+  | "docx"
+  | "pptx"
+  | "xlsx"
+  | "csv"
+  | "json"
+  | "text";
 
 export type SourceFile = {
   id: string;
@@ -26,6 +34,7 @@ export const PPTX_ACCEPT =
 export const XLSX_ACCEPT =
   "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,.xlsx";
 export const CSV_ACCEPT = "text/csv,text/plain,.csv,.txt";
+export const JSON_ACCEPT = "application/json,.json";
 export const TEXT_ACCEPT = "text/plain,.txt,.md,.markdown,.log,.csv";
 
 export const IMAGE_MIME_TYPES = new Set([
@@ -81,6 +90,14 @@ export function isCsvFile(file: File): boolean {
     file.type === "text/csv" ||
     file.type === "application/csv" ||
     /\.csv$/i.test(file.name)
+  );
+}
+
+export function isJsonFile(file: File): boolean {
+  return (
+    file.type === "application/json" ||
+    file.type === "text/json" ||
+    /\.json$/i.test(file.name)
   );
 }
 
@@ -186,13 +203,14 @@ export function validateImageDimensions(
   }
 }
 
-export type DocKind = "docx" | "pptx" | "xlsx" | "csv" | "text";
+export type DocKind = "docx" | "pptx" | "xlsx" | "csv" | "json" | "text";
 
 const DOC_LABELS: Record<DocKind, { id: string; en: string; limit: number }> = {
   docx: { id: "Word (.docx)", en: "Word (.docx)", limit: 50 * 1024 * 1024 },
   pptx: { id: "PowerPoint (.pptx)", en: "PowerPoint (.pptx)", limit: 50 * 1024 * 1024 },
   xlsx: { id: "Excel (.xlsx)", en: "Excel (.xlsx)", limit: 50 * 1024 * 1024 },
   csv: { id: "CSV", en: "CSV", limit: 25 * 1024 * 1024 },
+  json: { id: "JSON", en: "JSON", limit: 25 * 1024 * 1024 },
   text: { id: "teks", en: "text", limit: 25 * 1024 * 1024 },
 };
 
@@ -207,7 +225,9 @@ export function validateDocBasics(file: File, kind: DocKind): void {
           ? isXlsxFile(file)
           : kind === "csv"
             ? isCsvFile(file)
-            : isTextFile(file);
+            : kind === "json"
+              ? isJsonFile(file)
+              : isTextFile(file);
 
   if (!matches) {
     throw new AppError(
@@ -269,7 +289,7 @@ export async function verifyFileSignature(
     return;
   }
 
-  if (kind === "csv" || kind === "text") return;
+  if (kind === "csv" || kind === "json" || kind === "text") return;
 
   const sliceSize = kind === "pdf" ? 1024 : 16;
   let bytes: Uint8Array;

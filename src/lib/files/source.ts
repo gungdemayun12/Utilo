@@ -108,6 +108,7 @@ const DOC_DETAIL: Record<DocKind, string> = {
   pptx: "PowerPoint PPTX",
   xlsx: "Excel XLSX",
   csv: "CSV",
+  json: "JSON",
   text: "Teks",
 };
 

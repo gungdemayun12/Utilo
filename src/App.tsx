@@ -173,6 +173,38 @@ const TextToWordPage = lazy(async () => ({
 const CsvToJsonPage = lazy(async () => ({
   default: (await import("./features/office/CsvToJsonPage")).CsvToJsonPage,
 }));
+const XlsxToPdfPage = lazy(async () => ({
+  default: (await import("./features/office/XlsxToPdfPage")).XlsxToPdfPage,
+}));
+const XlsxToJsonPage = lazy(async () => ({
+  default: (await import("./features/office/XlsxToJsonPage")).XlsxToJsonPage,
+}));
+const JsonToCsvPage = lazy(async () => ({
+  default: (await import("./features/office/JsonToCsvPage")).JsonToCsvPage,
+}));
+const CleanTextPage = lazy(async () => ({
+  default: (await import("./features/clean-text/CleanTextPage")).CleanTextPage,
+}));
+const CompareTextPage = lazy(async () => ({
+  default: (await import("./features/compare-text/CompareTextPage")).CompareTextPage,
+}));
+const RemovePhotoMetadataPage = lazy(async () => ({
+  default: (await import("./features/remove-photo-metadata/RemovePhotoMetadataPage"))
+    .RemovePhotoMetadataPage,
+}));
+const ScanQrPage = lazy(async () => ({
+  default: (await import("./features/scan-qr/ScanQrPage")).ScanQrPage,
+}));
+const DateCalculatorPage = lazy(async () => ({
+  default: (await import("./features/date-calculator/DateCalculatorPage")).DateCalculatorPage,
+}));
+const DiscountCalculatorPage = lazy(async () => ({
+  default: (await import("./features/discount-calculator/DiscountCalculatorPage"))
+    .DiscountCalculatorPage,
+}));
+const BmiCalculatorPage = lazy(async () => ({
+  default: (await import("./features/bmi-calculator/BmiCalculatorPage")).BmiCalculatorPage,
+}));
 const PrivacyPage = lazy(async () => ({
   default: (await import("./features/legal/PrivacyPage")).PrivacyPage,
 }));
@@ -316,6 +348,16 @@ export default function App() {
             <Route path="/csv-ke-excel" element={<CsvToXlsxPage />} />
             <Route path="/teks-ke-word" element={<TextToWordPage />} />
             <Route path="/csv-ke-json" element={<CsvToJsonPage />} />
+            <Route path="/excel-ke-pdf" element={<XlsxToPdfPage />} />
+            <Route path="/excel-ke-json" element={<XlsxToJsonPage />} />
+            <Route path="/json-ke-csv" element={<JsonToCsvPage />} />
+            <Route path="/rapikan-teks" element={<CleanTextPage />} />
+            <Route path="/bandingkan-teks" element={<CompareTextPage />} />
+            <Route path="/hapus-metadata-foto" element={<RemovePhotoMetadataPage />} />
+            <Route path="/scan-qr" element={<ScanQrPage />} />
+            <Route path="/kalkulator-tanggal" element={<DateCalculatorPage />} />
+            <Route path="/kalkulator-diskon" element={<DiscountCalculatorPage />} />
+            <Route path="/kalkulator-bmi" element={<BmiCalculatorPage />} />
             <Route path="/privasi" element={<PrivacyPage />} />
             <Route path="/syarat" element={<TermsPage />} />
             <Route path="/tentang" element={<AboutPage />} />
@@ -532,6 +574,94 @@ export default function App() {
             <Route
               path="/csv-to-json"
               element={<Navigate to="/csv-ke-json" replace />}
+            />
+            <Route
+              path="/xlsx-to-pdf"
+              element={<Navigate to="/excel-ke-pdf" replace />}
+            />
+            <Route
+              path="/excel-to-pdf"
+              element={<Navigate to="/excel-ke-pdf" replace />}
+            />
+            <Route
+              path="/xlsx-to-json"
+              element={<Navigate to="/excel-ke-json" replace />}
+            />
+            <Route
+              path="/excel-to-json"
+              element={<Navigate to="/excel-ke-json" replace />}
+            />
+            <Route
+              path="/json-to-csv"
+              element={<Navigate to="/json-ke-csv" replace />}
+            />
+            <Route
+              path="/clean-text"
+              element={<Navigate to="/rapikan-teks" replace />}
+            />
+            <Route
+              path="/text-cleaner"
+              element={<Navigate to="/rapikan-teks" replace />}
+            />
+            <Route
+              path="/rapikan-text"
+              element={<Navigate to="/rapikan-teks" replace />}
+            />
+            <Route
+              path="/compare-text"
+              element={<Navigate to="/bandingkan-teks" replace />}
+            />
+            <Route
+              path="/text-compare"
+              element={<Navigate to="/bandingkan-teks" replace />}
+            />
+            <Route
+              path="/diff-teks"
+              element={<Navigate to="/bandingkan-teks" replace />}
+            />
+            <Route
+              path="/remove-photo-metadata"
+              element={<Navigate to="/hapus-metadata-foto" replace />}
+            />
+            <Route
+              path="/hapus-exif"
+              element={<Navigate to="/hapus-metadata-foto" replace />}
+            />
+            <Route
+              path="/remove-exif"
+              element={<Navigate to="/hapus-metadata-foto" replace />}
+            />
+            <Route
+              path="/pembaca-qr"
+              element={<Navigate to="/scan-qr" replace />}
+            />
+            <Route
+              path="/qr-reader"
+              element={<Navigate to="/scan-qr" replace />}
+            />
+            <Route
+              path="/qr-scanner"
+              element={<Navigate to="/scan-qr" replace />}
+            />
+            <Route
+              path="/date-calculator"
+              element={<Navigate to="/kalkulator-tanggal" replace />}
+            />
+            <Route
+              path="/hitung-umur"
+              element={<Navigate to="/kalkulator-tanggal" replace />}
+            />
+            <Route
+              path="/kalkulator-umur"
+              element={<Navigate to="/kalkulator-tanggal" replace />}
+            />
+            <Route
+              path="/discount-calculator"
+              element={<Navigate to="/kalkulator-diskon" replace />}
+            />
+            <Route
+              path="/bmi-calculator"
+              element={<Navigate to="/kalkulator-bmi" replace />}
             />
 
             <Route path="*" element={<NotFoundPage />} />

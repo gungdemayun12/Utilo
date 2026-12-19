@@ -496,5 +496,86 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     seoTitle: "Remove PDF Password Online",
     seoDescription: "Strip password protection from a PDF. Enter the correct password and download an unlocked version. Processed on your device.",
   },
+  "clean-text": {
+    name: "Clean Text",
+    wordmark: "Clean text",
+    description:
+      "Clean text: remove duplicate and blank lines, extra spaces, and invisible characters.",
+    detail:
+      "Paste messy text, pick cleaning rules, sort lines if needed, then copy or download as .txt.",
+    h1: "Clean messy text into something tidy.",
+    seoTitle: "Clean Text Online: Remove Duplicates & Extra Spaces",
+    seoDescription:
+      "Clean text in your browser: remove duplicate and blank lines, collapse extra spaces, strip invisible characters, sort lines. Free, no upload.",
+  },
+  "compare-text": {
+    name: "Compare Text",
+    wordmark: "Compare text",
+    description:
+      "Compare two texts line by line or word by word and see what changed.",
+    detail:
+      "Paste the old and new text. Additions are marked green and removals red.",
+    h1: "Compare two texts and find the differences.",
+    seoTitle: "Compare Text Online: Line & Word Diff",
+    seoDescription:
+      "Compare two texts to see additions, removals, and unchanged parts by line or by word. Runs in your browser without uploading your text.",
+  },
+  "remove-photo-metadata": {
+    name: "Remove Photo Metadata",
+    wordmark: "Remove metadata",
+    description:
+      "Strip EXIF, GPS location, XMP, and other metadata from photos.",
+    detail:
+      "Inspect embedded metadata before removing it, then download a clean photo re-saved without metadata.",
+    h1: "Remove metadata and GPS location from photos.",
+    seoTitle: "Remove Photo Metadata: EXIF & GPS Online",
+    seoDescription:
+      "Inspect and remove EXIF, GPS location, XMP, comments, and color profiles from JPG, PNG, or WebP photos. Processed in your browser, no upload.",
+  },
+  "scan-qr": {
+    name: "QR Code Reader",
+    wordmark: "QR reader",
+    description: "Decode QR codes from JPG, PNG, or WebP images offline.",
+    detail:
+      "Upload a screenshot or photo of a QR code and see its text. http or https links can be opened directly.",
+    h1: "Read QR codes from an image.",
+    seoTitle: "QR Code Reader Online from Images",
+    seoDescription:
+      "Scan and decode QR codes from JPG, PNG, or WebP images. Copy or download the text. Processed in your browser with no upload.",
+  },
+  "date-calculator": {
+    name: "Date Calculator",
+    wordmark: "Dates",
+    description:
+      "Calculate date differences, add or subtract days, weeks, months, years, and age.",
+    detail:
+      "Three modes: difference between two dates, shift a date forward or back, and calculate age including the next birthday.",
+    h1: "Calculate date differences, add days, and age.",
+    seoTitle: "Date Calculator Online: Difference, Add, Age",
+    seoDescription:
+      "Calculate the difference between two dates, add or subtract days, weeks, months, or years, and work out age from a birth date. Accurate and browser-based.",
+  },
+  "discount-calculator": {
+    name: "Discount Calculator",
+    wordmark: "Discount",
+    description: "Calculate prices after discounts, stacked discounts, and tax.",
+    detail:
+      "Enter the price, main discount, extra discount, and tax. Savings and final price appear instantly.",
+    h1: "Calculate the final price after discounts and tax.",
+    seoTitle: "Discount Calculator Online: Final Price, Stacked Discounts, Tax",
+    seoDescription:
+      "Calculate the price after one or stacked discounts plus tax with a full breakdown. Great for online shopping and checkout.",
+  },
+  "bmi-calculator": {
+    name: "BMI Calculator",
+    wordmark: "BMI",
+    description: "Calculate body mass index (BMI) and healthy weight range.",
+    detail:
+      "Enter weight in kg and height in cm. See the BMI value, WHO category, healthy range, and weight advice.",
+    h1: "Calculate BMI and a healthy weight range.",
+    seoTitle: "BMI Calculator Online: Body Mass Index & Healthy Range",
+    seoDescription:
+      "Calculate BMI from your weight and height, see the WHO category, healthy weight range, and how far you are from it. Free in your browser.",
+  },
   ...OFFICE_TOOLS_EN,
 };

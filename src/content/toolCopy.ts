@@ -2302,6 +2302,353 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       { question: "Apa yang terjadi jika password salah?", answer: "Proses gagal dan Utilo menampilkan pesan error. Coba lagi dengan password yang benar." },
     ],
   },
+  "clean-text": {
+    intro: [
+      "Teks yang disalin dari PDF, situs web, atau spreadsheet sering membawa spasi ganda, baris kosong, baris kembar, bahkan karakter tak terlihat yang membuat format berantakan. Utilo membersihkan semuanya langsung saat kamu menempel.",
+      "Pilih aturan yang ingin dipakai, lihat hasil dan statistiknya secara langsung, lalu salin atau unduh sebagai file .txt.",
+    ],
+    when: [
+      {
+        title: "Merapikan daftar dari spreadsheet",
+        text: "Baris ganda dan spasi berlebih dari salinan Excel atau Google Sheets bisa dibersihkan sekali jalan, lalu diurutkan A-Z.",
+      },
+      {
+        title: "Membersihkan catatan atau transkrip",
+        text: "Tempel catatan rapat atau transkrip, hapus baris kosong dan spasi ganda agar mudah dibaca ulang.",
+      },
+      {
+        title: "Membuang karakter tak terlihat",
+        text: "Zero-width space dan penanda arah teks dari halaman web sering merusak format. Aktifkan hapus karakter tak terlihat untuk membersihkannya.",
+      },
+    ],
+    steps: [
+      "Tempel atau ketik teks di kotak masukan.",
+      "Centang aturan rapikan yang diinginkan dan pilih urutan baris.",
+      "Lihat hasil serta jumlah baris, duplikat, dan karakter yang dihapus.",
+      "Salin hasil atau unduh sebagai .txt.",
+    ],
+    limits: [
+      "Maksimal 100.000 karakter per proses agar halaman tetap responsif.",
+      "Pengurutan memakai aturan bahasa Indonesia yang peka angka dan tidak membedakan huruf besar-kecil.",
+      "Duplikat dibandingkan persis setelah spasi di ujung baris dipotong.",
+      "Semua aturan aktif secara bawaan. Matikan salah satunya jika baris perlu dipertahankan.",
+    ],
+    privacy: PRIVACY_NOTE,
+    faq: [
+      {
+        question: "Apakah urutan baris bisa diubah?",
+        answer:
+          "Bisa. Pilih A-Z atau Z-A di panel pengaturan. Pilih Tidak untuk mempertahankan urutan asli.",
+      },
+      {
+        question: "Kenapa sebagian baris ikut terhapus?",
+        answer:
+          "Pilihan hapus baris kosong dan duplikat aktif secara bawaan. Matikan salah satunya jika ingin mempertahankan baris tersebut.",
+      },
+      {
+        question: "Apakah karakter tak terlihat selalu aman dihapus?",
+        answer:
+          "Yang dihapus hanya karakter kontrol dan format tak terlihat seperti zero-width space dan penanda arah. Huruf, angka, tanda baca, dan emoji tetap utuh.",
+      },
+    ],
+  },
+  "compare-text": {
+    intro: [
+      "Membandingkan dua versi dokumen, catatan, atau kode secara manual mudah melewatkan perubahan kecil. Utilo menandai bagian yang ditambah dan dihapus, lalu mempertahankan bagian yang sama sebagai konteks.",
+      "Pilih mode per baris untuk kode dan daftar, atau per kata untuk paragraf. Semua perbandingan berjalan di browser tanpa mengirim teks ke server.",
+    ],
+    when: [
+      {
+        title: "Memeriksa revisi dokumen",
+        text: "Tempel draf lama dan draf baru untuk melihat kalimat atau poin yang bertambah dan hilang.",
+      },
+      {
+        title: "Membandingkan kode atau konfigurasi",
+        text: "Mode per baris menampilkan baris yang ditambah dan dihapus layaknya diff, cocok untuk skrip dan daftar.",
+      },
+      {
+        title: "Mengecek perubahan kecil di paragraf",
+        text: "Mode per kata menyorot kata atau spasi yang berubah tanpa menandai seluruh paragraf.",
+      },
+    ],
+    steps: [
+      "Tempel teks asli di kotak kiri dan teks baru di kotak kanan.",
+      "Pilih mode per baris atau per kata.",
+      "Lihat perbedaan berwarna hijau dan merah beserta ringkasannya.",
+      "Salin ringkasan perubahan bila perlu.",
+    ],
+    limits: [
+      "Total kedua teks dibatasi 200.000 karakter dan 12.000 potongan.",
+      "Mode per kata memecah teks berdasarkan spasi, jadi perbedaan spasi dan baris baru ikut terlihat.",
+      "Perbandingan menandai tambahan dan penghapusan, bukan memindahkan blok teks yang berpindah tempat.",
+      "Teks yang sangat berbeda panjangnya tetap dibandingkan, tetapi hasilnya bisa panjang dan padat.",
+    ],
+    privacy: PRIVACY_NOTE,
+    faq: [
+      {
+        question: "Apa bedanya mode per baris dan per kata?",
+        answer:
+          "Mode per baris membandingkan baris utuh dan menampilkan nomor baris lama dan baru. Mode per kata menandai kata yang berubah di dalam paragraf memakai garis bawah untuk tambahan dan coretan untuk penghapusan.",
+      },
+      {
+        question: "Apakah teks saya dikirim ke server?",
+        answer:
+          "Tidak. Perbandingan dihitung di browser dan teks tidak disimpan atau dikirim ke mana pun.",
+      },
+      {
+        question: "Apakah bisa menyalin ringkasan perbedaan?",
+        answer:
+          "Bisa. Tombol Salin ringkasan menyalin jumlah tambahan, penghapusan, dan bagian yang sama dalam satuan baris atau kata.",
+      },
+    ],
+  },
+  "remove-photo-metadata": {
+    intro: [
+      "Foto dari ponsel dan kamera sering menyimpan EXIF, koordinat GPS, model kamera, waktu pengambilan, hingga komentar di dalam file. Jika dibagikan apa adanya, data lokasi dan perangkat bisa ikut terbaca.",
+      "Utilo memeriksa metadata yang tertanam, lalu menggambar ulang foto ke kanvas dan menyimpannya kembali tanpa metadata.",
+    ],
+    when: [
+      {
+        title: "Mengirim foto ke grup atau media sosial",
+        text: "Buang koordinat GPS sebelum membagikan foto rumah, anak, atau acara pribadi.",
+      },
+      {
+        title: "Melamar kerja atau mengirim portofolio",
+        text: "Pastikan lokasi dan informasi perangkat tidak ikut terbawa di lampiran foto.",
+      },
+      {
+        title: "Memeriksa metadata sebelum mengunggah",
+        text: "Lihat jenis metadata yang ditemukan, seperti EXIF, GPS, XMP, komentar, atau profil warna, sebelum dihapus.",
+      },
+    ],
+    steps: [
+      "Pilih satu foto JPG, PNG, atau WebP.",
+      "Lihat daftar metadata yang terdeteksi di gambar.",
+      "Tekan Hapus metadata.",
+      "Periksa laporan sebelum dan sesudah, lalu unduh foto bersih.",
+    ],
+    limits: [
+      "Satu foto per proses, maksimal 25 MB.",
+      "Gambar disimpan ulang sehingga kualitas visual sedikit berubah; JPG memakai kualitas 92% dan WebP 95%.",
+      "PNG disimpan tanpa profil warna (ICC) agar metadata benar-benar bersih.",
+      "Metadata yang dikenali meliputi EXIF, GPS, XMP, komentar, teks PNG, stempel waktu, dan profil ICC. Data lain di luar daftar tetap hilang karena gambar ditulis ulang.",
+    ],
+    privacy: PRIVACY_NOTE,
+    faq: [
+      {
+        question: "Apakah lokasi GPS benar-benar hilang?",
+        answer:
+          "Ya. Foto ditulis ulang dari piksel kanvas sehingga semua metadata, termasuk GPS, tidak ikut tersimpan. Laporan Sesudah memastikan tidak ada metadata tersisa.",
+      },
+      {
+        question: "Mengapa ukuran file berubah?",
+        answer:
+          "Karena foto di-encode ulang. Ukuran bisa lebih kecil atau lebih besar tergantung format dan isi gambar.",
+      },
+      {
+        question: "Apakah bisa menghapus metadata banyak foto sekaligus?",
+        answer:
+          "Saat ini satu foto per proses agar laporan sebelum dan sesudah tetap jelas.",
+      },
+    ],
+  },
+  "scan-qr": {
+    intro: [
+      "QR code di screenshot, foto kemasan, atau poster bisa dibaca tanpa mengunggah gambar ke layanan luar. Utilo memindai gambar di browser menggunakan jsQR.",
+      "Pilih gambar JPG, PNG, atau WebP, lalu salin teksnya, unduh sebagai .txt, atau buka langsung jika isinya tautan http atau https.",
+    ],
+    when: [
+      {
+        title: "Membaca QR di screenshot",
+        text: "Ambil screenshot QR code yang dikirim lewat chat, lalu baca isinya tanpa aplikasi tambahan.",
+      },
+      {
+        title: "Menyalin tautan dari poster atau kemasan",
+        text: "Buka tautan yang tersandi di QR tanpa mengetik alamat panjang secara manual.",
+      },
+      {
+        title: "Memeriksa isi QR sebelum dibuka",
+        text: "Lihat teks lengkap lebih dulu agar kamu tahu ke mana tautan mengarah sebelum membukanya.",
+      },
+    ],
+    steps: [
+      "Pilih satu gambar berisi QR code.",
+      "Tekan Baca QR code.",
+      "Salin teks hasil, unduh .txt, atau buka tautan yang terdeteksi.",
+    ],
+    limits: [
+      "Hanya membaca QR code, bukan barcode satu dimensi.",
+      "Gambar yang buram, terpotong, atau tertutup bisa gagal terbaca dan menampilkan pesan QR tidak ditemukan.",
+      "Gambar besar diperkecil otomatis dan gambar kecil diperbesar hingga beberapa kali agar QR terbaca.",
+      "Satu gambar per proses, maksimal 25 MB.",
+    ],
+    privacy: PRIVACY_NOTE,
+    faq: [
+      {
+        question: "Apakah gambar dikirim ke server?",
+        answer:
+          "Tidak. Seluruh proses pembacaan berjalan di browser dan tidak ada gambar atau isi QR yang dikirim ke mana pun.",
+      },
+      {
+        question: "Kenapa QR tidak terbaca?",
+        answer:
+          "Pastikan seluruh pola QR terlihat, tidak terlalu miring, dan kontras dengan latar. Coba gambar yang lebih terang atau lebih dekat ke kode QR.",
+      },
+      {
+        question: "Apakah tautan langsung dibuka otomatis?",
+        answer:
+          "Tidak. Tautan hanya ditampilkan sebagai tombol. Kamu yang memutuskan untuk membukanya di tab baru.",
+      },
+    ],
+  },
+  "date-calculator": {
+    intro: [
+      "Hitung berapa hari antara dua tanggal, tanggal berapa setelah ditambah 30 hari atau 3 bulan, hingga usia lengkap dengan hari lahir dan ulang tahun berikutnya.",
+      "Semua perhitungan memakai kalender Gregorian dan tengah malam UTC agar tidak bergeser oleh zona waktu.",
+    ],
+    when: [
+      {
+        title: "Menghitung tenggat atau kontrak",
+        text: "Cari tanggal jatuh tempo dengan menambah hari, minggu, bulan, atau tahun dari tanggal mulai.",
+      },
+      {
+        title: "Menghitung usia",
+        text: "Masukkan tanggal lahir dan tanggal acuan untuk melihat usia dalam tahun, bulan, dan hari.",
+      },
+      {
+        title: "Mengetahui hari dalam minggu",
+        text: "Lihat hari apa tanggal hasil jatuh dan berapa hari lagi menuju ulang tahun berikutnya.",
+      },
+    ],
+    steps: [
+      "Pilih mode: selisih tanggal, tambah/kurang, atau usia.",
+      "Isi tanggal yang diperlukan. Pakai angka negatif untuk menghitung mundur.",
+      "Hasil muncul otomatis lengkap dengan nama hari.",
+    ],
+    limits: [
+      "Rentang tanggal yang didukung adalah tahun 1 sampai 9999.",
+      "Penambahan bulan dan tahun memakai pembulatan akhir bulan: 31 Januari ditambah 1 bulan menjadi 28 atau 29 Februari.",
+      "Tanggal acuan usia harus sama atau setelah tanggal lahir.",
+      "Tanggal lahir 29 Februari dihitung menjadi 28 Februari pada tahun non-kabisat.",
+    ],
+    privacy: PRIVACY_NOTE,
+    faq: [
+      {
+        question: "Apakah akhir pekan dikecualikan?",
+        answer:
+          "Tidak. Semua hari kalender dihitung, termasuk Sabtu, Minggu, dan hari libur.",
+      },
+      {
+        question: "Bagaimana jika menambah 1 bulan dari 31 Januari?",
+        answer:
+          "Hasilnya 28 Februari pada tahun biasa atau 29 Februari pada tahun kabisat, mengikuti jumlah hari bulan tujuan.",
+      },
+      {
+        question: "Apakah tanggal yang saya masukkan disimpan?",
+        answer:
+          "Tidak. Perhitungan berjalan di browser dan tanggal tidak dikirim ke server.",
+      },
+    ],
+  },
+  "discount-calculator": {
+    intro: [
+      "Hitung harga akhir setelah diskon tunggal, diskon bertumpuk, dan pajak. Diskon tambahan dihitung dari harga yang sudah didiskon, bukan dijumlahkan langsung.",
+      "Masukkan harga, persentase diskon, dan pajak opsional. Rincian setiap langkah langsung tampil.",
+    ],
+    when: [
+      {
+        title: "Memeriksa harga promo",
+        text: "Cocokkan harga di keranjang belanja dengan hitungan diskon sebelum membayar.",
+      },
+      {
+        title: "Menghitung diskon bertumpuk",
+        text: "Voucher 20% ditambah diskon member 10% dihitung bertingkat seperti aturan toko.",
+      },
+      {
+        title: "Menambah pajak",
+        text: "Masukkan persentase pajak untuk melihat total akhir setelah diskon.",
+      },
+    ],
+    steps: [
+      "Masukkan harga awal.",
+      "Isi diskon utama, diskon tambahan, dan pajak bila ada.",
+      "Lihat rincian hemat dan harga akhir.",
+      "Salin ringkasan harga bila perlu.",
+    ],
+    limits: [
+      "Persentase diskon dan pajak dibatasi 0-100%; harga tidak boleh negatif.",
+      "Input menerima koma atau titik desimal, termasuk pemisah ribuan gaya Indonesia.",
+      "Hasil ditampilkan hingga dua angka desimal dan tidak memakai simbol mata uang.",
+    ],
+    privacy: PRIVACY_NOTE,
+    faq: [
+      {
+        question: "Apakah diskon tambahan dijumlahkan?",
+        answer:
+          "Tidak. Diskon tambahan dihitung dari harga setelah diskon utama. Diskon 20% lalu 10% menghasilkan diskon efektif 28%, bukan 30%.",
+      },
+      {
+        question: "Bagaimana urutan pajak?",
+        answer:
+          "Pajak dihitung dari subtotal setelah semua diskon, lalu ditambahkan ke harga akhir.",
+      },
+      {
+        question: "Apakah angka bisa memakai koma?",
+        answer:
+          "Bisa. Koma dan titik desimal diterima, termasuk format ribuan seperti 250.000,50.",
+      },
+    ],
+  },
+  "bmi-calculator": {
+    intro: [
+      "BMI (indeks massa tubuh) adalah perkiraan kasar untuk membandingkan berat badan dengan tinggi badan. Utilo menghitungnya dari berat dalam kg dan tinggi dalam cm.",
+      "Hasil menampilkan nilai BMI, kategori dewasa WHO, rentang berat sehat, dan berapa kg untuk menuju rentang tersebut.",
+    ],
+    when: [
+      {
+        title: "Memantau berat badan",
+        text: "Catat perubahan berat badan dari waktu ke waktu dan lihat posisinya di kategori WHO.",
+      },
+      {
+        title: "Mengecek kategori BMI",
+        text: "Ketahui apakah nilai BMI berada di kategori kurang, normal, kelebihan, atau obesitas.",
+      },
+      {
+        title: "Mengetahui rentang berat sehat",
+        text: "Lihat batas bawah dan atas berat badan sehat untuk tinggi badanmu.",
+      },
+    ],
+    steps: [
+      "Masukkan berat badan dalam kg.",
+      "Masukkan tinggi badan dalam cm.",
+      "Lihat nilai BMI, kategori, rentang sehat, dan saran berat.",
+      "Salin ringkasan hasil bila perlu.",
+    ],
+    limits: [
+      "Berat yang diterima 1-1.000 kg dan tinggi 30-300 cm.",
+      "Kategori yang dipakai adalah kategori dewasa WHO: di bawah 18,5 kurang; 18,5-24,9 normal; 25-29,9 kelebihan; 30 atau lebih obesitas.",
+      "BMI tidak membedakan massa otot dan lemak, dan kategori dewasa tidak berlaku untuk anak, remaja, ibu hamil, atau atlet.",
+      "Hasil hanya perkiraan kasar dan bukan diagnosis medis.",
+    ],
+    privacy: PRIVACY_NOTE,
+    faq: [
+      {
+        question: "Bagaimana BMI dihitung?",
+        answer:
+          "Berat dalam kilogram dibagi kuadrat tinggi dalam meter. Contoh: 70 kg dengan tinggi 1,75 m menghasilkan BMI sekitar 22,9.",
+      },
+      {
+        question: "Apakah BMI akurat untuk semua orang?",
+        answer:
+          "Tidak. BMI tidak membedakan otot dan lemak serta tidak berlaku untuk anak, remaja, ibu hamil, atau atlet. Konsultasikan dengan tenaga kesehatan untuk penilaian yang lebih tepat.",
+      },
+      {
+        question: "Apakah data berat dan tinggi disimpan?",
+        answer:
+          "Tidak. Perhitungan berjalan di browser dan data tidak dikirim ke server.",
+      },
+    ],
+  },
   ...OFFICE_TOOL_COPY,
 };
 

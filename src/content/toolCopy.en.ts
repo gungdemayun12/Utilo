@@ -2284,6 +2284,353 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       { question: "What happens if the password is wrong?", answer: "The process fails and Utilo shows an error message. Try again with the correct password." },
     ],
   },
+  "clean-text": {
+    intro: [
+      "Text copied from PDFs, websites, or spreadsheets often carries double spaces, blank lines, duplicate rows, and even invisible characters that wreck the layout. Utilo cleans it all as soon as you paste.",
+      "Pick the rules you want, watch the output and statistics update live, then copy the result or download it as a .txt file.",
+    ],
+    when: [
+      {
+        title: "Tidy a list from a spreadsheet",
+        text: "Duplicate rows and extra spaces from Excel or Google Sheets can be cleaned in one pass, then sorted A-Z.",
+      },
+      {
+        title: "Clean meeting notes or transcripts",
+        text: "Paste notes or a transcript, remove blank lines and extra spaces, and make them easy to read again.",
+      },
+      {
+        title: "Strip invisible characters",
+        text: "Zero-width spaces and bidi marks from web pages often break formatting. Turn on remove invisible characters to clear them.",
+      },
+    ],
+    steps: [
+      "Paste or type text into the input box.",
+      "Tick the cleaning rules you want and choose a line sort order.",
+      "Check the result and the counts of lines, duplicates, and removed characters.",
+      "Copy the result or download it as .txt.",
+    ],
+    limits: [
+      "Up to 100,000 characters per run so the page stays responsive.",
+      "Sorting uses Indonesian collation rules that are numeric-aware and ignore letter case.",
+      "Duplicates are matched exactly after trailing edge spaces are trimmed.",
+      "All rules are enabled by default. Turn one off if those lines need to stay.",
+    ],
+    privacy: PRIVACY_NOTE_EN,
+    faq: [
+      {
+        question: "Can I change the line order?",
+        answer:
+          "Yes. Pick A-Z or Z-A in the settings panel. Choose None to keep the original order.",
+      },
+      {
+        question: "Why did some lines disappear?",
+        answer:
+          "Remove blank lines and remove duplicates are on by default. Turn either off if you want to keep those lines.",
+      },
+      {
+        question: "Is it always safe to remove invisible characters?",
+        answer:
+          "Only control and invisible format characters such as zero-width spaces and bidi marks are removed. Letters, numbers, punctuation, and emoji stay intact.",
+      },
+    ],
+  },
+  "compare-text": {
+    intro: [
+      "Comparing two versions of a document, note, or snippet by eye makes it easy to miss small edits. Utilo marks what was added and removed, and keeps matching parts visible for context.",
+      "Use line mode for code and lists, or word mode for paragraphs. Every comparison runs in your browser without sending your text anywhere.",
+    ],
+    when: [
+      {
+        title: "Review document revisions",
+        text: "Paste an old draft and a new draft to see which sentences or bullets appeared and disappeared.",
+      },
+      {
+        title: "Diff code or configuration",
+        text: "Line mode shows added and removed lines like a diff, which suits scripts and lists.",
+      },
+      {
+        title: "Spot small edits in paragraphs",
+        text: "Word mode highlights changed words or spaces without marking an entire paragraph.",
+      },
+    ],
+    steps: [
+      "Paste the original text in the left box and the new text in the right box.",
+      "Choose line or word mode.",
+      "Read the green and red differences together with the summary.",
+      "Copy the summary if you need it.",
+    ],
+    limits: [
+      "The combined text is limited to 200,000 characters and 12,000 tokens.",
+      "Word mode splits text on whitespace, so spacing and line-break changes show up too.",
+      "The comparison marks additions and removals; it does not detect moved blocks.",
+      "Texts with very different lengths still compare, but the output can be long and dense.",
+    ],
+    privacy: PRIVACY_NOTE_EN,
+    faq: [
+      {
+        question: "What is the difference between line and word mode?",
+        answer:
+          "Line mode compares whole lines and shows old and new line numbers. Word mode marks changed words inside paragraphs, underlining additions and striking through removals.",
+      },
+      {
+        question: "Is my text sent to a server?",
+        answer:
+          "No. The comparison runs in your browser and your text is never stored or uploaded.",
+      },
+      {
+        question: "Can I copy a summary of the differences?",
+        answer:
+          "Yes. The Copy summary button copies the number of additions, removals, and unchanged parts in lines or words.",
+      },
+    ],
+  },
+  "remove-photo-metadata": {
+    intro: [
+      "Photos from phones and cameras often store EXIF, GPS coordinates, camera model, capture time, and even comments inside the file. Shared as-is, your location and device details travel with them.",
+      "Utilo inspects the embedded metadata, then redraws the photo onto a canvas and saves it again without metadata.",
+    ],
+    when: [
+      {
+        title: "Share photos in groups or on social media",
+        text: "Strip GPS coordinates before sharing pictures of your home, children, or private events.",
+      },
+      {
+        title: "Apply for jobs or send a portfolio",
+        text: "Make sure location and device details do not ride along in photo attachments.",
+      },
+      {
+        title: "Inspect metadata before uploading",
+        text: "See which metadata is found, such as EXIF, GPS, XMP, comments, or color profiles, before removing it.",
+      },
+    ],
+    steps: [
+      "Select one JPG, PNG, or WebP photo.",
+      "Review the list of metadata detected in the image.",
+      "Press Remove metadata.",
+      "Check the before and after report, then download the clean photo.",
+    ],
+    limits: [
+      "One photo per run, up to 25 MB.",
+      "The image is re-encoded so visual quality changes slightly; JPG uses 92% quality and WebP 95%.",
+      "PNG is saved without its color profile (ICC) so the file is completely clean.",
+      "Recognized metadata includes EXIF, GPS, XMP, comments, PNG text, timestamps, and ICC profiles. Anything outside that list is gone too because the image is rewritten.",
+    ],
+    privacy: PRIVACY_NOTE_EN,
+    faq: [
+      {
+        question: "Is GPS location really removed?",
+        answer:
+          "Yes. The photo is rewritten from canvas pixels, so no metadata, including GPS, is carried over. The After report confirms no metadata remains.",
+      },
+      {
+        question: "Why does the file size change?",
+        answer:
+          "Because the photo is re-encoded. The size can end up smaller or larger depending on the format and image content.",
+      },
+      {
+        question: "Can I strip metadata from several photos at once?",
+        answer:
+          "Currently one photo is processed per run so the before and after report stays clear.",
+      },
+    ],
+  },
+  "scan-qr": {
+    intro: [
+      "QR codes in screenshots, packaging photos, or posters can be read without uploading the image to an outside service. Utilo scans images in your browser with jsQR.",
+      "Pick a JPG, PNG, or WebP image, then copy the text, download it as .txt, or open it directly when it contains an http or https link.",
+    ],
+    when: [
+      {
+        title: "Read a QR from a screenshot",
+        text: "Grab a screenshot of a QR code sent in chat and read it without installing another app.",
+      },
+      {
+        title: "Copy a link from a poster or package",
+        text: "Open the link encoded in a QR code without typing a long address by hand.",
+      },
+      {
+        title: "Inspect QR content before opening",
+        text: "Read the full text first so you know where a link leads before opening it.",
+      },
+    ],
+    steps: [
+      "Select one image containing a QR code.",
+      "Press Decode QR code.",
+      "Copy the decoded text, download it as .txt, or open a detected link.",
+    ],
+    limits: [
+      "Reads QR codes only, not one-dimensional barcodes.",
+      "Blurry, cropped, or covered images may fail and show a QR not found message.",
+      "Large images are scaled down automatically and small images are enlarged several times so the QR code is readable.",
+      "One image per run, up to 25 MB.",
+    ],
+    privacy: PRIVACY_NOTE_EN,
+    faq: [
+      {
+        question: "Is my image sent to a server?",
+        answer:
+          "No. Decoding runs entirely in your browser and neither the image nor the QR content is sent anywhere.",
+      },
+      {
+        question: "Why is my QR code not detected?",
+        answer:
+          "Make sure the whole QR pattern is visible, not too skewed, and contrasts with the background. Try a brighter or closer photo of the code.",
+      },
+      {
+        question: "Do links open automatically?",
+        answer:
+          "No. A link is only shown as a button. You decide whether to open it in a new tab.",
+      },
+    ],
+  },
+  "date-calculator": {
+    intro: [
+      "Find out how many days sit between two dates, what date comes 30 days or 3 months later, or calculate a full age including the birth weekday and next birthday.",
+      "Every calculation uses the Gregorian calendar and UTC midnight so time zones never shift the result.",
+    ],
+    when: [
+      {
+        title: "Work out a deadline or contract date",
+        text: "Find the due date by adding days, weeks, months, or years to a start date.",
+      },
+      {
+        title: "Calculate age",
+        text: "Enter a birth date and a reference date to see age in years, months, and days.",
+      },
+      {
+        title: "Check the weekday",
+        text: "See which weekday the result lands on and how many days remain until the next birthday.",
+      },
+    ],
+    steps: [
+      "Pick a mode: date difference, add / subtract, or age.",
+      "Fill in the dates you need. Use a negative amount to count backwards.",
+      "The result appears automatically together with the weekday name.",
+    ],
+    limits: [
+      "Supported dates run from year 1 to year 9999.",
+      "Adding months or years clamps to month end: January 31 plus one month becomes February 28 or 29.",
+      "The reference date for age must be on or after the birth date.",
+      "A February 29 birthday falls on February 28 in non-leap years.",
+    ],
+    privacy: PRIVACY_NOTE_EN,
+    faq: [
+      {
+        question: "Are weekends excluded?",
+        answer:
+          "No. Every calendar day is counted, including Saturdays, Sundays, and public holidays.",
+      },
+      {
+        question: "What happens when adding one month to January 31?",
+        answer:
+          "The result is February 28 in a regular year or February 29 in a leap year, following the number of days in the target month.",
+      },
+      {
+        question: "Are the dates I enter stored?",
+        answer:
+          "No. Calculations run in your browser and dates are never sent to a server.",
+      },
+    ],
+  },
+  "discount-calculator": {
+    intro: [
+      "Calculate the final price after a single discount, stacked discounts, and tax. An extra discount applies to the already-discounted price instead of being added on top.",
+      "Enter the price, discount percentages, and optional tax. The full step-by-step breakdown appears instantly.",
+    ],
+    when: [
+      {
+        title: "Check a sale price",
+        text: "Verify the cart total against the advertised discount before paying.",
+      },
+      {
+        title: "Work out stacked discounts",
+        text: "A 20% voucher followed by a 10% member discount is calculated in sequence, the way stores apply them.",
+      },
+      {
+        title: "Add tax",
+        text: "Enter the tax percentage to see the final total after all discounts.",
+      },
+    ],
+    steps: [
+      "Enter the original price.",
+      "Fill in the main discount, extra discount, and tax if any.",
+      "Review the savings breakdown and final price.",
+      "Copy the price summary if needed.",
+    ],
+    limits: [
+      "Discount and tax percentages are capped at 0-100%; the price cannot be negative.",
+      "Input accepts comma or dot decimals, including Indonesian-style thousands separators.",
+      "Results are shown with up to two decimal places and no currency symbol.",
+    ],
+    privacy: PRIVACY_NOTE_EN,
+    faq: [
+      {
+        question: "Are stacked discounts added together?",
+        answer:
+          "No. The extra discount applies to the price after the main discount. A 20% discount then 10% gives an effective 28% discount, not 30%.",
+      },
+      {
+        question: "In what order is tax applied?",
+        answer:
+          "Tax is calculated from the subtotal after all discounts, then added to the final price.",
+      },
+      {
+        question: "Can I use commas for decimals?",
+        answer:
+          "Yes. Both comma and dot decimals work, including thousands formats like 250,000.50 or 250.000,50.",
+      },
+    ],
+  },
+  "bmi-calculator": {
+    intro: [
+      "BMI (body mass index) is a rough estimate for comparing weight with height. Utilo calculates it from weight in kilograms and height in centimetres.",
+      "The result shows the BMI value, the WHO adult category, your healthy weight range, and how many kilograms lie between you and that range.",
+    ],
+    when: [
+      {
+        title: "Track weight changes",
+        text: "Record how your weight moves over time and where it sits in the WHO categories.",
+      },
+      {
+        title: "Check your BMI category",
+        text: "Find out whether your BMI falls in the underweight, normal, overweight, or obese range.",
+      },
+      {
+        title: "Find a healthy weight range",
+        text: "See the lower and upper healthy weight bounds for your height.",
+      },
+    ],
+    steps: [
+      "Enter your weight in kilograms.",
+      "Enter your height in centimetres.",
+      "Review the BMI value, category, healthy range, and weight advice.",
+      "Copy the summary if you need it.",
+    ],
+    limits: [
+      "Weight accepts 1-1,000 kg and height accepts 30-300 cm.",
+      "The categories are the WHO adult categories: below 18.5 underweight; 18.5-24.9 normal; 25-29.9 overweight; 30 or above obese.",
+      "BMI does not distinguish muscle from fat, and adult categories do not apply to children, teens, pregnant people, or athletes.",
+      "The result is a rough estimate, not a medical diagnosis.",
+    ],
+    privacy: PRIVACY_NOTE_EN,
+    faq: [
+      {
+        question: "How is BMI calculated?",
+        answer:
+          "Weight in kilograms divided by height in metres squared. For example, 70 kg at 1.75 m gives a BMI of about 22.9.",
+      },
+      {
+        question: "Is BMI accurate for everyone?",
+        answer:
+          "No. BMI does not distinguish muscle from fat and does not apply to children, teens, pregnant people, or athletes. Talk to a health professional for a proper assessment.",
+      },
+      {
+        question: "Is my weight and height data stored?",
+        answer:
+          "No. Calculations run in your browser and your data is never sent to a server.",
+      },
+    ],
+  },
   ...OFFICE_TOOL_COPY_EN,
 };
 

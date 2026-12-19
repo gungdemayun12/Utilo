@@ -20,7 +20,8 @@ export type ErrorCode =
   | "UTI-017"
   | "UTI-018"
   | "UTI-019"
-  | "UTI-020";
+  | "UTI-020"
+  | "UTI-021";
 
 type ErrorCopy = {
   title: string;
@@ -129,6 +130,11 @@ export const ERROR_CATALOG: Record<ErrorCode, ErrorCopy> = {
     message: "Rentang halaman di luar jangkauan dokumen.",
     recovery: "Pilih nomor halaman yang tersedia, lalu coba lagi.",
   },
+  "UTI-021": {
+    title: "QR tidak ditemukan",
+    message: "Tidak ada QR code yang bisa dibaca di gambar ini.",
+    recovery: "Coba gambar yang lebih jelas, lebih terang, atau lebih dekat ke kode QR.",
+  },
 };
 
 export const ERROR_CATALOG_EN: Record<ErrorCode, ErrorCopy> = {
@@ -231,6 +237,11 @@ export const ERROR_CATALOG_EN: Record<ErrorCode, ErrorCopy> = {
     title: "Invalid page",
     message: "The page range is outside the document.",
     recovery: "Pick a page number that exists, then try again.",
+  },
+  "UTI-021": {
+    title: "No QR code found",
+    message: "No readable QR code was found in this image.",
+    recovery: "Try a sharper, brighter, or closer photo of the QR code.",
   },
 };
 

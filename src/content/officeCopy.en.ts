@@ -373,4 +373,155 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
       },
     ],
   },
+  "xlsx-to-pdf": {
+    intro: [
+      "Excel is great for calculations, but PDF is safer to send or print because the layout never shifts. Utilo reads the .xlsx workbook, lays out each sheet as a table on PDF pages, and repeats the header row on every page.",
+      "Pick sheets, A4, F4, or Letter paper, orientation, and column scaling. Everything runs in your browser with no upload.",
+    ],
+    when: [
+      {
+        title: "Send a report to a manager or client",
+        text: "Turn a report sheet into a tidy PDF that looks the same on any device.",
+      },
+      {
+        title: "Print data for an archive",
+        text: "Set the paper and orientation so columns fit, then add page numbers.",
+      },
+      {
+        title: "Upload a document to a portal",
+        text: "Many portals accept only PDF. Convert the spreadsheet without opening Excel.",
+      },
+    ],
+    steps: [
+      "Select an Excel file (.xlsx).",
+      "Choose one sheet or all sheets.",
+      "Set paper, orientation, column scaling, and page numbers.",
+      "Press Excel to PDF and download the result.",
+    ],
+    limits: [
+      "XLSX only. Re-save legacy .xls files as .xlsx first.",
+      "Formulas are replaced by their last saved values; nothing is recalculated.",
+      "Charts and images are not drawn; only text and number cell content is carried over.",
+      "Characters unsupported by the PDF font are simplified, and the count is reported after processing.",
+      "Fit to page shrinks all columns to fit the page width; Favor readability uses larger type and may split wide columns across pages.",
+    ],
+    privacy: PRIVACY_NOTE_EN,
+    faq: [
+      {
+        question: "Are formulas recalculated?",
+        answer:
+          "No. Utilo uses the last saved values in the file. If you just changed formulas, open and save the workbook in Excel first.",
+      },
+      {
+        question: "How is the header row handled?",
+        answer:
+          "The first row of the sheet is treated as the column header and repeated at the top of every page in bold.",
+      },
+      {
+        question: "Can all sheets be converted at once?",
+        answer:
+          "Yes. Choose All sheets. Each sheet starts on a new page with the sheet name as its section title.",
+      },
+    ],
+  },
+  "xlsx-to-json": {
+    intro: [
+      "Spreadsheet data often needs to live in an app, API, or script. Utilo reads the .xlsx workbook and turns sheet contents into tidy JSON as an array of objects or an array of arrays.",
+      "Pick a sheet, set the header row, preview the JSON, then download the .json file.",
+    ],
+    when: [
+      {
+        title: "Prepare data for an API",
+        text: "Turn an Excel table into an array of JSON objects ready to paste into code or a test tool.",
+      },
+      {
+        title: "Move data into a NoSQL database",
+        text: "JSON documents feel more natural for document databases than spreadsheets.",
+      },
+      {
+        title: "Inspect workbook contents",
+        text: "Preview JSON to make sure columns, numbers, and rows were read correctly.",
+      },
+    ],
+    steps: [
+      "Select an Excel file (.xlsx).",
+      "Choose one sheet or all sheets.",
+      "Pick the array of objects or array of arrays shape.",
+      "Set the header row and pretty-printing, then press Excel to JSON.",
+    ],
+    limits: [
+      "XLSX only. Re-save legacy .xls files as .xlsx first.",
+      "Formulas are replaced by their last saved values; dates stay written as text.",
+      "Simple numbers become JSON numbers, while very long numbers stay text so precision is not lost.",
+      "When all sheets are selected and more than one has data, the result is a JSON object keyed by sheet name.",
+    ],
+    privacy: PRIVACY_NOTE_EN,
+    faq: [
+      {
+        question: "How are property names chosen?",
+        answer:
+          "From the header row. Empty or duplicate names get a numeric suffix so they never overwrite each other.",
+      },
+      {
+        question: "Do dates become date objects?",
+        answer:
+          "No. Excel dates are written as YYYY-MM-DD text so they never shift because of time zones.",
+      },
+      {
+        question: "Can the output be an array of arrays?",
+        answer:
+          "Yes. Pick the Array of arrays shape in the settings panel to write each row as an array of values.",
+      },
+    ],
+  },
+  "json-to-csv": {
+    intro: [
+      "JSON suits applications, but CSV is easier to open in Excel or share as a table. Utilo reads a .json file and builds rows and columns that open straight in a spreadsheet.",
+      "Supports arrays of objects, arrays of rows, a single object, and lists of values. A CSV preview appears before you download.",
+    ],
+    when: [
+      {
+        title: "Open JSON data in Excel or Sheets",
+        text: "Turn a JSON export into CSV so your team can inspect, filter, and pivot it.",
+      },
+      {
+        title: "Move data from an API",
+        text: "Paste an API response that is an array of objects and download it as a CSV table.",
+      },
+      {
+        title: "Tame nested data",
+        text: "Nested objects flatten into dotted column names such as address.city.",
+      },
+    ],
+    steps: [
+      "Select a JSON file (.json).",
+      "Pick the column delimiter: comma, semicolon, tab, or pipe.",
+      "Set the header row and nested object flattening options.",
+      "Press JSON to CSV and download the .csv file.",
+    ],
+    limits: [
+      "JSON text is limited to about 8 million characters per file.",
+      "JSON must be an array or an object, not a bare string or number.",
+      "Null values are written blank, while objects or arrays that are not flattened are written as JSON text.",
+      "With flattening off, nested objects are written as JSON text in a single cell.",
+    ],
+    privacy: PRIVACY_NOTE_EN,
+    faq: [
+      {
+        question: "Which JSON shapes are supported?",
+        answer:
+          "Arrays of objects, arrays of row arrays, a single object, and value lists such as [1, 2, 3]. Each shape is written as a matching table.",
+      },
+      {
+        question: "How are nested objects handled?",
+        answer:
+          "By default keys are joined with dots, so name.first becomes one column. Turn flattening off to keep nested objects as JSON text.",
+      },
+      {
+        question: "Why do I get an invalid JSON error?",
+        answer:
+          "Check for trailing commas, missing quotes, or text outside square or curly brackets. Utilo shows a message when the file cannot be parsed as JSON.",
+      },
+    ],
+  },
 };

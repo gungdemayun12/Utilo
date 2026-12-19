@@ -90,4 +90,37 @@ export const OFFICE_TOOLS_EN: Record<OfficeToolId, ToolLocalizedFields> = {
     seoDescription:
       "Convert CSV to JSON with column headers, automatic delimiter detection, and a result preview. Runs on your device, no upload.",
   },
+  "xlsx-to-pdf": {
+    name: "Excel to PDF",
+    wordmark: "Excel to PDF",
+    description: "Turn an Excel spreadsheet (.xlsx) into a tidy PDF.",
+    detail:
+      "Pick sheets, paper size, orientation, and column scaling. The header row repeats on every page and page numbers are optional.",
+    h1: "Turn Excel spreadsheets into PDFs.",
+    seoTitle: "Excel to PDF Online: XLSX to Tidy PDF",
+    seoDescription:
+      "Convert XLSX workbooks to PDF with sheet selection, A4/F4/Letter paper, orientation, column scaling, and page numbers. Runs in your browser with no upload.",
+  },
+  "xlsx-to-json": {
+    name: "Excel to JSON",
+    wordmark: "Excel to JSON",
+    description: "Convert an Excel spreadsheet (.xlsx) into JSON data.",
+    detail:
+      "Pick a sheet, the array of objects or array of arrays shape, an optional header row, and pretty-printing.",
+    h1: "Turn Excel spreadsheets into JSON.",
+    seoTitle: "Excel to JSON Online: XLSX to JSON",
+    seoDescription:
+      "Convert XLSX to JSON: choose sheets, object or array rows, header row, and pretty-printing. Live preview, no upload.",
+  },
+  "json-to-csv": {
+    name: "JSON to CSV",
+    wordmark: "JSON to CSV",
+    description: "Turn a JSON file into CSV that opens cleanly in Excel.",
+    detail:
+      "Supports arrays of objects, arrays of rows, a single object, and lists of values. Nested objects flatten with dots.",
+    h1: "Turn JSON into CSV.",
+    seoTitle: "JSON to CSV Online: Convert JSON to a Table",
+    seoDescription:
+      "Convert JSON files to CSV: arrays of objects, arrays of rows, or a single object. Flatten nested objects, pick a delimiter, preview the result. No upload.",
+  },
 };

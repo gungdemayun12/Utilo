@@ -17,7 +17,7 @@ export function resolveMimeType(
 
 export function extensionForMime(
   mime: "image/jpeg" | "image/png" | "image/webp",
-): string {
+): "jpg" | "png" | "webp" {
   if (mime === "image/png") return "png";
   if (mime === "image/webp") return "webp";
   return "jpg";
