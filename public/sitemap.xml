@@ -64,6 +64,11 @@
   <url><loc>https://utilo.vercel.app/tanda-tangan</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://utilo.vercel.app/buat-cv</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://utilo.vercel.app/buat-invoice</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://utilo.vercel.app/pembuat-twibbon</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://utilo.vercel.app/kolase-foto</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://utilo.vercel.app/gambar-ke-gif</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://utilo.vercel.app/kartu-ucapan</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://utilo.vercel.app/watermark-gambar</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://utilo.vercel.app/privasi</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://utilo.vercel.app/syarat</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>
   <url><loc>https://utilo.vercel.app/tentang</loc><changefreq>monthly</changefreq><priority>0.4</priority></url>

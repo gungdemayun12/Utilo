@@ -1,4 +1,5 @@
 import { OFFICE_TOOL_COPY_EN } from "./officeCopy.en";
+import { CREATIVE_TOOL_COPY_EN } from "./creativeCopy.en";
 import type { FaqItem, ToolCopy } from "./toolCopy";
 import type { ToolId } from "./tools";
 
@@ -2632,6 +2633,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
     ],
   },
   ...OFFICE_TOOL_COPY_EN,
+  ...CREATIVE_TOOL_COPY_EN,
 };
 
 export const HOME_FAQ_EN: FaqItem[] = [

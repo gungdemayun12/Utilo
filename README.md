@@ -61,6 +61,11 @@ Antarmuka mendukung mode tema Terang, Gelap, dan mengikuti Sistem (dengan transi
 - **Pas Foto** (`/pas-foto`): potong ke 2x3, 3x4, atau 4x6 cm pada 300 DPI.
 - **Hapus Metadata Foto** (`/hapus-metadata-foto`): periksa EXIF, GPS, XMP, komentar, dan profil warna, lalu unduh foto bersih tanpa metadata.
 - **Pembaca QR** (`/scan-qr`): baca isi QR code dari gambar JPG, PNG, atau WebP secara offline; salin teks, unduh `.txt`, atau buka tautan http/https.
+- **Pembuat Twibbon** (`/pembuat-twibbon`): pasang foto ke bingkai bawaan atau PNG transparan sendiri; atur posisi, zoom, rotasi, latar transparan, format, dan ukuran kanvas.
+- **Kolase & Photostrip Foto** (`/kolase-foto`): susun sampai 16 foto dalam grid atau photostrip dengan tema, pola, latar, bingkai, penyesuaian posisi tiap foto, serta judul, nama, dan tanggal.
+- **Pembuat GIF dari Gambar** (`/gambar-ke-gif`): gabungkan sampai 50 gambar jadi GIF beranimasi; atur urutan, durasi tiap frame, ukuran, latar, jumlah warna, dan pengulangan dengan pratinjau langsung.
+- **Kartu Ucapan & Kutipan** (`/kartu-ucapan`): buat kartu ucapan atau kutipan dengan tema, pola, bingkai, foto latar, pilihan font, ukuran teks, dan rasio kartu.
+- **Watermark Gambar** (`/watermark-gambar`): tempel watermark teks atau logo pada satu atau banyak gambar sekaligus, dengan posisi, rotasi, garis tepi, bayangan, pola ubin, serta keluaran PNG, JPG, atau WebP.
 
 ### Utilitas
 
@@ -85,8 +90,9 @@ Antarmuka mendukung mode tema Terang, Gelap, dan mengikuti Sistem (dengan transi
 - `jszip` untuk hasil batch dan membaca/menulis paket XLSX
 - `jsqr` untuk membaca QR code dari gambar
 - `qrcode` untuk membuat QR code PNG dan SVG
+- `gifenc` untuk menyusun GIF beranimasi di browser
 - `lucide-react` untuk ikon
-- `@fontsource/*` untuk font kursif tanda tangan yang di-host sendiri
+- `@fontsource/*` untuk font kursif tanda tangan dan font kreatif yang di-host sendiri
 - `vite-plugin-pwa` untuk manifest dan service worker
 
 ## Menjalankan
@@ -122,7 +128,8 @@ src/
     format/     byte, nama file, angka
     fs/         unduhan, share, ZIP
     i18n/       store bahasa aktif dan helper terjemahan non-React
-    image/      decode, encode, resize, putar, crop pas foto, avatar bulat, hapus latar (cutout.ts)
+    image/      decode, encode, resize, putar, crop pas foto, avatar bulat, hapus latar (cutout.ts),
+                kreatif (creative, twibbon, kolase, GIF, kartu ucapan, watermark)
     pdf/        pdfjs, pdf-lib, kompresi, susun/pangkas/edit halaman,
                 transparansi, ratakan, metadata, hitam putih, bandingkan,
                 teks ke PDF, mesin CV (resume)
@@ -149,6 +156,8 @@ Batas mengikuti perangkat dan memori yang tersedia:
 - Teks: Rapikan Teks menerima sampai 100.000 karakter; Bandingkan Teks sampai 200.000 karakter gabungan dan 12.000 potongan perbandingan.
 - JSON ke CSV: teks JSON dibatasi sekitar 8 juta karakter; JSON harus berupa array atau objek.
 - Gambar: Hapus Metadata Foto memproses satu foto sampai 25 MB dan menulis ulang gambar (JPG kualitas 92%, WebP 95%, PNG tanpa profil warna) sehingga kualitas visual sedikit berubah. Pembaca QR memproses satu gambar sampai 25 MB dan hanya membaca QR code, bukan barcode satu dimensi; gambar buram atau terpotong bisa gagal terbaca.
+- Kreatif: Twibbon memakai satu foto dan opsional satu bingkai PNG; Kolase memuat maksimal 16 foto dengan grid 1–8 kolom/baris (maksimal 16 sel) dan kanvas 256–4096 px; GIF memuat sampai 50 frame, durasi 20–10.000 ms per frame, serta sisi 32–1600 px; Kartu Ucapan menerima kanvas 256–4096 px per sisi; Watermark memproses sampai 50 gambar sekali jalan (total 200 MB) dan hasil batch dikemas sebagai ZIP.
+- Kreatif: font (Instrument Sans, Instrument Serif, IBM Plex Mono, Dancing Script, Great Vibes, Pacifico, Sacramento, Satisfy) ikut dibundel sehingga hasil konsisten offline. GIF memakai palet 64/128/256 warna; kecepatan putar bisa sedikit berbeda antar penampil GIF. Watermark dengan format Asli mempertahankan format masukan, sedangkan PNG tanpa kompresi lossy dan JPG/WebP memakai pengaturan kualitas.
 
 ## Privasi
 
@@ -156,7 +165,7 @@ Tidak ada endpoint unggah, analytics pihak ketiga, atau cookie pelacakan. Berkas
 
 Beberapa data memang ditulis ke `localStorage` dengan awalan `utilo:`: preferensi seperti tema, bahasa, dan pilihan terakhir tiap alat; draf CV beserta foto profilnya; serta teks tanda tangan. Draf CV bisa dihapus lewat tombol Hapus draf di halaman Pembuat CV, dan seluruhnya bisa dihapus lewat pengaturan situs. Service worker hanya menyimpan aset aplikasi.
 
-Font kursif untuk Pembuat Tanda Tangan ikut dibundel bersama aplikasi (`@fontsource`), jadi halaman alat tidak memuat font, skrip, atau apa pun dari domain lain.
+Font kursif untuk Pembuat Tanda Tangan dan font kreatif untuk Twibbon, Kolase, Kartu Ucapan, serta Watermark ikut dibundel bersama aplikasi (`@fontsource`), jadi halaman alat tidak memuat font, skrip, atau apa pun dari domain lain.
 
 Semua nama unduhan diberi akhiran `-utilo` sebelum ekstensi lewat `providerName()` di `src/lib/format/names.ts`. Penanda ini hanya menyentuh nama berkas, bukan isi berkas: halaman PDF, gambar, dan teks di dalamnya tetap bersih.
 
@@ -178,6 +187,7 @@ node .screens/verify-cv.mjs         # pemeriksaan khusus Pembuat CV
 node .screens/verify-signature.mjs  # pemeriksaan khusus Pembuat Tanda Tangan
 node .screens/verify-office.mjs     # pemeriksaan khusus alat Office dan pencarian/filter beranda
 node .screens/verify-tools.mjs      # pemeriksaan 10 alat baru: Excel, JSON, teks, metadata, QR, kalkulator
+node .screens/verify-creative.mjs   # pemeriksaan 5 alat kreatif: Twibbon, Kolase, GIF, Kartu Ucapan, Watermark
 node .screens/cv-variants.mjs       # tulis ketiga template CV jadi PDF
 node .screens/pdf-pages.mjs .screens/downloads/cv-test.pdf  # teks per halaman PDF
 node .screens/pdf-view.mjs .screens/downloads/cv-test.pdf .screens/cv-pdf-a4.png  # render PDF CV jadi gambar

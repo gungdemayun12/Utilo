@@ -205,6 +205,21 @@ const DiscountCalculatorPage = lazy(async () => ({
 const BmiCalculatorPage = lazy(async () => ({
   default: (await import("./features/bmi-calculator/BmiCalculatorPage")).BmiCalculatorPage,
 }));
+const TwibbonPage = lazy(async () => ({
+  default: (await import("./features/twibbon/TwibbonPage")).TwibbonPage,
+}));
+const PhotoCollagePage = lazy(async () => ({
+  default: (await import("./features/photo-collage/PhotoCollagePage")).PhotoCollagePage,
+}));
+const ImageToGifPage = lazy(async () => ({
+  default: (await import("./features/image-to-gif/ImageToGifPage")).ImageToGifPage,
+}));
+const GreetingCardPage = lazy(async () => ({
+  default: (await import("./features/greeting-card/GreetingCardPage")).GreetingCardPage,
+}));
+const ImageWatermarkPage = lazy(async () => ({
+  default: (await import("./features/image-watermark/ImageWatermarkPage")).ImageWatermarkPage,
+}));
 const PrivacyPage = lazy(async () => ({
   default: (await import("./features/legal/PrivacyPage")).PrivacyPage,
 }));
@@ -358,6 +373,11 @@ export default function App() {
             <Route path="/kalkulator-tanggal" element={<DateCalculatorPage />} />
             <Route path="/kalkulator-diskon" element={<DiscountCalculatorPage />} />
             <Route path="/kalkulator-bmi" element={<BmiCalculatorPage />} />
+            <Route path="/pembuat-twibbon" element={<TwibbonPage />} />
+            <Route path="/kolase-foto" element={<PhotoCollagePage />} />
+            <Route path="/gambar-ke-gif" element={<ImageToGifPage />} />
+            <Route path="/kartu-ucapan" element={<GreetingCardPage />} />
+            <Route path="/watermark-gambar" element={<ImageWatermarkPage />} />
             <Route path="/privasi" element={<PrivacyPage />} />
             <Route path="/syarat" element={<TermsPage />} />
             <Route path="/tentang" element={<AboutPage />} />
@@ -662,6 +682,90 @@ export default function App() {
             <Route
               path="/bmi-calculator"
               element={<Navigate to="/kalkulator-bmi" replace />}
+            />
+            <Route
+              path="/twibbon"
+              element={<Navigate to="/pembuat-twibbon" replace />}
+            />
+            <Route
+              path="/twibbon-maker"
+              element={<Navigate to="/pembuat-twibbon" replace />}
+            />
+            <Route
+              path="/photo-collage"
+              element={<Navigate to="/kolase-foto" replace />}
+            />
+            <Route
+              path="/collage"
+              element={<Navigate to="/kolase-foto" replace />}
+            />
+            <Route
+              path="/photostrip"
+              element={<Navigate to="/kolase-foto" replace />}
+            />
+            <Route
+              path="/strip-foto"
+              element={<Navigate to="/kolase-foto" replace />}
+            />
+            <Route
+              path="/kolase"
+              element={<Navigate to="/kolase-foto" replace />}
+            />
+            <Route
+              path="/image-to-gif"
+              element={<Navigate to="/gambar-ke-gif" replace />}
+            />
+            <Route
+              path="/gif-maker"
+              element={<Navigate to="/gambar-ke-gif" replace />}
+            />
+            <Route
+              path="/buat-gif"
+              element={<Navigate to="/gambar-ke-gif" replace />}
+            />
+            <Route
+              path="/pembuat-gif"
+              element={<Navigate to="/gambar-ke-gif" replace />}
+            />
+            <Route
+              path="/images-to-gif"
+              element={<Navigate to="/gambar-ke-gif" replace />}
+            />
+            <Route
+              path="/greeting-card"
+              element={<Navigate to="/kartu-ucapan" replace />}
+            />
+            <Route
+              path="/quote-card"
+              element={<Navigate to="/kartu-ucapan" replace />}
+            />
+            <Route
+              path="/card-maker"
+              element={<Navigate to="/kartu-ucapan" replace />}
+            />
+            <Route
+              path="/pembuat-kartu"
+              element={<Navigate to="/kartu-ucapan" replace />}
+            />
+            <Route
+              path="/kutipan"
+              element={<Navigate to="/kartu-ucapan" replace />}
+            />
+            <Route
+              path="/image-watermark"
+              element={<Navigate to="/watermark-gambar" replace />}
+            />
+            <Route
+              path="/watermark-foto"
+              element={<Navigate to="/watermark-gambar" replace />}
+            />
+            <Route
+              path="/watermark-image"
+              element={<Navigate to="/watermark-gambar" replace />}
+            />
+            <Route
+              path="/tanda-air-gambar"
+              element={<Navigate to="/watermark-gambar" replace />}
             />
 
             <Route path="*" element={<NotFoundPage />} />

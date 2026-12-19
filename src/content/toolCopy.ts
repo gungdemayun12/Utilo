@@ -1,5 +1,6 @@
 import type { Locale } from "../lib/i18n/locale";
 import { OFFICE_TOOL_COPY } from "./officeCopy";
+import { CREATIVE_TOOL_COPY } from "./creativeCopy";
 import { HOME_FAQ_EN, TOOL_COPY_EN } from "./toolCopy.en";
 import type { ToolId } from "./tools";
 
@@ -2650,6 +2651,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
     ],
   },
   ...OFFICE_TOOL_COPY,
+  ...CREATIVE_TOOL_COPY,
 };
 
 export const HOME_FAQ: FaqItem[] = [

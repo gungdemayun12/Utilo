@@ -50,6 +50,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { OFFICE_TOOLS, type OfficeToolId } from "./officeTools";
+import { CREATIVE_TOOLS, type CreativeToolId } from "./creativeTools";
 
 export type ToolCategory = "pdf" | "image" | "utility" | "document" | "office";
 
@@ -106,7 +107,8 @@ export type ToolId =
   | "date-calculator"
   | "discount-calculator"
   | "bmi-calculator"
-  | OfficeToolId;
+  | OfficeToolId
+  | CreativeToolId;
 
 export type ToolDefinition = {
   id: ToolId;
@@ -901,6 +903,7 @@ export const TOOLS: ToolDefinition[] = [
       "Hitung BMI dari berat dan tinggi badan, lihat kategori WHO, rentang berat sehat, dan selisih menuju rentang ideal. Gratis di browser.",
   },
   ...OFFICE_TOOLS,
+  ...CREATIVE_TOOLS,
 ];
 
 import type { Locale } from "../lib/i18n/locale";

@@ -1,5 +1,6 @@
 import type { ToolDefinition, ToolId } from "./tools";
 import { OFFICE_TOOLS_EN } from "./officeTools.en";
+import { CREATIVE_TOOLS_EN } from "./creativeTools.en";
 
 export type ToolLocalizedFields = Pick<
   ToolDefinition,
@@ -578,4 +579,5 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
       "Calculate BMI from your weight and height, see the WHO category, healthy weight range, and how far you are from it. Free in your browser.",
   },
   ...OFFICE_TOOLS_EN,
+  ...CREATIVE_TOOLS_EN,
 };
