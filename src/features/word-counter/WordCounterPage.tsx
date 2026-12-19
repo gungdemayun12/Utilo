@@ -101,16 +101,16 @@ export function WordCounterPage() {
               ) : null}
             </div>
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
                 <WholeWord
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Teks tidak dikirim ke server.",
-                    "Text is never sent to a server.",
+                    "Jumlah karakter mencakup spasi, sedangkan kata dipisahkan oleh spasi dan baris baru.",
+                    "The character count includes spaces, while words are separated by spaces and line breaks.",
                   )}
                 </p>
               </div>

@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { Info } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Dropzone } from "../../components/files/Dropzone";
 import { ErrorAlerts } from "../../components/tools/ErrorAlerts";
@@ -302,16 +302,16 @@ export function TextToPdfPage() {
               </Alert>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Teks tidak pernah dikirim ke server. Karakter di luar abjad Latin, seperti emoji dan aksara non-Latin, disederhanakan agar cocok dengan font standar PDF.",
-                    "Your text is never sent to a server. Characters outside the Latin alphabet, such as emoji and non-Latin scripts, are simplified to fit the standard PDF fonts.",
+                    "Karakter di luar abjad Latin, seperti emoji dan aksara non-Latin, disederhanakan agar cocok dengan font standar PDF.",
+                    "Characters outside the Latin alphabet, such as emoji and non-Latin scripts, are simplified to fit the standard PDF fonts.",
                   )}
                 </p>
               </div>

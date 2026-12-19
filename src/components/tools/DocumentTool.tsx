@@ -1,4 +1,4 @@
-import { FileText, ShieldCheck } from "lucide-react";
+import { FileText, Info } from "lucide-react";
 import {
   useCallback,
   useEffect,
@@ -164,7 +164,10 @@ export function DocumentTool({
       <ToolWorkbench
         main={
           <>
-            <div className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5">
+            <div
+              data-workbench-preview
+              className="rounded-panel border border-paper-300 bg-surface p-4 shadow-card md:p-5"
+            >
               <Dropzone
                 accept={accept}
                 onFiles={(incoming) => void handleFiles(incoming)}
@@ -209,7 +212,7 @@ export function DocumentTool({
             {warningNote ? (
               <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
                 <div className="flex items-start gap-3">
-                  <ShieldCheck
+                  <Info
                     className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
                     aria-hidden="true"
                   />
@@ -299,7 +302,7 @@ export function DocumentTool({
                 onClear={job.reset}
               />
               {result.preview ? (
-                <div className="rounded-panel border border-paper-200 bg-surface p-5 shadow-card">
+                <div className="rounded-panel border border-paper-300 bg-surface p-5 shadow-card">
                   <h3 className="text-sm font-medium text-paper-900">
                     {result.preview.label}
                   </h3>

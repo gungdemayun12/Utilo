@@ -1,4 +1,4 @@
-import { Braces, Check, Copy, Download, ShieldCheck, Trash2 } from "lucide-react";
+import { Braces, Check, Copy, Download, Info, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import {
   AsideBlock,
@@ -206,16 +206,16 @@ export function JsonFormatterPage() {
               ) : null}
             </div>
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "JSON diparsing dengan batas ukuran dan batas kedalaman untuk mencegah crash atau prototype pollution. Data tidak meninggalkan perangkat.",
-                    "JSON is parsed with size and depth limits to prevent crashes or prototype pollution. Data never leaves your device.",
+                    "JSON diparsing dengan batas ukuran dan batas kedalaman untuk mencegah crash atau prototype pollution.",
+                    "JSON is parsed with size and depth limits to prevent crashes or prototype pollution.",
                   )}
                 </p>
               </div>
@@ -248,7 +248,7 @@ export function JsonFormatterPage() {
                   type="checkbox"
                   checked={sortKeys}
                   onChange={(e) => setSortKeys(e.target.checked)}
-                  className="h-4 w-4 rounded border-paper-400 accent-accent-600"
+                  className="h-4 w-4 rounded border-paper-500 accent-accent-600"
                 />
                 <span>{t("Urutkan key A-Z", "Sort keys A-Z")}</span>
               </label>

@@ -1,4 +1,4 @@
-import { Images, RotateCcw, ShieldCheck } from "lucide-react";
+import { Images, Info, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CheckField } from "../../components/creative/CheckField";
 import { ColorControl } from "../../components/creative/ColorControl";
@@ -39,11 +39,13 @@ import { baseName, sanitizeFileName } from "../../lib/format/names";
 import {
   collageOutputSize,
   COLLAGE_CANVAS_PRESETS,
+  COLLAGE_FRAME_STYLES,
   COLLAGE_LAYOUTS,
   COLLAGE_MAX_CELLS,
   COLLAGE_MAX_GRID,
   COLLAGE_MAX_SIZE,
   COLLAGE_MIN_SIZE,
+  COLLAGE_PHOTO_FILTERS,
   COLLAGE_THEMES,
   DEFAULT_COLLAGE_ADJUSTMENT,
   drawCollagePhotoCell,
@@ -53,8 +55,10 @@ import {
   isCollageGridValid,
   renderCollage,
   resolveCollageTheme,
+  type CollageFrameStyle,
   type CollageLayoutId,
   type CollagePhotoAdjustment,
+  type CollagePhotoFilter,
   type CollageSettings,
   type CollageTextAlign,
   type CollageThemeId,
@@ -84,6 +88,9 @@ function createDefaults(locale: "id" | "en"): CollageSettings {
     bgColor: null,
     accentColor: null,
     textColor: null,
+    frameStyle: "none",
+    frameColor: "#FFFFFF",
+    photoFilter: "none",
     padding: 48,
     gap: 16,
     radius: 16,
@@ -132,7 +139,6 @@ export function PhotoCollagePage() {
     Record<string, CollagePhotoAdjustment>
   >(ADJUSTMENTS_KEY, {});
   const [selectedPhotoId, setSelectedPhotoId] = useState("");
-
   const files = picker.files;
   const images = useSourceImages(files);
   const processing = job.isProcessing;
@@ -365,6 +371,24 @@ export function PhotoCollagePage() {
     { value: "right", label: t("Kanan", "Right") },
   ];
 
+  const frameStyleOptions = COLLAGE_FRAME_STYLES.map((item) => ({
+    value: item.id,
+    label: t(item.label, item.labelEn),
+  }));
+  const frameStyleItem =
+    COLLAGE_FRAME_STYLES.find((item) => item.id === settings.frameStyle) ??
+    COLLAGE_FRAME_STYLES[0];
+  const frameStyleLabel = t(frameStyleItem.label, frameStyleItem.labelEn);
+
+  const photoFilterOptions = COLLAGE_PHOTO_FILTERS.map((item) => ({
+    value: item.id,
+    label: t(item.label, item.labelEn),
+  }));
+  const photoFilterItem =
+    COLLAGE_PHOTO_FILTERS.find((item) => item.id === settings.photoFilter) ??
+    COLLAGE_PHOTO_FILTERS[0];
+  const photoFilterLabel = t(photoFilterItem.label, photoFilterItem.labelEn);
+
   const summaryItems = [
     {
       label: t("Tata letak", "Layout"),
@@ -375,6 +399,12 @@ export function PhotoCollagePage() {
       value: `${formatCount(output.width)} x ${formatCount(output.height)}`,
     },
     { label: t("Tema", "Theme"), value: themeLabel },
+    ...(settings.frameStyle !== "none"
+      ? [{ label: t("Bingkai", "Frame"), value: frameStyleLabel }]
+      : []),
+    ...(settings.photoFilter !== "none"
+      ? [{ label: t("Filter foto", "Photo filter"), value: photoFilterLabel }]
+      : []),
     {
       label: t("Foto", "Photos"),
       value: t(
@@ -483,7 +513,10 @@ export function PhotoCollagePage() {
             </div>
 
             {files.length > 0 ? (
-              <div className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5">
+              <div
+                data-workbench-preview
+                className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5"
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-sm font-medium text-paper-900">
                     {t("Pratinjau kolase", "Collage preview")}
@@ -511,16 +544,16 @@ export function PhotoCollagePage() {
               </div>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Semua foto diproses di browser dan tidak diunggah ke server. Foto asli tidak diubah.",
-                    "All photos are processed in your browser and never uploaded to a server. Original photos are untouched.",
+                    "Foto disusun ke kanvas sesuai grid, tema, dan penyesuaian tiap foto. Foto asli tidak diubah.",
+                    "Photos are arranged on the canvas using the grid, theme, and per-photo adjustments. Original photos are untouched.",
                   )}
                 </p>
               </div>
@@ -756,6 +789,66 @@ export function PhotoCollagePage() {
                 >
                   {t("Kembalikan ke tema", "Reset to theme")}
                 </Button>
+              </div>
+            </AsideBlock>
+
+            <AsideBlock>
+              <Fieldset
+                legend={t("Bingkai photo booth", "Photo booth frame")}
+                hint={t(
+                  "Bingkai dekoratif di sekeliling kolase. Pilih Photobooth untuk kartu putih ala studio foto atau Strip film untuk efek negatif.",
+                  "A decorative frame around the collage. Pick Photobooth for a white studio-style card or Film strip for a negative look.",
+                )}
+              >
+                <RadioChips
+                  name="collage-frame-style"
+                  label={t("Bingkai photo booth", "Photo booth frame")}
+                  value={settings.frameStyle}
+                  options={frameStyleOptions}
+                  onChange={(value) =>
+                    update({ frameStyle: value as CollageFrameStyle })
+                  }
+                  disabled={processing}
+                />
+              </Fieldset>
+
+              <div className="mt-4">
+                <ColorControl
+                  id="collage-frame-color"
+                  label={t("Warna bingkai photo booth", "Photo booth frame color")}
+                  value={settings.frameColor}
+                  onChange={(value) => update({ frameColor: value })}
+                  disabled={processing || settings.frameStyle !== "photobooth"}
+                  hint={
+                    settings.frameStyle === "photobooth"
+                      ? undefined
+                      : t(
+                          "Pilih bingkai Photobooth untuk mengatur warnanya. Strip film memakai warna gelap tetap.",
+                          "Pick the Photobooth frame to change its color. Film strip uses a fixed dark color.",
+                        )
+                  }
+                />
+              </div>
+
+              <div className="mt-4">
+                <Fieldset
+                  legend={t("Filter foto", "Photo filter")}
+                  hint={t(
+                    "Warna dan tone foto berubah tanpa mengubah file asli.",
+                    "Photo colors and tones change without altering the original file.",
+                  )}
+                >
+                  <RadioChips
+                    name="collage-photo-filter"
+                    label={t("Filter foto", "Photo filter")}
+                    value={settings.photoFilter}
+                    options={photoFilterOptions}
+                    onChange={(value) =>
+                      update({ photoFilter: value as CollagePhotoFilter })
+                    }
+                    disabled={processing}
+                  />
+                </Fieldset>
               </div>
             </AsideBlock>
 
@@ -1276,9 +1369,13 @@ export function PhotoCollagePage() {
         }
       />
 
-      {files.length > 0 && !processing && !job.result ? (
+      {!processing && !job.result ? (
         <StickyActionBar
-          countLabel={`${formatCount(usedFiles.length)} ${t("foto", "photos")} / ${grid.cols} × ${grid.rows} / ${formatCount(output.width)} x ${formatCount(output.height)} px`}
+          countLabel={
+            files.length > 0
+              ? `${formatCount(usedFiles.length)} ${t("foto", "photos")} / ${grid.cols} × ${grid.rows} / ${formatCount(output.width)} x ${formatCount(output.height)} px`
+              : `${grid.cols} × ${grid.rows} / ${formatCount(output.width)} x ${formatCount(output.height)} px`
+          }
           buttonLabel={t("Buat kolase", "Make collage")}
           onClick={handleProcess}
           disabled={disabled}

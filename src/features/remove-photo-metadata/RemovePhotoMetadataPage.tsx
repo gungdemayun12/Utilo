@@ -1,4 +1,4 @@
-import { ImageOff, ShieldCheck } from "lucide-react";
+import { ImageOff, Info } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import { Dropzone } from "../../components/files/Dropzone";
 import { FileList } from "../../components/files/FileList";
@@ -297,8 +297,8 @@ export function RemovePhotoMetadataPage() {
                     aria-hidden="true"
                   />
                   {t(
-                    "EXIF, lokasi GPS, XMP, komentar, dan profil warna dibuang dengan menyimpan ulang gambar di browser.",
-                    "EXIF, GPS location, XMP, comments, and color profiles are stripped by re-saving the image in your browser.",
+                    "EXIF, lokasi GPS, XMP, komentar, dan profil warna dibuang dengan menyimpan ulang gambar.",
+                    "EXIF, GPS location, XMP, comments, and color profiles are stripped by re-saving the image.",
                   )}
                 </p>
               )}
@@ -335,16 +335,16 @@ export function RemovePhotoMetadataPage() {
               </section>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Foto diperiksa dan ditulis ulang langsung di browser. Tidak ada gambar yang dikirim ke server, dan file asli tidak diubah.",
-                    "The photo is inspected and re-encoded right in the browser. No image is sent to a server, and the original file stays untouched.",
+                    "Gambar diperiksa lalu ditulis ulang. File asli tidak diubah.",
+                    "The photo is inspected and re-encoded. The original file is untouched.",
                   )}
                 </p>
               </div>

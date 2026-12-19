@@ -1,5 +1,6 @@
-import { Frame, RotateCcw, ShieldCheck } from "lucide-react";
-import { useCallback, useEffect, useMemo, useRef } from "react";
+import { Frame, Info, RotateCcw } from "lucide-react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { CheckField } from "../../components/creative/CheckField";
 import { ColorControl } from "../../components/creative/ColorControl";
 import { Dropzone } from "../../components/files/Dropzone";
 import { FileList } from "../../components/files/FileList";
@@ -33,7 +34,7 @@ import {
   baseName,
   sanitizeFileName,
 } from "../../lib/format/names";
-import { drawTwibbonCanvas, renderTwibbon, TWIBBON_FRAMES, TWIBBON_MAX_SIZE, TWIBBON_MIN_SIZE, TWIBBON_SIZE_PRESETS, twibbonOutputSize, type TwibbonFrameFit, type TwibbonImageFormat, type TwibbonSettings, type TwibbonSizeId } from "../../lib/image/twibbon";
+import { detectFrameSlot, drawTwibbonCanvas, renderTwibbon, TWIBBON_FRAMES, TWIBBON_MAX_SIZE, TWIBBON_MIN_SIZE, TWIBBON_SIZE_PRESETS, twibbonOutputSize, type TwibbonFrameFit, type TwibbonFrameSlot, type TwibbonImageFormat, type TwibbonSettings, type TwibbonSizeId } from "../../lib/image/twibbon";
 import type { ResultFile } from "../../lib/types";
 import { buildImageSource } from "../../lib/files/source";
 import { IMAGE_ACCEPT } from "../../lib/validation/files";
@@ -49,6 +50,7 @@ const DEFAULT_SETTINGS: TwibbonSettings = {
   frameOpacity: 1,
   frameFit: "contain",
   frameScale: 1,
+  autoSlot: true,
   photoFit: "cover",
   zoom: 1,
   offsetX: 50,
@@ -89,8 +91,27 @@ export function TwibbonPage() {
   const frameImage = useFileImage(frameFile?.file ?? null);
   const hasCustomFrame = Boolean(frameFile);
   const processing = job.isProcessing;
+  const [frameSlot, setFrameSlot] = useState<TwibbonFrameSlot | null>(null);
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
+
+  useEffect(() => {
+    if (!frameImage) {
+      setFrameSlot(null);
+      return;
+    }
+    setFrameSlot(
+      detectFrameSlot(
+        frameImage,
+        frameImage.naturalWidth,
+        frameImage.naturalHeight,
+      ),
+    );
+  }, [frameImage]);
+
+  const hasFrameSlot = Boolean(hasCustomFrame && frameSlot);
+  const autoSlotActive = Boolean(hasFrameSlot && settings.autoSlot);
+  const zoomValue = autoSlotActive ? Math.max(1, settings.zoom) : settings.zoom;
 
   const output = twibbonOutputSize(settings);
   const cssScale = Math.min(440 / output.width, 560 / output.height);
@@ -156,9 +177,10 @@ export function TwibbonPage() {
       frame: frameImage,
       frameWidth: frameImage?.naturalWidth ?? 0,
       frameHeight: frameImage?.naturalHeight ?? 0,
+      frameSlot,
       settings,
     });
-  }, [photoImage, frameImage, settings, output.width, output.height]);
+  }, [photoImage, frameImage, frameSlot, settings, output.width, output.height]);
 
   async function handleAddPhoto(incoming: File[]) {
     job.reset();
@@ -244,7 +266,22 @@ export function TwibbonPage() {
       label: t("Ukuran", "Size"),
       value: `${formatCount(output.width)} x ${formatCount(output.height)}`,
     },
-    { label: t("Format", "Format"), value: effectiveFormat.toUpperCase() },
+    {
+      label: t("Format", "Format"),
+      value: effectiveFormat.toUpperCase(),
+    },
+    ...(hasCustomFrame
+      ? [
+          {
+            label: t("Slot bingkai", "Frame slot"),
+            value: hasFrameSlot
+              ? settings.autoSlot
+                ? t("Otomatis", "Auto")
+                : t("Manual", "Manual")
+              : t("Manual", "Manual"),
+          },
+        ]
+      : []),
     {
       label: t("Latar", "Background"),
       value: settings.transparentBg
@@ -374,7 +411,10 @@ export function TwibbonPage() {
             </div>
 
             {photoFile ? (
-              <div className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5">
+              <div
+                data-workbench-preview
+                className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5"
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-sm font-medium text-paper-900">
                     {t("Pratinjau twibbon", "Twibbon preview")}
@@ -400,16 +440,16 @@ export function TwibbonPage() {
               </div>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Foto dan bingkai hanya diproses di browser dan tidak diunggah ke server.",
-                    "Your photo and frame are processed only in the browser and never uploaded to a server.",
+                    "Foto dan bingkai digambar ke kanvas sesuai posisi, zoom, dan rotasi. Hasil diunduh dalam format yang dipilih.",
+                    "The photo and frame are drawn to the canvas using the chosen position, zoom, and rotation. The result downloads in the selected format.",
                   )}
                 </p>
               </div>
@@ -536,6 +576,41 @@ export function TwibbonPage() {
                       "Your uploaded custom frame is drawn over the photo. Adjust its opacity and scale here.",
                     )}
                   </p>
+                  <div className="mt-3">
+                    <CheckField
+                      id="twibbon-auto-slot"
+                      label={t(
+                        "Sesuaikan otomatis ke slot bingkai",
+                        "Auto-fit into the frame slot",
+                      )}
+                      checked={settings.autoSlot}
+                      onChange={(checked) =>
+                        update({
+                          autoSlot: checked,
+                          ...(checked && hasFrameSlot && settings.zoom < 1
+                            ? { zoom: 1 }
+                            : {}),
+                        })
+                      }
+                      disabled={processing}
+                      hint={
+                        hasFrameSlot
+                          ? settings.autoSlot
+                            ? t(
+                                "Slot transparan terdeteksi. Foto langsung masuk ke area slot; pakai Zoom & Posisi untuk penyesuaian halus.",
+                                "A transparent slot was detected. The photo lands in the slot automatically; use Zoom & Position for fine tuning.",
+                              )
+                            : t(
+                                "Slot transparan terdeteksi. Aktifkan agar foto otomatis masuk ke area slot.",
+                                "A transparent slot was detected. Turn this on to fit the photo into it automatically.",
+                              )
+                          : t(
+                              "Tidak ada slot transparan tertutup yang terdeteksi di bingkai ini. Foto mengisi kanvas dan bisa diatur manual di bawah.",
+                              "No enclosed transparent slot was detected in this frame. The photo fills the canvas and can be positioned manually below.",
+                            )
+                      }
+                    />
+                  </div>
                   <div className="mt-4">
                     <Field
                       id="twibbon-frame-opacity"
@@ -662,7 +737,17 @@ export function TwibbonPage() {
             </AsideBlock>
 
             <AsideBlock>
-              <Fieldset legend={t("Posisi foto", "Photo position")}>
+              <Fieldset
+                legend={t("Posisi foto", "Photo position")}
+                hint={
+                  autoSlotActive
+                    ? t(
+                        "Mode slot otomatis: foto mengisi area slot bingkai. Zoom minimal 1x agar tidak ada celah.",
+                        "Auto slot mode: the photo fills the frame slot. Zoom starts at 1x so no gaps appear.",
+                      )
+                    : undefined
+                }
+              >
                 <RadioChips
                   name="twibbon-photo-fit"
                   label={t("Posisi foto", "Photo position")}
@@ -673,7 +758,7 @@ export function TwibbonPage() {
                       photoFit: value as TwibbonSettings["photoFit"],
                     })
                   }
-                  disabled={processing}
+                  disabled={processing || autoSlotActive}
                 />
               </Fieldset>
 
@@ -681,17 +766,17 @@ export function TwibbonPage() {
                 <Field
                   id="twibbon-zoom"
                   label={t(
-                    `Zoom, ${settings.zoom.toFixed(2)}x`,
-                    `Zoom, ${settings.zoom.toFixed(2)}x`,
+                    `Zoom, ${zoomValue.toFixed(2)}x`,
+                    `Zoom, ${zoomValue.toFixed(2)}x`,
                   )}
                 >
                   <input
                     id="twibbon-zoom"
                     type="range"
-                    min={0.5}
+                    min={autoSlotActive ? 1 : 0.5}
                     max={3}
                     step={0.05}
-                    value={settings.zoom}
+                    value={zoomValue}
                     onChange={(event) =>
                       update({ zoom: Number(event.target.value) })
                     }
@@ -914,7 +999,7 @@ export function TwibbonPage() {
         }
       />
 
-      {photoFile && !processing && !job.result ? (
+      {!processing && !job.result ? (
         <StickyActionBar
           countLabel={`${formatCount(output.width)} x ${formatCount(output.height)} px / ${effectiveFormat.toUpperCase()}`}
           buttonLabel={t("Buat twibbon", "Make twibbon")}

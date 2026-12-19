@@ -11,7 +11,7 @@ export const OFFICE_TOOLS_EN: Record<OfficeToolId, ToolLocalizedFields> = {
     h1: "Turn Word documents into PDFs.",
     seoTitle: "Word to PDF Online: DOCX to Tidy PDF",
     seoDescription:
-      "Convert DOCX to PDF on your device. Headings, paragraphs, lists, and tables are laid out again; choose paper size and page numbers. No server upload.",
+      "Convert DOCX to PDF. Headings, paragraphs, lists, and tables are laid out again; choose paper size and page numbers. Free, no account required.",
   },
   "word-to-text": {
     name: "Word to Text",
@@ -22,7 +22,7 @@ export const OFFICE_TOOLS_EN: Record<OfficeToolId, ToolLocalizedFields> = {
     h1: "Extract text from Word documents.",
     seoTitle: "Word to Text: Extract DOCX Text Online",
     seoDescription:
-      "Extract text from DOCX files into plain TXT. Paragraphs, lists, and tables keep their order. Runs in your browser with no upload.",
+      "Extract text from DOCX files into plain TXT. Paragraphs, lists, and tables keep their order.",
   },
   "word-extract-pages": {
     name: "Extract Word Pages",
@@ -33,7 +33,7 @@ export const OFFICE_TOOLS_EN: Record<OfficeToolId, ToolLocalizedFields> = {
     h1: "Take one page from a Word document.",
     seoTitle: "Extract Word Pages: Pick Pages from DOCX",
     seoDescription:
-      "Extract specific pages from a Word (.docx) file. The document is converted to PDF first so page boundaries are exact, then the chosen pages download as PDF. No upload.",
+      "Extract specific pages from a Word (.docx) file. The document is converted to PDF first so page boundaries are exact, then the chosen pages download as PDF.",
   },
   "pptx-to-pdf": {
     name: "PowerPoint to PDF",
@@ -44,7 +44,7 @@ export const OFFICE_TOOLS_EN: Record<OfficeToolId, ToolLocalizedFields> = {
     h1: "Turn PowerPoint presentations into PDFs.",
     seoTitle: "PowerPoint to PDF Online: PPTX to PDF",
     seoDescription:
-      "Convert PPTX presentations to PDF, one page per slide. Titles and text bullets are laid out again. Runs on your device, no account required.",
+      "Convert PPTX presentations to PDF, one page per slide. Titles and text bullets are laid out again. No account required.",
   },
   "xlsx-to-csv": {
     name: "Excel to CSV",
@@ -55,7 +55,7 @@ export const OFFICE_TOOLS_EN: Record<OfficeToolId, ToolLocalizedFields> = {
     h1: "Turn Excel spreadsheets into CSV.",
     seoTitle: "Excel to CSV Online: XLSX to CSV",
     seoDescription:
-      "Convert XLSX files to CSV. Pick a sheet, choose the delimiter, and download. Dates and numbers stay readable. No upload required.",
+      "Convert XLSX files to CSV. Pick a sheet, choose the delimiter, and download. Dates and numbers stay readable.",
   },
   "csv-to-xlsx": {
     name: "CSV to Excel",
@@ -66,7 +66,7 @@ export const OFFICE_TOOLS_EN: Record<OfficeToolId, ToolLocalizedFields> = {
     h1: "Turn CSV into an Excel spreadsheet.",
     seoTitle: "CSV to Excel Online: CSV to XLSX",
     seoDescription:
-      "Convert CSV to XLSX with automatic delimiter detection, numeric columns, and a bold header row. Runs in your browser with no upload.",
+      "Convert CSV to XLSX with automatic delimiter detection, numeric columns, and a bold header row.",
   },
   "text-to-word": {
     name: "Text to Word",
@@ -88,7 +88,7 @@ export const OFFICE_TOOLS_EN: Record<OfficeToolId, ToolLocalizedFields> = {
     h1: "Turn CSV into JSON.",
     seoTitle: "CSV to JSON Online: Convert Tables to JSON",
     seoDescription:
-      "Convert CSV to JSON with column headers, automatic delimiter detection, and a result preview. Runs on your device, no upload.",
+      "Convert CSV to JSON with column headers, automatic delimiter detection, and a result preview.",
   },
   "xlsx-to-pdf": {
     name: "Excel to PDF",
@@ -99,7 +99,7 @@ export const OFFICE_TOOLS_EN: Record<OfficeToolId, ToolLocalizedFields> = {
     h1: "Turn Excel spreadsheets into PDFs.",
     seoTitle: "Excel to PDF Online: XLSX to Tidy PDF",
     seoDescription:
-      "Convert XLSX workbooks to PDF with sheet selection, A4/F4/Letter paper, orientation, column scaling, and page numbers. Runs in your browser with no upload.",
+      "Convert XLSX workbooks to PDF with sheet selection, A4/F4/Letter paper, orientation, column scaling, and page numbers.",
   },
   "xlsx-to-json": {
     name: "Excel to JSON",
@@ -110,7 +110,7 @@ export const OFFICE_TOOLS_EN: Record<OfficeToolId, ToolLocalizedFields> = {
     h1: "Turn Excel spreadsheets into JSON.",
     seoTitle: "Excel to JSON Online: XLSX to JSON",
     seoDescription:
-      "Convert XLSX to JSON: choose sheets, object or array rows, header row, and pretty-printing. Live preview, no upload.",
+      "Convert XLSX to JSON: choose sheets, object or array rows, header row, and pretty-printing. Live preview.",
   },
   "json-to-csv": {
     name: "JSON to CSV",
@@ -121,6 +121,6 @@ export const OFFICE_TOOLS_EN: Record<OfficeToolId, ToolLocalizedFields> = {
     h1: "Turn JSON into CSV.",
     seoTitle: "JSON to CSV Online: Convert JSON to a Table",
     seoDescription:
-      "Convert JSON files to CSV: arrays of objects, arrays of rows, or a single object. Flatten nested objects, pick a delimiter, preview the result. No upload.",
+      "Convert JSON files to CSV: arrays of objects, arrays of rows, or a single object. Flatten nested objects, pick a delimiter, preview the result.",
   },
 };

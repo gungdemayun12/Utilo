@@ -61,7 +61,7 @@ export function UnitConverterPage() {
   // Build select options
   const unitSelectOptions = units.map((u) => (
     <option key={u.id} value={u.id}>
-      {u.labelShort} — {u.label}
+      {u.label} ({u.labelShort})
     </option>
   ));
 
@@ -168,7 +168,7 @@ export function UnitConverterPage() {
                     type="button"
                     onClick={handleSwap}
                     aria-label={t("Tukar satuan", "Swap units")}
-                    className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-control border border-paper-400 bg-surface text-paper-700 transition-colors hover:bg-paper-100"
+                    className="inline-flex h-11 w-11 cursor-pointer items-center justify-center rounded-control border border-paper-500 bg-surface text-paper-700 transition-colors hover:bg-paper-100"
                   >
                     <ArrowLeftRight className="h-4 w-4" aria-hidden="true" />
                   </button>
@@ -211,7 +211,7 @@ export function UnitConverterPage() {
                           {singleResult.error}
                         </span>
                       ) : (
-                        <span className="text-paper-400">—</span>
+                        <span className="text-paper-500">-</span>
                       )}
                     </div>
                   </div>
@@ -273,7 +273,7 @@ export function UnitConverterPage() {
                             ) : null}
                           </td>
                           <td className="num px-4 py-2.5 text-right tabular-nums text-paper-900">
-                            {result.ok ? result.formatted : "—"}
+                            {result.ok ? result.formatted : "-"}
                           </td>
                         </tr>
                       ))}
@@ -283,16 +283,16 @@ export function UnitConverterPage() {
               </div>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
                 <Ruler
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Konversi memakai faktor standar internasional dan tidak mengirim data ke server.",
-                    "Conversions use internationally standard factors and send no data to a server.",
+                    "Konversi memakai faktor standar internasional untuk setiap kategori satuan.",
+                    "Conversions use internationally standard factors for each unit category.",
                   )}
                 </p>
               </div>

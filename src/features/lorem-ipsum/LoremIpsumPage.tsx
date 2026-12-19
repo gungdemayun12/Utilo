@@ -124,7 +124,7 @@ export function LoremIpsumPage() {
                       type="button"
                       onClick={handleRegenerate}
                       aria-label={t("Buat ulang teks", "Regenerate text")}
-                      className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control border border-paper-400 px-3 text-xs text-paper-600 transition-colors hover:bg-paper-100"
+                      className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control border border-paper-500 px-3 text-xs text-paper-600 transition-colors hover:bg-paper-100"
                     >
                       <RefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                       {t("Buat ulang", "Regenerate")}
@@ -137,7 +137,7 @@ export function LoremIpsumPage() {
                         "inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control border px-3 text-xs transition-colors",
                         copied
                           ? "border-accent-400 bg-accent-50 text-accent-700"
-                          : "border-paper-400 text-paper-600 hover:bg-paper-100",
+                          : "border-paper-500 text-paper-600 hover:bg-paper-100",
                       ].join(" ")}
                     >
                       {copied ? (
@@ -180,16 +180,16 @@ export function LoremIpsumPage() {
               </div>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
                 <FileText
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Teks Lorem Ipsum dihasilkan secara lokal dari kumpulan kata Latin klasik. Cocok sebagai teks dummy untuk desain dan prototipe.",
-                    "Lorem Ipsum text is generated locally from a classic Latin word pool. Use it as placeholder text for designs and prototypes.",
+                    "Teks Lorem Ipsum diambil dari kumpulan kata Latin klasik. Cocok sebagai teks dummy untuk desain dan prototipe.",
+                    "Lorem Ipsum text comes from a classic Latin word pool. Use it as placeholder text for designs and prototypes.",
                   )}
                 </p>
               </div>

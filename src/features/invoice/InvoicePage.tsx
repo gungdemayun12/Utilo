@@ -1,9 +1,11 @@
-import { Maximize2, Plus, ShieldCheck, Trash2, Wand2, X } from "lucide-react";
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { Info, Maximize2, Plus, Trash2, Wand2, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ErrorAlerts } from "../../components/tools/ErrorAlerts";
 import { JobProgress } from "../../components/tools/JobProgress";
 import { ResultCard } from "../../components/tools/ResultCard";
+import { SettingsFallbackButton, SettingsSheet } from "../../components/tools/SettingsSheet";
 import { StickyActionBar } from "../../components/tools/StickyActionBar";
+import { closeWorkbenchSheet } from "../../components/tools/workbenchSheet";
 import { WorkbenchNote } from "../../components/tools/ToolWorkbench";
 import { ToolPage } from "../../components/tools/ToolPage";
 import { Alert } from "../../components/ui/Alert";
@@ -168,6 +170,10 @@ export function InvoicePage() {
   const tool = getTool("invoice", locale);
   const job = useJob<ResultFile>();
 
+  useEffect(() => {
+    if (job.result) closeWorkbenchSheet();
+  }, [job.result]);
+
   const [stored, setStored] = useStoredState<InvoiceDraft>(
     "utilo:invoice:draft",
     defaultDraft(),
@@ -288,7 +294,9 @@ export function InvoicePage() {
   return (
     <ToolPage tool={tool}>
       <div className="space-y-4 md:space-y-5">
-        <section className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5">
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,390px)] lg:items-start lg:gap-x-8 lg:gap-y-5">
+          <SettingsSheet previewSelector="#pratinjau-faktur">
+            <section className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5 lg:col-span-2">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-[15px] font-medium text-paper-900">
@@ -332,7 +340,7 @@ export function InvoicePage() {
                       "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-500",
                       active
                         ? "border-accent-500 bg-accent-50"
-                        : "border-paper-300 bg-surface hover:border-paper-400 hover:bg-paper-50",
+                        : "border-paper-300 bg-surface hover:border-paper-500 hover:bg-paper-50",
                     ].join(" ")}
                   >
                     <input
@@ -372,7 +380,7 @@ export function InvoicePage() {
                       "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-500",
                       draft.style.accent === option.value
                         ? "border-accent-500 bg-accent-50 font-medium text-accent-700"
-                        : "border-paper-400 bg-surface text-paper-800 hover:bg-paper-100",
+                        : "border-paper-500 bg-surface text-paper-800 hover:bg-paper-100",
                     ].join(" ")}
                   >
                     <input
@@ -409,7 +417,7 @@ export function InvoicePage() {
                       "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-500",
                       draft.style.paper === option.value
                         ? "border-accent-500 bg-accent-50 font-medium text-accent-700"
-                        : "border-paper-400 bg-surface text-paper-800 hover:bg-paper-100",
+                        : "border-paper-500 bg-surface text-paper-800 hover:bg-paper-100",
                     ].join(" ")}
                   >
                     <input
@@ -427,10 +435,9 @@ export function InvoicePage() {
               </div>
             </Fieldset>
           </div>
-        </section>
+            </section>
 
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,390px)] lg:gap-8">
-          <div className="min-w-0 space-y-4">
+            <div className="min-w-0 space-y-4 lg:col-span-1 lg:row-start-2">
             <Panel
               title={t("Pengirim", "Sender")}
               description={t(
@@ -792,17 +799,17 @@ export function InvoicePage() {
               </div>
             </Panel>
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <div className="min-w-0">
                   <p className="text-xs leading-relaxed text-paper-600">
                     {t(
-                      "Isian faktur tersimpan sebagai draf di perangkat ini agar tidak hilang saat halaman ditutup. File PDF dibuat hanya saat kamu menekan tombol, dan tidak ada data yang dikirim ke server.",
-                      "Your invoice details are kept as a draft on this device so they survive a page reload. The PDF is built only when you press the button, and no data is sent to a server.",
+                      "Isian faktur tersimpan otomatis sebagai draf agar tidak hilang saat halaman ditutup. File PDF dibuat saat kamu menekan tombol.",
+                      "Your invoice details are saved automatically as a draft so they survive a page reload. The PDF is built when you press the button.",
                     )}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -830,8 +837,9 @@ export function InvoicePage() {
               </div>
             </div>
           </div>
+          </SettingsSheet>
 
-          <aside className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:self-start">
+          <aside className="min-w-0 space-y-4 lg:col-start-2 lg:row-start-2 lg:sticky lg:top-24 lg:self-start">
             <div
               id="pratinjau-faktur"
               className="scroll-mt-24 rounded-panel border border-paper-200 bg-surface p-3 shadow-card md:p-4"
@@ -923,17 +931,23 @@ export function InvoicePage() {
         ) : null}
       </div>
 
-      {nameReady && !processing && !job.result ? (
+      {!processing && !job.result ? (
         <StickyActionBar
-          countLabel={t(
-            `${draft.data.businessName.trim()} · ${formatCount(activeItemCount)} rincian`,
-            `${draft.data.businessName.trim()} · ${formatCount(activeItemCount)} items`,
-          )}
+          countLabel={
+            nameReady
+              ? t(
+                  `${draft.data.businessName.trim()} · ${formatCount(activeItemCount)} rincian`,
+                  `${draft.data.businessName.trim()} · ${formatCount(activeItemCount)} items`,
+                )
+              : t("Isi nama usaha terlebih dahulu", "Enter your business name first")
+          }
           buttonLabel={t("Buat PDF", "Create PDF")}
           onClick={handleBuild}
           disabled={disabled}
         />
       ) : null}
+
+      <SettingsFallbackButton />
 
       <dialog
         ref={previewDialogRef}

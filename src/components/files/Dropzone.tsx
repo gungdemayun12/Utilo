@@ -80,14 +80,14 @@ export function Dropzone({
           if (files.length > 0) onFiles(files);
         }}
       />
-      <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-full border border-paper-200 bg-paper-50">
-        <Icon className="h-5 w-5 text-paper-600" aria-hidden="true" />
+      <span className="mx-auto flex h-12 w-12 items-center justify-center rounded-[12px] border border-paper-200 bg-paper-50">
+        <Icon className="h-5 w-5 text-accent-700" aria-hidden="true" />
       </span>
       <span className="mt-3 block text-base font-medium text-paper-900">
         {dragging ? t("Lepas file di sini", "Drop file here") : title}
       </span>
       <span className="mt-1 block text-sm text-paper-600">{hint}</span>
-      <span className="mt-4 inline-flex min-h-11 items-center justify-center rounded-control border border-paper-500 bg-paper-50 px-4 text-sm font-medium text-paper-900">
+      <span className="mt-4 inline-flex min-h-11 items-center justify-center rounded-control border border-paper-500 bg-paper-50 px-4 text-sm font-medium text-paper-900 transition-colors duration-150 hover:bg-paper-100">
         {buttonLabel}
       </span>
     </label>

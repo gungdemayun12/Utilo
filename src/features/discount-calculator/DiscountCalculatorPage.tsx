@@ -388,16 +388,16 @@ export function DiscountCalculatorPage() {
               </Alert>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
                 <BadgePercent
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Hitungan berjalan di browser dan tidak dikirim ke mana pun. Hasil pembulatan ditampilkan maksimal dua angka desimal.",
-                    "The calculation runs in your browser and is never sent anywhere. Results are shown with up to two decimal places.",
+                    "Hasil pembulatan ditampilkan maksimal dua angka desimal.",
+                    "Results are shown with up to two decimal places.",
                   )}
                 </p>
               </div>

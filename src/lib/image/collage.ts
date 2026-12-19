@@ -193,6 +193,54 @@ export const COLLAGE_MAX_CELLS = 16;
 export const COLLAGE_MAX_GRID = 8;
 
 export type CollageTextAlign = "left" | "center" | "right";
+export type CollageFrameStyle = "none" | "photobooth" | "film";
+export type CollagePhotoFilter =
+  | "none"
+  | "bw"
+  | "sepia"
+  | "vintage"
+  | "cool"
+  | "pop";
+
+export const COLLAGE_FRAME_STYLES: {
+  id: CollageFrameStyle;
+  label: string;
+  labelEn: string;
+}[] = [
+  { id: "none", label: "Tanpa bingkai", labelEn: "No frame" },
+  { id: "photobooth", label: "Photobooth", labelEn: "Photobooth" },
+  { id: "film", label: "Strip film", labelEn: "Film strip" },
+];
+
+export const COLLAGE_PHOTO_FILTERS: {
+  id: CollagePhotoFilter;
+  label: string;
+  labelEn: string;
+}[] = [
+  { id: "none", label: "Normal", labelEn: "Normal" },
+  { id: "bw", label: "Hitam putih", labelEn: "Black & white" },
+  { id: "sepia", label: "Sepia", labelEn: "Sepia" },
+  { id: "vintage", label: "Vintage", labelEn: "Vintage" },
+  { id: "cool", label: "Dingin", labelEn: "Cool" },
+  { id: "pop", label: "Pop", labelEn: "Pop" },
+];
+
+export function collagePhotoFilterCss(filter: CollagePhotoFilter): string {
+  switch (filter) {
+    case "bw":
+      return "grayscale(1) contrast(1.06)";
+    case "sepia":
+      return "sepia(0.85) contrast(1.04)";
+    case "vintage":
+      return "sepia(0.35) saturate(0.85) contrast(0.95) brightness(1.04)";
+    case "cool":
+      return "saturate(1.1) hue-rotate(-10deg) brightness(1.02)";
+    case "pop":
+      return "saturate(1.45) contrast(1.12)";
+    default:
+      return "none";
+  }
+}
 
 export type CollageSettings = {
   layoutId: CollageLayoutId;
@@ -206,6 +254,9 @@ export type CollageSettings = {
   bgColor: string | null;
   accentColor: string | null;
   textColor: string | null;
+  frameStyle: CollageFrameStyle;
+  frameColor: string;
+  photoFilter: CollagePhotoFilter;
   padding: number;
   gap: number;
   radius: number;
@@ -340,10 +391,152 @@ function ruleX(
   padding: number,
   width: number,
   ruleWidth: number,
+  originX = 0,
 ): number {
-  if (align === "left") return padding;
-  if (align === "right") return width - padding - ruleWidth;
-  return (width - ruleWidth) / 2;
+  const start = originX + padding;
+  const usable = width - padding * 2;
+  if (align === "left") return start;
+  if (align === "right") return start + usable - ruleWidth;
+  return start + (usable - ruleWidth) / 2;
+}
+
+type CollageStage = { x: number; y: number; w: number; h: number };
+
+function collageStage(
+  width: number,
+  height: number,
+  settings: CollageSettings,
+  scale: number,
+): CollageStage {
+  if (settings.frameStyle === "photobooth") {
+    const inset = Math.min(
+      Math.round(clamp(52 * scale, 18, 120)),
+      Math.floor(Math.min(width, height) * 0.16),
+    );
+    return {
+      x: inset,
+      y: inset,
+      w: Math.max(1, width - inset * 2),
+      h: Math.max(1, height - inset * 2),
+    };
+  }
+  if (settings.frameStyle === "film") {
+    const side = Math.min(
+      Math.round(clamp(74 * scale, 24, 150)),
+      Math.floor(width * 0.2),
+    );
+    const cap = Math.min(
+      Math.round(clamp(46 * scale, 16, 100)),
+      Math.floor(height * 0.2),
+    );
+    return {
+      x: side,
+      y: cap,
+      w: Math.max(1, width - side * 2),
+      h: Math.max(1, height - cap * 2),
+    };
+  }
+  return { x: 0, y: 0, w: width, h: height };
+}
+
+function drawCollageFrame(
+  ctx: CanvasRenderingContext2D,
+  width: number,
+  height: number,
+  settings: CollageSettings,
+  scale: number,
+  stage: CollageStage,
+  overlay: boolean,
+): void {
+  if (settings.frameStyle === "none") return;
+
+  if (settings.frameStyle === "photobooth") {
+    ctx.save();
+    if (!overlay) {
+      ctx.fillStyle = settings.frameColor;
+      ctx.fillRect(0, 0, width, height);
+      const outer = Math.max(2, stage.x * 0.32);
+      ctx.strokeStyle = rgba("#000000", 0.08);
+      ctx.lineWidth = Math.max(1, 1.5 * scale);
+      ctx.strokeRect(outer, outer, width - outer * 2, height - outer * 2);
+    } else {
+      ctx.strokeStyle = rgba("#000000", 0.16);
+      ctx.lineWidth = Math.max(1, 2 * scale);
+      ctx.strokeRect(stage.x, stage.y, stage.w, stage.h);
+      ctx.strokeStyle = rgba("#FFFFFF", 0.55);
+      ctx.lineWidth = Math.max(1, 2 * scale);
+      ctx.strokeRect(
+        stage.x - 3 * scale,
+        stage.y - 3 * scale,
+        stage.w + 6 * scale,
+        stage.h + 6 * scale,
+      );
+    }
+    ctx.restore();
+    return;
+  }
+
+  if (settings.frameStyle === "film") {
+    ctx.save();
+    if (!overlay) {
+      ctx.fillStyle = "#141419";
+      ctx.fillRect(0, 0, width, height);
+
+      const border = stage.x;
+      const holeW = Math.min(
+        Math.max(6, Math.round(clamp(26 * scale, 8, 44))),
+        Math.max(6, Math.floor(border - 14 * scale)),
+      );
+      const holeH = Math.max(5, Math.round(clamp(17 * scale, 8, 30)));
+      const step = Math.max(holeH + 4, Math.round(clamp(48 * scale, 18, 82)));
+      const leftX = (border - holeW) / 2;
+      const rightX = width - border + (border - holeW) / 2;
+
+      for (let y = step * 0.25; y < height; y += step) {
+        for (const hx of [leftX, rightX]) {
+          ctx.fillStyle = "rgba(247, 243, 232, 0.92)";
+          roundRectPath(
+            ctx,
+            hx,
+            y,
+            holeW,
+            Math.min(holeH, height - y),
+            Math.min(holeW, holeH) * 0.24,
+          );
+          ctx.fill();
+        }
+      }
+      // subtle film grain lines at top and bottom caps
+      ctx.fillStyle = rgba("#E6C15C", 0.55);
+      ctx.font = `${Math.max(8, Math.round(15 * scale))}px monospace`;
+      ctx.textBaseline = "middle";
+      ctx.fillText("▸ 36A", stage.x, stage.y / 2);
+      ctx.textAlign = "right";
+      ctx.fillText("UTILO", width - stage.x, height - stage.y / 2);
+      ctx.textAlign = "left";
+    } else {
+      ctx.strokeStyle = rgba("#FFFFFF", 0.16);
+      ctx.lineWidth = Math.max(1, 2 * scale);
+      ctx.strokeRect(stage.x, stage.y, stage.w, stage.h);
+      const corner = Math.min(26 * scale, Math.min(stage.w, stage.h) * 0.08);
+      ctx.strokeStyle = rgba("#000000", 0.45);
+      ctx.lineWidth = Math.max(1, 3 * scale);
+      const corners: [number, number, number, number][] = [
+        [stage.x, stage.y, 1, 1],
+        [stage.x + stage.w, stage.y, -1, 1],
+        [stage.x, stage.y + stage.h, 1, -1],
+        [stage.x + stage.w, stage.y + stage.h, -1, -1],
+      ];
+      for (const [cx, cy, dx, dy] of corners) {
+        ctx.beginPath();
+        ctx.moveTo(cx + dx * corner, cy);
+        ctx.lineTo(cx, cy);
+        ctx.lineTo(cx, cy + dy * corner);
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
 }
 
 export function drawCollageScene(
@@ -355,13 +548,19 @@ export function drawCollageScene(
 ): CollageCell[] {
   const theme = resolveCollageTheme(settings);
   const s = Math.min(width, height) / 1080;
+  const stage = collageStage(width, height, settings, s);
+  const ox = stage.x;
+  const oy = stage.y;
+  const sceneW = stage.w;
+  const sceneH = stage.h;
   const p = settings.padding * s;
   const gap = settings.gap * s;
   const radius = settings.radius * s;
   const align = settings.textAlign;
-  const innerW = Math.max(1, width - p * 2);
+  const innerW = Math.max(1, sceneW - p * 2);
 
-  drawPatternBackground(ctx, theme.pattern, 0, 0, width, height, {
+  drawCollageFrame(ctx, width, height, settings, s, stage, false);
+  drawPatternBackground(ctx, theme.pattern, ox, oy, sceneW, sceneH, {
     bg: theme.bg,
     accent: theme.accent,
     ink: theme.ink,
@@ -374,7 +573,7 @@ export function drawCollageScene(
   const titleLayout = titleText
     ? measureTextBlock(ctx, {
         text: titleText,
-        x: p,
+        x: ox + p,
         y: 0,
         maxWidth: innerW,
         fontId: settings.titleFont,
@@ -389,7 +588,7 @@ export function drawCollageScene(
   const captionLayout = captionText
     ? measureTextBlock(ctx, {
         text: captionText,
-        x: p,
+        x: ox + p,
         y: 0,
         maxWidth: innerW,
         fontId: settings.captionFont,
@@ -404,7 +603,7 @@ export function drawCollageScene(
   const dateLayout = dateText
     ? measureTextBlock(ctx, {
         text: dateText,
-        x: p,
+        x: ox + p,
         y: 0,
         maxWidth: innerW,
         fontId: settings.dateFont,
@@ -440,10 +639,10 @@ export function drawCollageScene(
     ? footerRuleHeight + footerRuleGap + dateLayout.height
     : 0;
 
-  let cursorY = p;
+  let cursorY = oy + p;
   if (titleLayout) {
     drawMeasuredTextBlock(ctx, titleLayout, {
-      x: p,
+      x: ox + p,
       y: cursorY,
       maxWidth: innerW,
       align,
@@ -454,7 +653,7 @@ export function drawCollageScene(
       cursorY += titleRuleGap;
       drawRule(
         ctx,
-        ruleX(align, p, width, titleRuleW),
+        ruleX(align, p, sceneW, titleRuleW, ox),
         cursorY,
         titleRuleW,
         titleRuleHeight,
@@ -466,7 +665,7 @@ export function drawCollageScene(
   if (captionLayout) {
     cursorY += titleLayout ? headerSpacing : 0;
     drawMeasuredTextBlock(ctx, captionLayout, {
-      x: p,
+      x: ox + p,
       y: cursorY,
       maxWidth: innerW,
       align,
@@ -475,17 +674,17 @@ export function drawCollageScene(
   }
 
   if (dateLayout) {
-    const footerTop = height - p - footerHeight;
+    const footerTop = oy + sceneH - p - footerHeight;
     drawRule(
       ctx,
-      ruleX(align, p, width, footerRuleW),
+      ruleX(align, p, sceneW, footerRuleW, ox),
       footerTop,
       footerRuleW,
       footerRuleHeight,
       theme.accent,
     );
     drawMeasuredTextBlock(ctx, dateLayout, {
-      x: p,
+      x: ox + p,
       y: footerTop + footerRuleHeight + footerRuleGap,
       maxWidth: innerW,
       align,
@@ -493,9 +692,9 @@ export function drawCollageScene(
     });
   }
 
-  const gridTop = p + headerHeight + (headerHeight > 0 ? headerGap : 0);
+  const gridTop = oy + p + headerHeight + (headerHeight > 0 ? headerGap : 0);
   const gridBottom =
-    height - p - footerHeight - (footerHeight > 0 ? footerGap : 0);
+    oy + sceneH - p - footerHeight - (footerHeight > 0 ? footerGap : 0);
   const gridHeight = gridBottom - gridTop;
   const grid = getCollageGrid(settings);
   const cellCount = grid.cols * grid.rows;
@@ -515,7 +714,7 @@ export function drawCollageScene(
       const col = index % grid.cols;
       const row = Math.floor(index / grid.cols);
       cells.push({
-        x: p + col * (cellW + gap),
+        x: ox + p + col * (cellW + gap),
         y: gridTop + row * (cellH + gap),
         w: cellW,
         h: cellH,
@@ -523,6 +722,8 @@ export function drawCollageScene(
       });
     }
   }
+
+  drawCollageFrame(ctx, width, height, settings, s, stage, true);
   return cells;
 }
 
@@ -573,6 +774,9 @@ export function drawCollagePhotoCell(
   }
 
   const adjustment = photo.adjustment ?? DEFAULT_COLLAGE_ADJUSTMENT;
+  const filterCss = collagePhotoFilterCss(settings.photoFilter);
+  ctx.save();
+  if (filterCss !== "none") ctx.filter = filterCss;
   drawImageFitted(
     ctx,
     photo.image,
@@ -596,6 +800,7 @@ export function drawCollagePhotoCell(
       r: Math.max(0, outerRadius - inset),
     },
   );
+  ctx.restore();
 }
 
 export function drawCollageCanvas(

@@ -6,10 +6,10 @@ import {
   Clapperboard,
   Download,
   Images,
+  Info,
   Pause,
   Play,
   RotateCcw,
-  ShieldCheck,
   Trash2,
 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
@@ -50,6 +50,7 @@ import { baseName, providerName, sanitizeFileName } from "../../lib/format/names
 import {
   createAnimatedGif,
   drawGifFrame,
+  drawGifMotionFrame,
   GIF_COLOR_OPTIONS,
   GIF_LOOPS,
   GIF_MAX_DELAY,
@@ -57,11 +58,19 @@ import {
   GIF_MAX_SIDE,
   GIF_MIN_DELAY,
   GIF_MIN_SIDE,
+  GIF_MOTIONS,
+  GIF_MOTION_DELAY_DEFAULT,
+  GIF_MOTION_DELAY_MAX,
+  GIF_MOTION_DELAY_MIN,
+  GIF_MOTION_FRAME_DEFAULT,
+  GIF_MOTION_FRAME_MAX,
+  GIF_MOTION_FRAME_MIN,
   GIF_SIZE_PRESETS,
   resolveGifDimensions,
   type GifColorCount,
   type GifFit,
   type GifLoopId,
+  type GifMotionId,
   type GifSettings,
   type GifSizeId,
 } from "../../lib/image/gif";
@@ -82,6 +91,9 @@ const DEFAULT_SETTINGS: GifSettings = {
   bgColor: "#FFFFFF",
   colors: 256,
   loop: "forever",
+  motion: "none",
+  motionFrames: GIF_MOTION_FRAME_DEFAULT,
+  motionDelay: GIF_MOTION_DELAY_DEFAULT,
 };
 
 const DEFAULT_DELAY = "500";
@@ -254,6 +266,9 @@ export function ImageToGifPage() {
 
   const [frameIndex, setFrameIndex] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const [motionProgress, setMotionProgress] = useState(0);
+  const motionProgressRef = useRef(0);
+  motionProgressRef.current = motionProgress;
 
   const files = picker.files;
   const images = useSourceImages(files);
@@ -264,6 +279,35 @@ export function ImageToGifPage() {
   const currentFile = files[activeIndex] ?? null;
   const firstFile = files[0] ?? null;
   const firstImage = firstFile ? images[firstFile.id] : undefined;
+  const motionActive = files.length === 1 && settings.motion !== "none";
+  const motionFrameCount = Math.round(
+    Math.min(
+      GIF_MOTION_FRAME_MAX,
+      Math.max(
+        GIF_MOTION_FRAME_MIN,
+        Number.isFinite(settings.motionFrames)
+          ? settings.motionFrames
+          : GIF_MOTION_FRAME_DEFAULT,
+      ),
+    ),
+  );
+  const motionDelay = Math.round(
+    Math.min(
+      GIF_MOTION_DELAY_MAX,
+      Math.max(
+        GIF_MOTION_DELAY_MIN,
+        Number.isFinite(settings.motionDelay)
+          ? settings.motionDelay
+          : GIF_MOTION_DELAY_DEFAULT,
+      ),
+    ),
+  );
+  const motionFrameIndex = motionActive
+    ? Math.min(
+        motionFrameCount - 1,
+        Math.floor(motionProgress * motionFrameCount),
+      )
+    : 0;
 
   const output = useMemo(
     () =>
@@ -297,11 +341,11 @@ export function ImageToGifPage() {
         ? uniformDelayValid
         : parsedDelays.every((value) => value !== null)
       : uniformDelayValid;
-  const totalDuration = parsedDelays.every(
-    (value): value is number => value !== null,
-  )
-    ? parsedDelays.reduce((sum, value) => sum + value, 0)
-    : null;
+  const totalDuration = motionActive
+    ? motionFrameCount * motionDelay
+    : parsedDelays.every((value): value is number => value !== null)
+      ? parsedDelays.reduce((sum, value) => sum + value, 0)
+      : null;
 
   const customSizeValid =
     settings.sizeId !== "custom" ||
@@ -326,13 +370,16 @@ export function ImageToGifPage() {
   const canProcess =
     files.length > 0 &&
     customSizeValid &&
-    delaysValid &&
+    (motionActive || delaysValid) &&
     !overBatch &&
     !processing;
 
   const loopItem =
     GIF_LOOPS.find((item) => item.id === settings.loop) ?? GIF_LOOPS[0];
   const loopLabel = t(loopItem.label, loopItem.labelEn);
+  const motionItem =
+    GIF_MOTIONS.find((item) => item.id === settings.motion) ?? GIF_MOTIONS[0];
+  const motionLabel = t(motionItem.label, motionItem.labelEn);
 
   function invalidate() {
     if (
@@ -376,16 +423,37 @@ export function ImageToGifPage() {
     if (!currentFile) return;
     const image = images[currentFile.id];
     if (!image) return;
-    drawGifFrame(
-      ctx,
-      image,
-      image.naturalWidth,
-      image.naturalHeight,
-      width,
-      height,
-      settings,
-    );
-  }, [settings, currentFile, images, output.width, output.height]);
+    if (motionActive) {
+      drawGifMotionFrame(
+        ctx,
+        image,
+        image.naturalWidth,
+        image.naturalHeight,
+        width,
+        height,
+        settings,
+        motionProgress,
+      );
+    } else {
+      drawGifFrame(
+        ctx,
+        image,
+        image.naturalWidth,
+        image.naturalHeight,
+        width,
+        height,
+        settings,
+      );
+    }
+  }, [
+    settings,
+    currentFile,
+    images,
+    output.width,
+    output.height,
+    motionActive,
+    motionProgress,
+  ]);
 
   useEffect(() => {
     if (!playing || files.length <= 1 || !currentFile) return;
@@ -398,6 +466,29 @@ export function ImageToGifPage() {
     }, delay);
     return () => window.clearTimeout(timer);
   }, [playing, files, currentFile, uniform, uniformDelay, frameDelays]);
+
+  useEffect(() => {
+    setMotionProgress(0);
+  }, [currentFile?.id, settings.motion, motionFrameCount]);
+
+  useEffect(() => {
+    if (!motionActive || !playing) return;
+    const totalMs = Math.max(1, motionFrameCount * motionDelay);
+    const startedAt =
+      performance.now() - motionProgressRef.current * totalMs;
+    let raf = 0;
+    const tick = (now: number) => {
+      const elapsed = (now - startedAt) % totalMs;
+      const stepIndex = Math.min(
+        motionFrameCount - 1,
+        Math.max(0, Math.floor(elapsed / motionDelay)),
+      );
+      setMotionProgress(stepIndex / motionFrameCount);
+      raf = requestAnimationFrame(tick);
+    };
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [motionActive, playing, motionFrameCount, motionDelay]);
 
   async function handleAdd(incoming: File[]) {
     job.reset();
@@ -468,9 +559,16 @@ export function ImageToGifPage() {
         GIF_LOOPS.find((item) => item.id === currentSettings.loop) ??
         GIF_LOOPS[0];
       const loopText = t(loop.label, loop.labelEn).toLowerCase();
+      const motionNote =
+        frames.length === 1 && currentSettings.motion !== "none"
+          ? t(
+              `, efek ${motionLabel.toLowerCase()}`,
+              `, ${motionLabel.toLowerCase()} effect`,
+            )
+          : "";
       const note = t(
-        `${formatCount(rendered.width)} x ${formatCount(rendered.height)} px, ${formatCount(rendered.frameCount)} frame, ${currentSettings.colors} warna, ${loopText}.`,
-        `${formatCount(rendered.width)} x ${formatCount(rendered.height)} px, ${formatCount(rendered.frameCount)} frames, ${currentSettings.colors} colors, ${loopText}.`,
+        `${formatCount(rendered.width)} x ${formatCount(rendered.height)} px, ${formatCount(rendered.frameCount)} frame${motionNote}, ${currentSettings.colors} warna, ${loopText}.`,
+        `${formatCount(rendered.width)} x ${formatCount(rendered.height)} px, ${formatCount(rendered.frameCount)} frames${motionNote}, ${currentSettings.colors} colors, ${loopText}.`,
       );
       return {
         file: {
@@ -512,10 +610,20 @@ export function ImageToGifPage() {
     label: t(item.label, item.labelEn),
   }));
 
+  const motionOptions = GIF_MOTIONS.map((item) => ({
+    value: item.id,
+    label: t(item.label, item.labelEn),
+  }));
+
   const summaryItems = [
     {
       label: t("Frame", "Frames"),
-      value: `${formatCount(files.length)} / ${GIF_MAX_FRAMES}`,
+      value: motionActive
+        ? t(
+            `${formatCount(motionFrameCount)} animasi`,
+            `${formatCount(motionFrameCount)} animated`,
+          )
+        : `${formatCount(files.length)} / ${GIF_MAX_FRAMES}`,
     },
     {
       label: t("Ukuran", "Size"),
@@ -523,12 +631,15 @@ export function ImageToGifPage() {
     },
     { label: t("Warna", "Colors"), value: `${settings.colors}` },
     { label: t("Loop", "Loop"), value: loopLabel },
+    ...(motionActive
+      ? [{ label: t("Efek gerak", "Motion"), value: motionLabel }]
+      : []),
     {
       label: t("Durasi total", "Total duration"),
       value:
         totalDuration !== null && files.length > 0
           ? `${(totalDuration / 1000).toFixed(2)} s`
-          : "—",
+          : "-",
     },
   ];
 
@@ -598,7 +709,7 @@ export function ImageToGifPage() {
                       {formatBytes(total)}
                     </span>
                   </div>
-                  {!delaysValid ? (
+                  {!delaysValid && !motionActive ? (
                     <p
                       id="gif-delay-error"
                       role="alert"
@@ -670,12 +781,12 @@ export function ImageToGifPage() {
                                     ? `${formatCount(file.width)} x ${formatCount(file.height)} px`
                                     : t("Gambar", "Image")}{" "}
                                   / {formatBytes(file.size)} /{" "}
-                                  {delayValue ?? "—"} ms
+                                  {delayValue ?? "-"} ms
                                 </span>
                               </span>
                             </button>
 
-                            {!uniform ? (
+                            {!uniform && !motionActive ? (
                               <div className="flex shrink-0 items-center gap-1.5">
                                 <input
                                   id={`gif-delay-${file.id}`}
@@ -714,7 +825,7 @@ export function ImageToGifPage() {
 
                           <div className="mt-1 flex flex-wrap items-center justify-between gap-2 pl-[52px]">
                             <span className="min-h-4 text-[11px] leading-relaxed text-danger-500">
-                              {invalid
+                              {invalid && !motionActive
                                 ? t(
                                     `Gunakan ${GIF_MIN_DELAY}–${GIF_MAX_DELAY} ms.`,
                                     `Use ${GIF_MIN_DELAY}–${GIF_MAX_DELAY} ms.`,
@@ -791,16 +902,24 @@ export function ImageToGifPage() {
             </div>
 
             {files.length > 0 && currentFile ? (
-              <div className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5">
+              <div
+                data-workbench-preview
+                className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5"
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-sm font-medium text-paper-900">
                     {t("Pratinjau animasi", "Animation preview")}
                   </h3>
                   <span className="num text-[11px] text-paper-600">
-                    {t(
-                      `Frame ${activeIndex + 1} dari ${files.length} / ${currentDelay} ms`,
-                      `Frame ${activeIndex + 1} of ${files.length} / ${currentDelay} ms`,
-                    )}
+                    {motionActive
+                      ? t(
+                          `${motionLabel} · Frame ${motionFrameIndex + 1} dari ${motionFrameCount}`,
+                          `${motionLabel} · Frame ${motionFrameIndex + 1} of ${motionFrameCount}`,
+                        )
+                      : t(
+                          `Frame ${activeIndex + 1} dari ${files.length} / ${currentDelay} ms`,
+                          `Frame ${activeIndex + 1} of ${files.length} / ${currentDelay} ms`,
+                        )}
                   </span>
                 </div>
                 <div className="mx-auto mt-4" style={{ maxWidth: cssWidth }}>
@@ -818,7 +937,7 @@ export function ImageToGifPage() {
                     variant="secondary"
                     size="sm"
                     onClick={() => handleStep(-1)}
-                    disabled={processing || files.length <= 1}
+                    disabled={processing || files.length <= 1 || motionActive}
                     aria-label={t("Frame sebelumnya", "Previous frame")}
                     icon={
                       <ChevronLeft
@@ -833,7 +952,9 @@ export function ImageToGifPage() {
                     variant="secondary"
                     size="sm"
                     onClick={() => setPlaying((value) => !value)}
-                    disabled={processing || files.length <= 1}
+                    disabled={
+                      processing || (files.length <= 1 && !motionActive)
+                    }
                     aria-pressed={playing}
                     icon={
                       playing ? (
@@ -849,7 +970,7 @@ export function ImageToGifPage() {
                     variant="secondary"
                     size="sm"
                     onClick={() => handleStep(1)}
-                    disabled={processing || files.length <= 1}
+                    disabled={processing || files.length <= 1 || motionActive}
                     aria-label={t("Frame berikutnya", "Next frame")}
                     icon={
                       <ChevronRight
@@ -862,24 +983,29 @@ export function ImageToGifPage() {
                   </Button>
                 </div>
                 <p className="mt-3 text-center text-xs leading-relaxed text-paper-600">
-                  {t(
-                    "Pratinjau memakai durasi tiap frame. Kecepatan di penampil GIF bisa sedikit berbeda.",
-                    "The preview uses each frame's delay. Playback speed in GIF viewers may vary slightly.",
-                  )}
+                  {motionActive
+                    ? t(
+                        "Pratinjau memutar efek gerak. Hasil GIF memakai jumlah frame dan durasi efek yang dipilih.",
+                        "The preview plays the motion effect. The GIF uses the chosen frame count and effect delay.",
+                      )
+                    : t(
+                        "Pratinjau memakai durasi tiap frame. Kecepatan di penampil GIF bisa sedikit berbeda.",
+                        "The preview uses each frame's delay. Playback speed in GIF viewers may vary slightly.",
+                      )}
                 </p>
               </div>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Semua gambar diproses di browser dan tidak diunggah ke server. Gambar asli tidak diubah.",
-                    "All images are processed in your browser and never uploaded to a server. Original images are untouched.",
+                    "GIF disusun dari gambar sesuai urutan dan durasi tiap frame. Gambar asli tidak diubah.",
+                    "The GIF is built from the images in order using each frame's delay. Original images are untouched.",
                   )}
                 </p>
               </div>
@@ -998,6 +1124,111 @@ export function ImageToGifPage() {
 
             <AsideBlock>
               <Fieldset
+                legend={t("Efek gerak (1 gambar)", "Motion effect (single image)")}
+                hint={t(
+                  "Pilih efek agar satu foto bergerak seperti GIF animasi. Beberapa gambar tetap menjadi slideshow.",
+                  "Pick an effect to animate a single photo like a motion GIF. Multiple images still play as a slideshow.",
+                )}
+              >
+                <RadioChips
+                  name="gif-motion"
+                  label={t("Efek gerak", "Motion effect")}
+                  value={settings.motion}
+                  options={motionOptions}
+                  onChange={(value) =>
+                    updateSettings({ motion: value as GifMotionId })
+                  }
+                  disabled={processing}
+                />
+              </Fieldset>
+
+              {settings.motion !== "none" ? (
+                <>
+                  {files.length > 1 ? (
+                    <p className="mt-2 text-xs leading-relaxed text-paper-600">
+                      {t(
+                        "Efek gerak hanya aktif saat memakai 1 gambar. Saat ini beberapa gambar diputar sebagai slideshow.",
+                        "The motion effect only applies to a single image. With several images, the GIF plays as a slideshow.",
+                      )}
+                    </p>
+                  ) : null}
+                  <div className="mt-3">
+                    <Field
+                      id="gif-motion-frames"
+                      label={t(
+                        `Jumlah frame animasi, ${motionFrameCount}`,
+                        `Animation frame count, ${motionFrameCount}`,
+                      )}
+                      hint={t(
+                        `Semakin banyak frame, gerakan makin mulus (${GIF_MOTION_FRAME_MIN}–${GIF_MOTION_FRAME_MAX}).`,
+                        `More frames make smoother motion (${GIF_MOTION_FRAME_MIN}–${GIF_MOTION_FRAME_MAX}).`,
+                      )}
+                    >
+                      <input
+                        id="gif-motion-frames"
+                        type="range"
+                        min={GIF_MOTION_FRAME_MIN}
+                        max={GIF_MOTION_FRAME_MAX}
+                        step={4}
+                        value={motionFrameCount}
+                        onChange={(event) =>
+                          updateSettings({
+                            motionFrames: Number(event.target.value),
+                          })
+                        }
+                        disabled={processing}
+                        className="range-ink w-full"
+                      />
+                    </Field>
+                  </div>
+                  <div className="mt-3">
+                    <Field
+                      id="gif-motion-delay"
+                      label={t(
+                        `Durasi per frame efek, ${motionDelay} ms`,
+                        `Effect delay per frame, ${motionDelay} ms`,
+                      )}
+                      hint={t(
+                        `${GIF_MOTION_DELAY_MIN}–${GIF_MOTION_DELAY_MAX} ms. Lebih kecil = gerakan lebih halus; 80 ms cocok untuk sebagian besar efek.`,
+                        `${GIF_MOTION_DELAY_MIN}–${GIF_MOTION_DELAY_MAX} ms. Lower is smoother; 80 ms suits most effects.`,
+                      )}
+                    >
+                      <input
+                        id="gif-motion-delay"
+                        type="range"
+                        min={GIF_MOTION_DELAY_MIN}
+                        max={GIF_MOTION_DELAY_MAX}
+                        step={10}
+                        value={motionDelay}
+                        onChange={(event) =>
+                          updateSettings({
+                            motionDelay: Number(event.target.value),
+                          })
+                        }
+                        disabled={processing}
+                        className="range-ink w-full"
+                      />
+                    </Field>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-paper-600">
+                    {t(
+                      `Total durasi efek: ${((motionFrameCount * motionDelay) / 1000).toFixed(2)} s.`,
+                      `Total effect duration: ${((motionFrameCount * motionDelay) / 1000).toFixed(2)} s.`,
+                    )}
+                  </p>
+                </>
+              ) : (
+                <p className="mt-2 text-xs leading-relaxed text-paper-600">
+                  {t(
+                    "Tanpa efek, satu gambar menghasilkan GIF diam. Pilih efek gerak agar satu foto terlihat hidup.",
+                    "With no effect, one image becomes a still GIF. Pick a motion effect to bring a single photo to life.",
+                  )}
+                </p>
+              )}
+            </AsideBlock>
+
+            <AsideBlock>
+              <Fieldset
                 legend={t("Jumlah warna", "Color count")}
                 hint={t(
                   "Lebih sedikit warna membuat file lebih kecil; 256 warna paling halus.",
@@ -1038,62 +1269,73 @@ export function ImageToGifPage() {
               <h3 className="text-sm font-medium text-paper-900">
                 {t("Durasi frame", "Frame delay")}
               </h3>
-              <div className="mt-2">
-                <CheckField
-                  id="gif-uniform"
-                  label={t(
-                    "Durasi sama untuk semua frame",
-                    "Same delay for every frame",
-                  )}
-                  checked={uniform}
-                  onChange={(checked) => {
-                    invalidate();
-                    setUniform(checked);
-                  }}
-                  disabled={processing}
-                />
-              </div>
-
-              {uniform ? (
-                <>
-                  <div className="mt-3">
-                    <Field
-                      id="gif-uniform-delay"
-                      label={t(
-                        "Durasi per frame (ms)",
-                        "Delay per frame (ms)",
-                      )}
-                      error={!uniformDelayValid ? delayError : undefined}
-                      hint={t(
-                        `${GIF_MIN_DELAY}–${GIF_MAX_DELAY} ms. 1000 ms = 1 detik.`,
-                        `${GIF_MIN_DELAY}–${GIF_MAX_DELAY} ms. 1000 ms = 1 second.`,
-                      )}
-                    >
-                      <TextInput
-                        id="gif-uniform-delay"
-                        type="number"
-                        inputMode="numeric"
-                        min={GIF_MIN_DELAY}
-                        max={GIF_MAX_DELAY}
-                        step={10}
-                        value={uniformDelay}
-                        onChange={(event) => {
-                          invalidate();
-                          setUniformDelay(event.target.value);
-                        }}
-                        disabled={processing}
-                        aria-invalid={!uniformDelayValid || undefined}
-                      />
-                    </Field>
-                  </div>
-                </>
-              ) : (
+              {motionActive ? (
                 <p className="mt-1 text-xs leading-relaxed text-paper-600">
                   {t(
-                    `Atur durasi tiap frame (${GIF_MIN_DELAY}–${GIF_MAX_DELAY} ms) lewat kolom di daftar frame.`,
-                    `Set each frame's delay (${GIF_MIN_DELAY}–${GIF_MAX_DELAY} ms) using the fields in the frame list.`,
+                    "Efek gerak aktif untuk 1 gambar. Atur kecepatan lewat Durasi per frame efek di bagian Efek gerak.",
+                    "The motion effect is active for a single image. Set its speed with Effect delay per frame in the Motion effect section.",
                   )}
                 </p>
+              ) : (
+                <>
+                  <div className="mt-2">
+                    <CheckField
+                      id="gif-uniform"
+                      label={t(
+                        "Durasi sama untuk semua frame",
+                        "Same delay for every frame",
+                      )}
+                      checked={uniform}
+                      onChange={(checked) => {
+                        invalidate();
+                        setUniform(checked);
+                      }}
+                      disabled={processing}
+                    />
+                  </div>
+
+                  {uniform ? (
+                    <>
+                      <div className="mt-3">
+                        <Field
+                          id="gif-uniform-delay"
+                          label={t(
+                            "Durasi per frame (ms)",
+                            "Delay per frame (ms)",
+                          )}
+                          error={!uniformDelayValid ? delayError : undefined}
+                          hint={t(
+                            `${GIF_MIN_DELAY}–${GIF_MAX_DELAY} ms. 1000 ms = 1 detik.`,
+                            `${GIF_MIN_DELAY}–${GIF_MAX_DELAY} ms. 1000 ms = 1 second.`,
+                          )}
+                        >
+                          <TextInput
+                            id="gif-uniform-delay"
+                            type="number"
+                            inputMode="numeric"
+                            min={GIF_MIN_DELAY}
+                            max={GIF_MAX_DELAY}
+                            step={10}
+                            value={uniformDelay}
+                            onChange={(event) => {
+                              invalidate();
+                              setUniformDelay(event.target.value);
+                            }}
+                            disabled={processing}
+                            aria-invalid={!uniformDelayValid || undefined}
+                          />
+                        </Field>
+                      </div>
+                    </>
+                  ) : (
+                    <p className="mt-1 text-xs leading-relaxed text-paper-600">
+                      {t(
+                        `Atur durasi tiap frame (${GIF_MIN_DELAY}–${GIF_MAX_DELAY} ms) lewat kolom di daftar frame.`,
+                        `Set each frame's delay (${GIF_MIN_DELAY}–${GIF_MAX_DELAY} ms) using the fields in the frame list.`,
+                      )}
+                    </p>
+                  )}
+                </>
               )}
             </AsideBlock>
 
@@ -1130,7 +1372,7 @@ export function ImageToGifPage() {
                     "Fix the custom GIF size first.",
                   )}
                 </WorkbenchNote>
-              ) : !delaysValid ? (
+              ) : !delaysValid && !motionActive ? (
                 <WorkbenchNote>
                   {t(
                     `Perbaiki durasi frame agar berada di ${GIF_MIN_DELAY}–${GIF_MAX_DELAY} ms.`,
@@ -1189,9 +1431,13 @@ export function ImageToGifPage() {
         }
       />
 
-      {files.length > 0 && !processing && !job.result ? (
+      {!processing && !job.result ? (
         <StickyActionBar
-          countLabel={`${formatCount(files.length)} frame / ${formatCount(output.width)} x ${formatCount(output.height)} px`}
+          countLabel={
+            files.length > 0
+              ? `${formatCount(motionActive ? motionFrameCount : files.length)} ${motionActive ? t("frame animasi", "animated frames") : t("frame", "frames")} / ${formatCount(output.width)} x ${formatCount(output.height)} px`
+              : t("Pilih gambar dulu", "Select images first")
+          }
           buttonLabel={t("Buat GIF", "Make GIF")}
           onClick={handleProcess}
           disabled={disabled}

@@ -220,9 +220,6 @@ const GreetingCardPage = lazy(async () => ({
 const ImageWatermarkPage = lazy(async () => ({
   default: (await import("./features/image-watermark/ImageWatermarkPage")).ImageWatermarkPage,
 }));
-const PrivacyPage = lazy(async () => ({
-  default: (await import("./features/legal/PrivacyPage")).PrivacyPage,
-}));
 const TermsPage = lazy(async () => ({
   default: (await import("./features/legal/TermsPage")).TermsPage,
 }));
@@ -378,7 +375,7 @@ export default function App() {
             <Route path="/gambar-ke-gif" element={<ImageToGifPage />} />
             <Route path="/kartu-ucapan" element={<GreetingCardPage />} />
             <Route path="/watermark-gambar" element={<ImageWatermarkPage />} />
-            <Route path="/privasi" element={<PrivacyPage />} />
+            <Route path="/privasi" element={<Navigate to="/" replace />} />
             <Route path="/syarat" element={<TermsPage />} />
             <Route path="/tentang" element={<AboutPage />} />
             <Route path="/404" element={<NotFoundPage />} />

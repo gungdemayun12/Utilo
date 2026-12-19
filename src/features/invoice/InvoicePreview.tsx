@@ -215,7 +215,7 @@ export function InvoicePreview({ data, options }: InvoicePreviewProps) {
                     overflowWrap: "anywhere",
                   }}
                 >
-                  {item.description.trim() || "—"}
+                  {item.description.trim() || "-"}
                 </td>
                 <td
                   style={{

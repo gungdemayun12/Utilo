@@ -1,4 +1,4 @@
-import { ScanFace, ShieldCheck } from "lucide-react";
+import { Info, ScanFace } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Dropzone } from "../../components/files/Dropzone";
 import { FileList } from "../../components/files/FileList";
@@ -271,16 +271,16 @@ export function PasPhotoPage() {
               </div>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Semua proses dikerjakan di perangkatmu. Foto asli tidak diubah dan tidak disimpan.",
-                    "Everything runs on your device. Your original photo is never modified or stored.",
+                    "Foto asli tidak diubah. Hasil diunduh sesuai ukuran, latar, dan format yang dipilih.",
+                    "The original photo is untouched. The result downloads in the chosen size, background, and format.",
                   )}
                 </p>
               </div>

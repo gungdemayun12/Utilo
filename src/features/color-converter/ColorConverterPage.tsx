@@ -168,7 +168,7 @@ export function ColorConverterPage() {
                         ? t("Disalin", "Copied")
                         : t("Salin HEX", "Copy HEX")
                     }
-                    className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-control border border-paper-400 text-paper-600 transition-colors hover:bg-paper-100 disabled:cursor-not-allowed disabled:opacity-40"
+                    className="inline-flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-control border border-paper-500 text-paper-600 transition-colors hover:bg-paper-100 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     {copiedField === "hex" ? (
                       <Check className="h-4 w-4" aria-hidden="true" />
@@ -199,7 +199,7 @@ export function ColorConverterPage() {
                         ? t("Disalin", "Copied")
                         : t("Salin RGB", "Copy RGB")
                     }
-                    className="inline-flex h-8 items-center gap-1.5 rounded-control border border-paper-400 px-2.5 text-xs text-paper-600 transition-colors hover:bg-paper-100 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-control border border-paper-500 px-2.5 text-xs text-paper-600 transition-colors hover:bg-paper-100 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
                   >
                     {copiedField === "rgb" ? (
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -267,7 +267,7 @@ export function ColorConverterPage() {
                         ? t("Disalin", "Copied")
                         : t("Salin HSL", "Copy HSL")
                     }
-                    className="inline-flex h-8 items-center gap-1.5 rounded-control border border-paper-400 px-2.5 text-xs text-paper-600 transition-colors hover:bg-paper-100 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
+                    className="inline-flex h-8 items-center gap-1.5 rounded-control border border-paper-500 px-2.5 text-xs text-paper-600 transition-colors hover:bg-paper-100 disabled:cursor-not-allowed disabled:opacity-40 cursor-pointer"
                   >
                     {copiedField === "hsl" ? (
                       <Check className="h-3.5 w-3.5" aria-hidden="true" />

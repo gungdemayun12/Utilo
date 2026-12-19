@@ -1,4 +1,4 @@
-import { ArrowUpRight, ShieldCheck } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import { getRouteSeo } from "../../content/seo";
 import {
@@ -18,10 +18,6 @@ export function AboutPage() {
     locale === "en"
       ? [
           {
-            title: "Files are not stored",
-            text: "No accounts or file history exist. Results stay available until you close the tab unless you download them.",
-          },
-          {
             title: "No account, no in-document stamp",
             text: "You do not need to sign up to use core tools. Documents never receive a stamp or image inside the file; only the file name carries the Utilo tag. There are no download limits.",
           },
@@ -31,10 +27,6 @@ export function AboutPage() {
           },
         ]
       : [
-          {
-            title: "File tidak disimpan",
-            text: "Tidak ada akun atau riwayat file. Hasil hanya tersedia selama sesi berlangsung, kecuali kamu mengunduhnya.",
-          },
           {
             title: "Tanpa akun, tanpa cap di dokumen",
             text: "Kamu tidak perlu mendaftar untuk memakai alat inti. Isi dokumen tidak diberi cap atau gambar; hanya nama file yang memuat nama Utilo. Tidak ada batas unduhan.",
@@ -65,7 +57,7 @@ export function AboutPage() {
           </p>
         </div>
 
-        <div className="legal-prose mt-10 border-t border-paper-200 pt-8 md:mt-12">
+        <div className="legal-prose mt-10 border-t border-paper-300 pt-8 md:mt-12">
           {locale === "en" ? (
             <>
               <h2>What is Utilo</h2>
@@ -73,7 +65,6 @@ export function AboutPage() {
                 Utilo is a focused toolkit for everyday document tasks. There
                 are no accounts, no fees, and no stamps inside exported files;
                 only the file name carries the Utilo tag.
-                Files you process are never stored after the session ends.
               </p>
 
               <h2>Who it is for</h2>
@@ -129,8 +120,8 @@ export function AboutPage() {
               <h2>How to send feedback</h2>
               <p>
                 If a file fails to process, mention the tool you used, your
-                device, and the error message shown. Do not attach private
-                documents. A short description is usually enough to investigate.
+                device, and the error message shown. A short description is
+                usually enough to investigate.
               </p>
             </>
           ) : (
@@ -139,8 +130,7 @@ export function AboutPage() {
               <p>
                 Utilo adalah kumpulan alat dokumen untuk kerja sehari-hari.
                 Tidak ada akun, tidak ada biaya, dan isi file tidak diberi cap;
-                hanya nama file yang memuat nama Utilo. File yang kamu proses
-                tidak disimpan setelah sesi selesai.
+                hanya nama file yang memuat nama Utilo.
               </p>
 
               <h2>Untuk siapa</h2>
@@ -200,47 +190,55 @@ export function AboutPage() {
               <h2>Cara memberi masukan</h2>
               <p>
                 Jika ada file yang gagal diproses, sebutkan alat yang dipakai,
-                perangkat, dan pesan error yang muncul. Jangan lampirkan dokumen
-                pribadi. Deskripsi masalah biasanya cukup untuk menelusuri
-                penyebab.
+                perangkat, dan pesan error yang muncul. Deskripsi masalah
+                biasanya cukup untuk menelusuri penyebab.
               </p>
             </>
           )}
 
-          <div className="mt-8 rounded-card border border-paper-200 bg-paper-100 p-4">
-            <div className="flex items-start gap-3">
-              <ShieldCheck
-                className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
-                aria-hidden="true"
-              />
-              <p className="text-sm leading-relaxed text-paper-700">
-                {locale === "en" ? (
-                  <>
-                    Start with the most used tool,{" "}
-                    <Link to="/kompres-pdf" className="link-quiet">
-                      Compress PDF
-                    </Link>
-                    , or browse{" "}
-                    <Link to="/#alat" className="link-quiet">
-                      all tools
-                    </Link>
-                    .
-                  </>
-                ) : (
-                  <>
-                    Mulai dari alat yang paling sering dipakai,{" "}
-                    <Link to="/kompres-pdf" className="link-quiet">
-                      Kompres PDF
-                    </Link>
-                    , atau lihat{" "}
-                    <Link to="/#alat" className="link-quiet">
-                      semua alat
-                    </Link>
-                    .
-                  </>
-                )}
-              </p>
-            </div>
+          <div className="mt-8 rounded-panel border border-spot-line bg-spot p-5 text-spot-ink sm:p-6">
+            <p className="num text-[11px] tracking-[0.08em] text-spot-muted">
+              {t("MULAI DI SINI", "START HERE")}
+            </p>
+            <p className="mt-3 max-w-[58ch] text-[15px] leading-relaxed text-spot-ink sm:text-base">
+              {locale === "en" ? (
+                <>
+                  Start with the most used tool,{" "}
+                  <Link
+                    to="/kompres-pdf"
+                    className="font-medium text-spot-accent underline decoration-spot-accent/40 underline-offset-4 transition-colors duration-150 hover:decoration-spot-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spot-accent"
+                  >
+                    Compress PDF
+                  </Link>
+                  , or browse{" "}
+                  <Link
+                    to="/#alat"
+                    className="font-medium text-spot-accent underline decoration-spot-accent/40 underline-offset-4 transition-colors duration-150 hover:decoration-spot-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spot-accent"
+                  >
+                    all tools
+                  </Link>
+                  .
+                </>
+              ) : (
+                <>
+                  Mulai dari alat yang paling sering dipakai,{" "}
+                  <Link
+                    to="/kompres-pdf"
+                    className="font-medium text-spot-accent underline decoration-spot-accent/40 underline-offset-4 transition-colors duration-150 hover:decoration-spot-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spot-accent"
+                  >
+                    Kompres PDF
+                  </Link>
+                  , atau lihat{" "}
+                  <Link
+                    to="/#alat"
+                    className="font-medium text-spot-accent underline decoration-spot-accent/40 underline-offset-4 transition-colors duration-150 hover:decoration-spot-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spot-accent"
+                  >
+                    semua alat
+                  </Link>
+                  .
+                </>
+              )}
+            </p>
           </div>
         </div>
       </div>

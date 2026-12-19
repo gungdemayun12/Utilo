@@ -104,7 +104,7 @@ export function RadioChips({
               "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-500",
               checked
                 ? "border-accent-500 bg-accent-50 font-medium text-accent-700"
-                : "border-paper-400 bg-surface text-paper-800 hover:bg-paper-100",
+                : "border-paper-500 bg-surface text-paper-800 hover:bg-paper-100",
               itemDisabled ? "cursor-not-allowed opacity-45" : "cursor-pointer",
             ]
               .filter(Boolean)

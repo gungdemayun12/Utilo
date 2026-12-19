@@ -1,14 +1,11 @@
 import type { ToolCopy } from "./toolCopy";
 import type { OfficeToolId } from "./officeTools";
 
-const PRIVACY_NOTE =
-  "Utilo tidak menyimpan file setelah proses selesai. Hasil hanya tersedia selama halaman ini terbuka, dan file asli tidak diubah.";
-
 export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
   "word-to-pdf": {
     intro: [
       "Banyak portal lamaran, kampus, dan instansi hanya menerima PDF. Kalau dokumenmu masih DOCX, Utilo membaca struktur Word-nya lalu menyusun ulang judul, paragraf, daftar, dan tabel menjadi halaman PDF yang bisa dikirim.",
-      "File DOCX tetap di perangkatmu. Hasil PDF bisa diunduh langsung, dan file aslinya tidak diubah.",
+      "Hasil PDF bisa diunduh langsung, dan file DOCX aslinya tidak diubah.",
     ],
     when: [
       {
@@ -17,7 +14,7 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       },
       {
         title: "Kirim dokumen lewat email atau chat",
-        text: "PDF lebih aman dibuka di perangkat lain tanpa risiko tata letak bergeser karena versi Word berbeda.",
+        text: "PDF tampil konsisten di perangkat lain tanpa risiko tata letak bergeser karena versi Word berbeda.",
       },
       {
         title: "Cetak arsip",
@@ -35,11 +32,10 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       "Gambar, kotak teks, dan grafik kompleks tidak ikut digambar; isi teks tetap dipindahkan. Jumlah gambar yang dilewati dilaporkan setelah proses.",
       "Tata letak dibuat ulang dengan font pengganti, jadi hasilnya tidak selalu identik dengan tampilan di Word.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah file DOCX saya diunggah?",
-        answer: "Tidak. Semua pembacaan dan penyusunan PDF terjadi di browser, tanpa server.",
+        answer: "Tidak. Utilo membaca DOCX lalu menyusun halaman PDF langsung dari isi dokumenmu.",
       },
       {
         question: "Kenapa hasilnya sedikit berbeda dari di Word?",
@@ -80,7 +76,6 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       "Hanya mendukung .docx; simpan ulang file .doc lama terlebih dahulu.",
       "Dokumen yang hanya berisi gambar atau hasil pindai tidak punya teks untuk diambil.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah formatnya dipertahankan?",
@@ -126,7 +121,6 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       "Hasil berupa PDF, bukan DOCX, karena DOCX tidak bisa menyimpan potongan halaman secara stabil.",
       "Gambar dan tata letak kompleks disederhanakan, sama seperti pada Word ke PDF.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Kenapa harus diubah ke PDF dulu?",
@@ -145,7 +139,7 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
   "pptx-to-pdf": {
     intro: [
       "Presentasi PowerPoint sering perlu dibagikan dalam bentuk PDF agar bisa dibuka tanpa PowerPoint dan tanpa perubahan tata letak. Utilo membaca setiap slide sesuai urutan, mengambil judul, poin, dan teks tabel, lalu menatanya menjadi halaman PDF.",
-      "Satu slide menjadi satu halaman. File .pptx asli tetap di perangkatmu dan tidak diubah.",
+      "Satu slide menjadi satu halaman. File .pptx asli tidak diubah.",
     ],
     when: [
       {
@@ -171,7 +165,6 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       "Gambar, grafik, bagan, dan animasi tidak digambar. Yang dipindahkan adalah teks judul, poin, dan isi tabel.",
       "Ukuran halaman mengikuti rasio slide, misalnya 16:9 atau 4:3.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah gambar di slide ikut masuk?",
@@ -183,7 +176,7 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       },
       {
         question: "Kenapa teksnya saja yang diubah?",
-        answer: "Agar proses tetap cepat dan berjalan di perangkat tanpa mesin rendering berat. Teks tetap bisa dibaca dan dicari di PDF.",
+        answer: "Agar proses tetap cepat tanpa mesin rendering berat. Teks tetap bisa dibaca dan dicari di PDF.",
       },
     ],
   },
@@ -217,7 +210,6 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       "Rumus diganti dengan nilai terakhir yang tersimpan di file; perhitungan ulang tidak dilakukan.",
       "Grafik, gambar, komentar, dan pengaturan tampilan tidak ikut ke CSV.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Sheet mana yang dipilih?",
@@ -263,7 +255,6 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       "Nama sheet mengikuti nama file, dipotong maksimal 31 karakter.",
       "Data berukuran sangat besar tetap dibatasi 50 MB per file.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bagaimana pemisah kolom dikenali?",
@@ -309,7 +300,6 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       "Baris daftar memakai simbol bulatan di awal paragraf, bukan penomoran otomatis Word.",
       "Gambar dan tabel tidak bisa dibuat dari teks polos.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bisakah memuat file .txt?",
@@ -356,7 +346,6 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       "Pada bentuk objek tanpa baris judul, nama properti dipakai kolom1, kolom2, dan seterusnya.",
       "Pada bentuk objek, baris yang kolomnya lebih sedikit tetap diisi properti kosong agar bentuknya konsisten.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bagaimana nama properti ditentukan?",
@@ -375,8 +364,8 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
   },
   "xlsx-to-pdf": {
     intro: [
-      "Excel nyaman untuk menghitung, tetapi PDF lebih aman dikirim atau dicetak karena tata letaknya tidak bergeser. Utilo membaca workbook .xlsx, menyusun setiap sheet menjadi tabel di halaman PDF, dan mengulang baris judul di setiap halaman.",
-      "Pilih sheet, ukuran kertas A4, F4, atau Letter, orientasi, serta skala kolom. Semua proses berjalan di browser tanpa mengunggah file.",
+      "Excel nyaman untuk menghitung, tetapi PDF lebih konsisten dikirim atau dicetak karena tata letaknya tidak bergeser. Utilo membaca workbook .xlsx, menyusun setiap sheet menjadi tabel di halaman PDF, dan mengulang baris judul di setiap halaman.",
+      "Pilih sheet, ukuran kertas A4, F4, atau Letter, orientasi, serta skala kolom.",
     ],
     when: [
       {
@@ -405,7 +394,6 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       "Karakter yang tidak didukung font PDF disederhanakan dan jumlahnya dilaporkan setelah proses.",
       "Skala Muat halaman mengecilkan semua kolom agar muat dalam lebar halaman; Utamakan terbaca memakai huruf lebih besar dan bisa membagi kolom lebar ke beberapa halaman.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah rumus dihitung ulang?",
@@ -455,7 +443,6 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       "Angka sederhana menjadi angka JSON, sedangkan angka sangat panjang tetap teks agar tidak kehilangan presisi.",
       "Jika semua sheet dipilih dan lebih dari satu sheet berisi data, hasilnya objek JSON dengan nama sheet sebagai kunci.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bagaimana nama properti ditentukan?",
@@ -505,7 +492,6 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       "Nilai null ditulis kosong, sedangkan objek atau array yang tidak diratakan ditulis sebagai teks JSON.",
       "Jika perataan dimatikan, objek bertingkat ditulis sebagai teks JSON di satu sel.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bentuk JSON apa saja yang didukung?",

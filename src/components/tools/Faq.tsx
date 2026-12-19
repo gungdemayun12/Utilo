@@ -20,7 +20,7 @@ export function Faq({ items, title, headingId }: FaqProps) {
       >
         {heading}
       </h2>
-      <div className="mt-4 border-t border-paper-200">
+      <div className="mt-4 border-t border-paper-300">
         {items.map((item) => (
           <details key={item.question} className="group border-b border-paper-200">
             <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-3 text-[15px] font-medium text-paper-900 transition-colors duration-150 hover:text-accent-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500">

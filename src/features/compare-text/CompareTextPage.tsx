@@ -68,7 +68,7 @@ function LineView({
             ? "text-success-500"
             : entry.kind === "remove"
               ? "text-danger-500"
-              : "text-paper-400";
+              : "text-paper-500";
         return (
           <li
             key={`${index}-${entry.kind}`}
@@ -440,16 +440,16 @@ export function CompareTextPage() {
               </div>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
                 <GitCompareArrows
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Perbandingan dihitung langsung di browser dengan algoritma Myers. Teks tidak dikirim ke server dan tidak disimpan.",
-                    "The comparison runs in your browser with the Myers algorithm. Text is never sent to a server or stored.",
+                    "Perbandingan memakai algoritma Myers untuk menandai bagian yang sama, ditambah, dan dihapus pada mode baris atau kata.",
+                    "The comparison uses the Myers algorithm to mark unchanged, added, and removed parts in line or word mode.",
                   )}
                 </p>
               </div>

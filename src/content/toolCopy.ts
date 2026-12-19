@@ -14,18 +14,14 @@ export type ToolCopy = {
   when: { title: string; text: string }[];
   steps: string[];
   limits: string[];
-  privacy: string;
   faq: FaqItem[];
 };
-
-const PRIVACY_NOTE =
-  "Utilo tidak menyimpan file setelah proses selesai. Hasil hanya tersedia selama halaman ini terbuka, dan file asli tidak diubah.";
 
 export const TOOL_COPY: Record<ToolId, ToolCopy> = {
   "compress-pdf": {
     intro: [
       "Portal kampus, CPNS, dan lamaran kerja sering menolak file di atas 200 KB, 500 KB, 1 MB, atau 2 MB. Utilo membaca PDF, merender ulang halaman seperlunya, lalu mencari kombinasi resolusi dan kualitas yang paling dekat dengan targetmu.",
-      "Hasil bisa diunduh langsung setelah proses selesai. File asli tidak diubah, dan tidak ada salinan yang tersimpan setelah halaman ditutup.",
+      "Hasil bisa diunduh langsung setelah proses selesai, dan file asli tidak diubah.",
     ],
     when: [
       {
@@ -55,13 +51,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "PDF yang sudah terkompresi sulit dikecilkan lagi tanpa mengurangi kualitas gambar.",
       "Target tidak selalu tercapai. Utilo menampilkan hasil terkecil yang bisa dibuat.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. File hanya dipakai untuk kompresi yang kamu minta. Utilo tidak menyimpan file setelah proses selesai dan tidak membagikannya ke pihak lain.",
-      },
       {
         question: "Apakah teks masih bisa dipilih?",
         answer:
@@ -116,7 +106,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Bookmark, tautan internal, dan formulir interaktif tidak dijamin ikut terbawa.",
       "PDF terkunci atau rusak ditolak dengan pesan yang menyebut nama file.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Berapa file yang bisa digabung?",
@@ -177,7 +166,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Duplikat halaman dihapus dari hasil dan diberi catatan.",
       "Mode Setiap halaman menghasilkan ZIP dengan satu PDF per halaman.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bisa ambil halaman tertentu?",
@@ -238,7 +226,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "PDF terkunci perlu dibuka kuncinya terlebih dahulu.",
       "File asli tidak diubah; hasil disimpan sebagai PDF baru.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah kualitas turun?",
@@ -299,7 +286,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Bookmark dan tautan internal bisa berubah setelah halaman dihapus.",
       "PDF terkunci perlu dibuka kuncinya terlebih dahulu.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bisa menghapus beberapa halaman sekaligus?",
@@ -320,11 +306,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         question: "Apakah nomor halaman ikut menyesuaikan?",
         answer:
           "Tidak. Jika nomor halaman sudah menjadi bagian dari isi dokumen, nomor itu tetap seperti aslinya.",
-      },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. File hanya dipakai untuk proses ini dan tidak disimpan setelah halaman ditutup.",
       },
     ],
   },
@@ -360,7 +341,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Pada halaman berlatar gelap, nomor mungkin kurang terbaca.",
       "PDF terkunci perlu dibuka kuncinya terlebih dahulu.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bisa mulai dari nomor tertentu?",
@@ -421,7 +401,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Transparansi tinggi bisa membuat watermark sulit terlihat saat dicetak.",
       "PDF terkunci perlu dibuka kuncinya terlebih dahulu.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bisa memakai logo?",
@@ -442,11 +421,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         question: "Apakah semua halaman diberi watermark?",
         answer:
           "Ya, watermark diterapkan ke seluruh halaman dalam satu proses.",
-      },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. File hanya dipakai untuk proses ini dan tidak disimpan setelah halaman ditutup.",
       },
     ],
   },
@@ -482,7 +456,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Format huruf, warna, dan gambar tidak ikut ke TXT.",
       "PDF terkunci perlu dibuka kuncinya terlebih dahulu.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Kenapa hasilnya kosong?",
@@ -503,11 +476,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         question: "Bisa langsung menyalin?",
         answer:
           "Bisa. Gunakan tombol Salin teks setelah proses selesai.",
-      },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. File hanya dipakai untuk membaca teks dan tidak disimpan setelah halaman ditutup.",
       },
     ],
   },
@@ -540,10 +508,9 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
     limits: [
       "Teks pada JPG tidak bisa dicari atau dipilih.",
       "Resolusi 300 DPI menghasilkan file besar dan membutuhkan waktu lebih lama.",
-      "Jika satu halaman gagal dirender, proses dihentikan dan file asli tetap aman.",
+      "Jika satu halaman gagal dirender, proses dihentikan dan PDF asli tidak diubah.",
       "PDF terkunci tidak bisa dibuka.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bisa semua halaman?",
@@ -564,11 +531,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         question: "Apakah teks masih bisa dicari?",
         answer:
           "Tidak. JPG adalah gambar, jadi teks di dalamnya tidak bisa dipilih atau dicari.",
-      },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. File hanya dipakai untuk render gambar dan tidak disimpan setelah halaman ditutup.",
       },
     ],
   },
@@ -604,7 +566,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Resolusi 300 DPI membutuhkan waktu dan memori lebih besar.",
       "PDF terkunci tidak bisa dibuka.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apa bedanya dengan JPG?",
@@ -625,11 +586,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         question: "Apakah hasilnya ZIP?",
         answer:
           "Lebih dari satu halaman menghasilkan ZIP. Satu halaman menghasilkan satu file PNG.",
-      },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. File hanya dipakai untuk render gambar dan tidak disimpan setelah halaman ditutup.",
       },
     ],
   },
@@ -665,7 +621,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Ukuran Ikut gambar memakai rasio gambar dan mengabaikan margin.",
       "PDF tidak bisa mengedit isi gambar. Hasil hanya menempatkan gambar pada halaman.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Format apa yang didukung?",
@@ -726,7 +681,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Target tidak selalu tercapai jika gambar sudah sangat kecil atau berisi banyak detail.",
       "Metadata dihapus saat gambar disimpan ulang.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bisa target 100 KB?",
@@ -787,7 +741,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Metadata seperti lokasi kamera dihapus saat gambar disimpan ulang.",
       "HEIC belum didukung; ubah dulu ke JPG.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Format apa yang didukung?",
@@ -808,11 +761,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         question: "Apakah kualitas turun?",
         answer:
           "PNG menyimpan gambar tanpa kompresi lossy. JPG dan WebP memakai kompresi, jadi kualitas bisa sedikit berubah.",
-      },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. File hanya dipakai untuk konversi dan tidak disimpan setelah halaman ditutup.",
       },
     ],
   },
@@ -848,7 +796,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Format PNG tidak memakai pengaturan kualitas.",
       "Metadata EXIF tidak ikut ke hasil.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah rasio berubah?",
@@ -909,7 +856,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Bookmark dan tautan internal bisa berubah setelah urutan diubah.",
       "PDF terkunci perlu dibuka kuncinya terlebih dahulu.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bagaimana cara mengubah urutan?",
@@ -970,7 +916,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Isi di luar area pangkas tetap tersimpan di file, tetapi tidak ditampilkan.",
       "PDF terkunci perlu dibuka kuncinya terlebih dahulu.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah isi PDF dihapus?",
@@ -991,11 +936,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         question: "Bisa mengembalikan hasil pangkas?",
         answer:
           "File asli tidak diubah, jadi kamu bisa memulai lagi dari PDF asli kapan saja.",
-      },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. File hanya dipakai untuk proses ini dan tidak disimpan setelah halaman ditutup.",
       },
     ],
   },
@@ -1031,7 +971,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Konversi ke JPG mengisi latar transparan dengan putih.",
       "Metadata EXIF tidak ikut ke hasil.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bisa memutar banyak gambar?",
@@ -1092,14 +1031,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Koreksi galat tinggi berguna untuk cetak, tetapi membuat pola lebih padat.",
       "Periksa hasil pindai sebelum mencetak dalam jumlah banyak.",
     ],
-    privacy:
-      "Isi QR tidak dikirim ke mana pun. QR dibuat di perangkatmu dan tidak disimpan setelah halaman ditutup.",
     faq: [
-      {
-        question: "Apakah QR code aman?",
-        answer:
-          "QR code hanya menyimpan teks atau tautan yang kamu tulis. Siapa pun yang memindainya bisa membaca isi itu, jadi jangan masukkan informasi rahasia.",
-      },
       {
         question: "Kapan memakai SVG?",
         answer:
@@ -1154,7 +1086,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Latar asli tetap ada; jika perlu mengganti latar, gunakan alat Ganti Latar Foto.",
       "Untuk cetak resmi, sesuaikan kembali dengan ketentuan instansi tujuan.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Ukuran apa yang tersedia?",
@@ -1175,17 +1106,12 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         question: "Format hasilnya apa?",
         answer: "JPG dengan kualitas tinggi agar mudah dicetak dan dikirim.",
       },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. Foto hanya dipakai untuk proses ini dan tidak disimpan setelah halaman ditutup.",
-      },
     ],
   },
   "pdf-to-word": {
     intro: [
       "Punya PDF yang perlu diedit, tapi tidak ada Adobe Acrobat? Utilo mengekstrak semua teks dari PDF dan menyusunnya ke dalam file Word (.docx) yang langsung bisa dibuka di Microsoft Word, LibreOffice, atau Google Docs.",
-      "Proses berjalan sepenuhnya di perangkatmu. Tidak ada file yang diunggah ke server, dan tidak ada akun yang dibutuhkan.",
+      "Tidak perlu akun atau aplikasi tambahan untuk mengubah PDF menjadi Word.",
     ],
     when: [
       {
@@ -1210,10 +1136,9 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
     ],
     limits: [
       "PDF yang hanya berisi gambar hasil scan tidak memiliki lapisan teks, sehingga hasil DOCX akan kosong.",
-      "Format visual seperti tabel, kolom, dan gambar tidak dipertahankan — hanya teks yang diekstrak.",
+      "Format visual seperti tabel, kolom, dan gambar tidak dipertahankan. Hanya teks yang diekstrak.",
       "Satu PDF diproses per waktu.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah format PDF ke Word hasilnya sempurna?",
@@ -1223,12 +1148,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       {
         question: "Kenapa DOCX yang diunduh kosong?",
         answer:
-          "PDF tersebut kemungkinan hasil scan — isinya berupa gambar, bukan teks yang bisa dibaca. Gunakan PDF yang teksnya bisa diseleksi di pembaca PDF.",
-      },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. PDF hanya diproses di perangkatmu dan tidak dikirim ke server mana pun.",
+          "PDF tersebut kemungkinan hasil scan. Isinya berupa gambar, bukan teks yang bisa dibaca. Gunakan PDF yang teksnya bisa diseleksi di pembaca PDF.",
       },
       {
         question: "Format apa yang dihasilkan?",
@@ -1240,7 +1160,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
   "lock-pdf": {
     intro: [
       "Lindungi dokumen sensitif dengan password agar hanya pihak yang berwenang yang bisa membukanya. Cocok untuk kontrak, laporan keuangan, ijazah, dan berkas pribadi lainnya.",
-      "Enkripsi berjalan sepenuhnya di perangkatmu. Tidak ada file yang meninggalkan browser.",
+      "Password yang sama diperlukan untuk membuka PDF hasilnya.",
     ],
     when: [
       { title: "Kirim dokumen rahasia", text: "Kunci PDF sebelum mengirim lewat email atau pesan agar hanya penerima yang dimaksud bisa membukanya." },
@@ -1252,18 +1172,16 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Isi password buka yang ingin kamu pakai.",
       "Isi password pemilik jika ingin membatasi pengeditan (opsional).",
       "Tekan Kunci PDF.",
-      "Unduh PDF terkunci dan simpan passwordnya di tempat aman.",
+      "Unduh PDF terkunci dan simpan passwordnya di password manager.",
     ],
     limits: [
       "PDF yang sudah terkunci dengan password perlu dibuka dulu sebelum dikunci ulang.",
       "Enkripsi menggunakan standar yang didukung pdf-lib. Untuk enkripsi tingkat militer, gunakan alat khusus.",
-      "Simpan password dengan baik — Utilo tidak menyimpan password dan tidak bisa memulihkannya.",
+      "Simpan password dengan baik. Password yang hilang tidak bisa dipulihkan.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       { question: "Apa bedanya password buka dan password pemilik?", answer: "Password buka dibutuhkan untuk membaca PDF. Password pemilik dibutuhkan untuk mengedit, mencetak, atau menyalin isi PDF." },
-      { question: "Apakah password saya aman?", answer: "Ya. Password hanya diproses di browser dan tidak pernah dikirim ke server." },
-      { question: "Bagaimana jika lupa password?", answer: "Utilo tidak menyimpan password. Jika lupa, PDF tidak bisa dibuka kembali melalui Utilo." },
+      { question: "Bagaimana jika lupa password?", answer: "Password tidak bisa dipulihkan. Jika lupa, PDF tidak bisa dibuka kembali melalui Utilo." },
     ],
   },
   "sign-pdf": {
@@ -1298,7 +1216,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "PDF terkunci atau rusak tidak bisa diproses.",
       "Satu PDF dan satu gambar tanda tangan per proses.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah tanda tangan ini sah?",
@@ -1313,17 +1230,12 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       {
         question: "Bisakah tanda tangan dipakai berulang?",
         answer:
-          "Bisa. Simpan gambar tanda tangannya di perangkat, lalu unggah lagi pada dokumen berikutnya.",
+          "Bisa. Simpan gambar tanda tangannya, lalu unggah lagi pada dokumen berikutnya.",
       },
       {
         question: "Bisakah menempel di halaman tertentu saja?",
         answer:
           "Bisa. Pilih semua halaman, halaman pertama, halaman terakhir, atau tulis rentang seperti 2-3.",
-      },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. PDF dan gambar tanda tangan hanya dipakai untuk proses ini dan tidak disimpan setelah halaman ditutup.",
       },
     ],
   },
@@ -1359,7 +1271,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "PDF terkunci atau rusak tidak bisa diproses.",
       "Untuk keperluan hukum, pastikan kembali syarat penyamaran yang diminta penerima dokumen.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah teks di bawah blok benar-benar hilang?",
@@ -1380,11 +1291,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         question: "Apakah blok masih bisa dihilangkan setelah disimpan?",
         answer:
           "Blok menjadi bagian dari halaman PDF. Untuk menghapusnya, proses dimulai ulang dari file asli.",
-      },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. PDF hanya dipakai untuk proses ini dan tidak disimpan setelah halaman ditutup.",
       },
     ],
   },
@@ -1420,7 +1326,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Mengganti format keluaran tidak bisa menambah detail yang tidak ada pada gambar asli.",
       "Gambar dengan bagian transparan sebaiknya disimpan sebagai PNG agar latar tetap bening.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Rasio apa saja yang tersedia?",
@@ -1441,11 +1346,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         question: "Apakah bisa memotong banyak gambar sekaligus?",
         answer:
           "Halaman ini memproses satu gambar per waktu agar pratinjau tetap akurat.",
-      },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. Gambar hanya dipakai untuk proses ini dan tidak disimpan setelah halaman ditutup.",
       },
     ],
   },
@@ -1481,13 +1381,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Jumlah halaman yang berbeda antar versi akan ditandai sebagai halaman yang hanya ada di salah satu file.",
       "Kedua PDF tidak diubah dan tidak ada hasil yang diunduh selain dari halaman ini.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
-      {
-        question: "Apakah PDF saya diunggah ke server?",
-        answer:
-          "Tidak. Kedua PDF dibaca dan dirender di halaman ini. Tidak ada data yang keluar dari perangkatmu.",
-      },
       {
         question: "Seberapa akurat perbandingannya?",
         answer:
@@ -1540,9 +1434,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Meratakan isian formulir bersifat permanen pada berkas hasil. Nilai tidak bisa dibuka kembali dari file itu.",
       "Mode ratakan penuh juga menghapus tautan, komentar, dan transparansi halaman. Simpan file asli bila masih membutuhkannya.",
       "PDF terkunci atau rusak tidak bisa diratakan.",
-      "Proses berjalan di halaman ini dan tidak mengirim berkas ke mana pun.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apa beda kedua mode?",
@@ -1563,11 +1455,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         question: "Apakah kualitas teksnya berubah?",
         answer:
           "Tidak. Perataan memindahkan isian formulir ke isi halaman tanpa merender ulang halaman, jadi teks dan gambar tetap tajam.",
-      },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. PDF hanya dipakai untuk proses ini dan tidak disimpan setelah halaman ditutup.",
       },
     ],
   },
@@ -1603,7 +1490,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Elemen berwarna yang punya terang mirip, misalnya merah dan hijau, akan tampak sama setelah dikonversi.",
       "PDF terkunci atau rusak tidak bisa diproses.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah teks masih bisa disalin setelah dikonversi?",
@@ -1624,11 +1510,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         question: "Apakah gradasi warna latar ikut hilang?",
         answer:
           "Ya. Semua warna diubah jadi derajat kecerahan, jadi latar berwarna muda akan tampak abu-abu sangat terang atau putih.",
-      },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. PDF diproses saat itu juga dan tidak disimpan setelah tab ditutup.",
       },
     ],
   },
@@ -1664,7 +1545,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Menghapus metadata tidak menghapus tanda tangan digital yang menempel pada berkas.",
       "PDF terkunci atau rusak tidak bisa diperbarui metadata-nya.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Field apa saja yang bisa diubah?",
@@ -1685,11 +1565,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         question: "Apakah metadata bisa dikembalikan?",
         answer:
           "Ya, selama kamu belum mengganti berkas aslinya. Metadata hanya ditulis ke berkas hasil baru.",
-      },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. Metadata dibaca dan ditulis saat kamu menekan simpan, dan tidak ada file yang dikirim ke server.",
       },
     ],
   },
@@ -1725,12 +1600,11 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Format teks seperti tebal, miring, atau tabel tidak dibaca karena sumbernya berupa teks biasa.",
       "PDF terkunci atau rusak yang diunggah sebagai TXT tidak diproses.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah saya perlu membuat akun?",
         answer:
-          "Tidak. Tidak perlu akun, dan tidak ada berkas yang diunggah ke server.",
+          "Tidak. Utilo bisa dipakai tanpa akun.",
       },
       {
         question: "Ukuran kertas apa yang tersedia?",
@@ -1747,17 +1621,12 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         answer:
           "Bisa. PDF hasil berisi teks sungguhan, bukan gambar, sehingga tetap bisa dicari dan disalin.",
       },
-      {
-        question: "Apakah file saya aman?",
-        answer:
-          "Ya. Teks yang kamu tulis tidak pernah meninggalkan halaman ini, termasuk isi berkas TXT yang diunggah.",
-      },
     ],
   },
   "password-generator": {
     intro: [
       "Password yang kuat harus acak, panjang, dan unik untuk setiap akun. Utilo memakai crypto.getRandomValues dengan rejection sampling agar setiap karakter punya peluang yang adil tanpa bias.",
-      "Hasil tidak pernah dikirim ke server dan tidak disimpan ke localStorage.",
+      "Password dibuat acak memakai crypto.getRandomValues. Salin hasilnya sebelum menutup halaman karena tidak ada riwayat password.",
     ],
     when: [
       {
@@ -1778,12 +1647,11 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Minimal satu jenis karakter harus dipilih.",
       "Password yang dibuat tidak disimpan otomatis; simpan di password manager.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
-        question: "Apakah password dikirim atau disimpan?",
+        question: "Bagaimana karakter password dipilih?",
         answer:
-          "Tidak. Password dibuat langsung di perangkat memakai crypto.getRandomValues dan hanya tersimpan di memori selama halaman terbuka.",
+          "Setiap karakter dipilih memakai crypto.getRandomValues dengan rejection sampling agar peluangnya adil dan tidak bias.",
       },
     ],
   },
@@ -1809,12 +1677,11 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
     limits: [
       "Batas ukuran teks 2.000.000 karakter dan kedalaman maksimal 128 tingkat.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
-        question: "Apakah data JSON saya dikirim ke server?",
+        question: "Apa yang terjadi jika JSON tidak valid?",
         answer:
-          "Tidak. Prosesnya selesai tanpa mengirim apa pun ke server.",
+          "Formatter menampilkan pesan kesalahan agar sintaks yang salah bisa langsung diperbaiki.",
       },
     ],
   },
@@ -1841,7 +1708,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Batas panjang input 500.000 karakter.",
       "JWT Inspector hanya membaca header dan payload; verifikasi tanda tangan tetap harus dilakukan di server.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah JWT Inspector memverifikasi signature?",
@@ -1873,19 +1739,17 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Batas ukuran file 200 MB per proses.",
       "SHA-1 hanya tersedia untuk kompatibilitas checksum lama dan tidak disarankan untuk keamanan.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
-        question: "Apakah file saya diunggah saat di-hash?",
+        question: "Algoritma hash apa yang tersedia?",
         answer:
-          "Tidak. File dibaca secara lokal dan hash dihitung dengan crypto.subtle.digest.",
+          "SHA-256, SHA-384, dan SHA-512. SHA-1 hanya tersedia untuk kompatibilitas checksum lama.",
       },
     ],
   },
   "word-counter": {
     intro: [
       "Tempel atau ketik teks ke area di bawah, lalu Utilo langsung menghitung jumlah kata, karakter, kalimat, paragraf, dan baris secara otomatis.",
-      "Teks tidak dikirim ke server.",
     ],
     when: [
       {
@@ -1906,12 +1770,11 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Maksimal 100.000 karakter.",
       "Penghitungan kalimat menggunakan tanda titik, seru, dan tanya sebagai pemisah.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
-        question: "Apakah teks saya disimpan?",
+        question: "Apakah spasi dihitung?",
         answer:
-          "Tidak. Teks tidak dikirim ke server mana pun.",
+          "Ya. Statistik karakter mencakup spasi, sedangkan jumlah kata dipisahkan oleh spasi dan baris baru.",
       },
     ],
   },
@@ -1939,11 +1802,11 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Maksimal 100.000 karakter.",
       "Title Case mengkapitalisasi setiap kata termasuk kata sambung.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
-        question: "Apakah teks saya dikirim ke server?",
-        answer: "Tidak. Tidak ada data yang dikirim ke server.",
+        question: "Apakah zona waktu bisa dipilih?",
+        answer:
+          "Ya. Waktu ditampilkan dalam zona waktu lokal dan UTC agar hasil bisa dicocokkan dengan log.",
       },
     ],
   },
@@ -1971,7 +1834,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Mendukung timestamp hingga tahun 9999.",
       "Timestamp negatif (sebelum 1970) tidak didukung.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apa perbedaan detik dan milidetik?",
@@ -1982,7 +1844,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
   },
   "color-converter": {
     intro: [
-      "Masukkan kode warna dalam format HEX, RGB, atau HSL, lalu lihat nilai yang setara secara langsung. Konversi berlangsung tanpa mengirim data ke server.",
+      "Masukkan kode warna dalam format HEX, RGB, atau HSL, lalu lihat nilai yang setara secara langsung.",
       "Cocok untuk desainer web yang berpindah antara Figma, Tailwind CSS, dan kode CSS.",
     ],
     when: [
@@ -2004,7 +1866,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Hanya mendukung warna solid RGB. Alpha/opacity tidak dikonversi.",
       "Nilai HSL dibulatkan ke bilangan bulat.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah mendukung format oklch atau lch?",
@@ -2032,9 +1893,8 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Suhu menggunakan konversi affine yang akurat (bukan hanya faktor perkalian).",
       "Presisi dibatasi oleh floating-point 64-bit standar browser.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
-      { question: "Apakah datanya dikirim ke server?", answer: "Tidak. Tidak ada data yang dikirim ke server." },
+      { question: "Format warna apa saja yang didukung?", answer: "HEX, RGB, dan HSL. Setiap format menampilkan nilai yang setara untuk langsung disalin." },
     ],
   },
   "percent-calc": {
@@ -2056,7 +1916,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Nilai total nol tidak bisa dipakai sebagai pembagi.",
       "Nilai awal nol tidak bisa dipakai untuk perhitungan perubahan persentase.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       { question: "Apakah bisa menghitung lebih dari satu perhitungan sekaligus?", answer: "Belum. Setiap perhitungan dilakukan satu per satu. Ganti mode dan nilai untuk kalkulasi berbeda." },
     ],
@@ -2064,7 +1923,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
   "lorem-ipsum": {
     intro: [
       "Buat teks dummy Lorem Ipsum untuk desain, prototipe, pengujian layout, atau keperluan pengembangan. Pratinjau teks tampil langsung saat kamu mengatur pengaturan.",
-      "Tersedia tiga format: paragraf, kalimat, atau kata. Semua teks dihasilkan secara lokal.",
+      "Tersedia tiga format: paragraf, kalimat, atau kata. Pratinjau tampil langsung saat kamu mengatur pengaturan.",
     ],
     when: [
       { title: "Mockup desain UI", text: "Isi area teks dengan konten dummy sebelum konten nyata tersedia." },
@@ -2079,9 +1938,8 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
     ],
     limits: [
       "Maksimal 50 paragraf, 200 kalimat, atau 2.000 kata per generasi.",
-      "Teks dihasilkan dari kumpulan kata Latin klasik — bukan teks bermakna.",
+      "Teks dihasilkan dari kumpulan kata Latin klasik, bukan teks bermakna.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       { question: "Apakah teks setiap kali berbeda?", answer: "Tekan tombol Buat Ulang untuk mendapatkan variasi teks baru dengan pengaturan yang sama." },
     ],
@@ -2089,7 +1947,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
   "table-to-csv": {
     intro: [
       "Punya data di Excel atau Google Sheets yang perlu dikonversi ke CSV? Cukup pilih dan salin seluruh tabel, tempel di sini, lalu unduh hasilnya sebagai CSV.",
-      "Tidak perlu menginstal Excel, tidak perlu akun Google. Semua berjalan di browser.",
+      "Tidak perlu menginstal Excel atau membuat akun Google. Tempel tabel lalu unduh CSV.",
     ],
     when: [
       { title: "Ekspor data dari Sheets ke sistem lain", text: "Banyak sistem menerima import data dalam format CSV. Konversi tabel Sheets kamu dalam satu langkah." },
@@ -2099,15 +1957,14 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
     steps: [
       "Salin data dari Excel atau Google Sheets.",
       "Tempel di area teks.",
-      "Periksa pratinjau tabel — sesuaikan pemisah jika perlu.",
+      "Periksa pratinjau tabel, lalu sesuaikan pemisah jika perlu.",
       "Isi nama file.",
       "Tekan Unduh CSV.",
     ],
     limits: [
       "Tabel sangat besar (lebih dari 100.000 baris) bisa memperlambat browser.",
-      "Format sel khusus seperti warna atau rumus tidak ikut terbawa — hanya nilai teksnya.",
+      "Format sel khusus seperti warna atau rumus tidak ikut terbawa. Hanya nilai teksnya yang dipertahankan.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       { question: "Bagaimana cara menyalin dari Excel?", answer: "Pilih sel yang ingin dikonversi, tekan Ctrl+C, lalu tempel di area teks Utilo." },
       { question: "Kenapa datanya berantakan?", answer: "Coba ubah pemisah dari Auto ke Tab atau Koma sesuai sumber datamu." },
@@ -2117,7 +1974,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
   "signature-maker": {
     intro: [
       "Buat tanda tangan digital dengan tiga cara: gambar langsung di kanvas, ketik nama dan pilih font kursif, atau upload foto tanda tangan yang sudah ada.",
-      "Hasil berupa file PNG transparan yang siap ditempel ke dokumen Word, PDF, email, atau presentasi. Semua proses terjadi di perangkatmu, tidak dikirim ke server.",
+      "Hasil berupa file PNG transparan yang siap ditempel ke dokumen Word, PDF, email, atau presentasi.",
     ],
     when: [
       {
@@ -2142,15 +1999,14 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
     ],
     limits: [
       "Mode Gambar: hanya bisa dilakukan di halaman yang mendukung pointer events (mouse, stylus, atau layar sentuh).",
-      "Mode Upload: latar putih dihilangkan otomatis — latar berwarna tidak dihilangkan.",
+      "Mode Upload: latar putih dihilangkan otomatis. Latar berwarna tidak dihilangkan.",
       "Tanda tangan digital ini bukan tanda tangan elektronik tersertifikasi (tidak memiliki sertifikat kriptografis).",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
-        question: "Apakah tanda tangan saya dikirim ke server?",
+        question: "Format gambar apa yang dihasilkan?",
         answer:
-          "Tidak. Semua pembuatan tanda tangan terjadi secara lokal. Gambar tidak pernah meninggalkan perangkatmu.",
+          "PNG transparan, jadi tanda tangan bisa langsung ditempel ke dokumen tanpa kotak latar.",
       },
       {
         question: "Bagaimana cara menggunakan PNG di PDF?",
@@ -2188,12 +2044,10 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
     limits: [
       "CV dibuat dengan font standar PDF, jadi karakter di luar huruf Latin seperti emoji dan aksara non-Latin disederhanakan.",
       "Pratinjau mengikuti lebar kertas. Jumlah halaman pasti muncul setelah PDF dibuat.",
-      "Isian tersimpan sebagai draf di perangkat ini. Gunakan tombol Hapus draf jika memakai komputer bersama.",
-      "Foto dipotong bulat dan hanya dipakai sebagai draf. Foto tidak dikirim ke mana pun.",
+      "Isian tersimpan otomatis sebagai draf. Gunakan tombol Hapus draf untuk mengosongkan semua isian.",
+      "Foto dipotong bulat untuk pratinjau CV.",
       "CV ini bukan penilaian kelayakan kerja. Isi dan urutan tetap keputusanmu.",
     ],
-    privacy:
-      "Isian CV disimpan sebagai draf di perangkat ini agar tidak hilang saat halaman ditutup. File PDF dibuat saat kamu menekan tombol dan tidak disimpan setelah sesi selesai.",
     faq: [
       {
         question: "Apakah CV-nya bisa diedit lagi?",
@@ -2247,11 +2101,9 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Faktur dibuat dengan font standar PDF, jadi karakter di luar huruf Latin seperti emoji dan aksara non-Latin disederhanakan.",
       "Pratinjau mengikuti lebar kertas. Jumlah halaman pasti muncul setelah PDF dibuat.",
       "Harga dihitung dari angka yang kamu isi. Pemisah ribuan diabaikan, jadi 1.500.000 dan 1500000 diperlakukan sama.",
-      "Isian tersimpan sebagai draf di perangkat ini. Gunakan tombol Hapus draf jika memakai komputer bersama.",
+      "Isian tersimpan otomatis sebagai draf. Gunakan tombol Hapus draf untuk mengosongkan semua isian.",
       "Faktur ini bukan dokumen pajak resmi. Isi dan format tetap keputusanmu.",
     ],
-    privacy:
-      "Isian faktur disimpan sebagai draf di perangkat ini agar tidak hilang saat halaman ditutup. File PDF dibuat saat kamu menekan tombol dan tidak disimpan setelah sesi selesai.",
     faq: [
       {
         question: "Apakah faktur bisa diedit lagi?",
@@ -2278,7 +2130,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
   "unlock-pdf": {
     intro: [
       "Punya PDF yang terkunci dan ingin menghapus proteksinya agar lebih mudah diakses? Masukkan password yang benar dan Utilo menghasilkan salinan PDF tanpa proteksi.",
-      "Semua berjalan di perangkatmu. PDF dan password tidak pernah dikirim ke server.",
+      "Password yang sama diperlukan untuk membuka salinan PDF yang dihasilkan.",
     ],
     when: [
       { title: "Buka PDF lama yang sudah dilupakan passwordnya", text: "Jika masih ingat passwordnya, hapus proteksi agar tidak perlu mengetik setiap kali membuka." },
@@ -2292,14 +2144,12 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Unduh PDF tanpa password.",
     ],
     limits: [
-      "Kamu harus mengetahui password yang benar — Utilo tidak bisa menebak atau membobol password.",
+      "Kamu harus mengetahui password yang benar. Utilo tidak bisa menebak atau membobol password.",
       "PDF tanpa proteksi tidak perlu diproses di sini.",
       "Satu PDF diproses per waktu.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       { question: "Apakah Utilo bisa membuka PDF tanpa password?", answer: "Tidak. Utilo memerlukan password yang benar. Ini bukan alat pembobolan." },
-      { question: "Apakah password saya dikirim ke server?", answer: "Tidak. Password hanya diproses di browser dan tidak pernah meninggalkan perangkatmu." },
       { question: "Apa yang terjadi jika password salah?", answer: "Proses gagal dan Utilo menampilkan pesan error. Coba lagi dengan password yang benar." },
     ],
   },
@@ -2334,7 +2184,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Duplikat dibandingkan persis setelah spasi di ujung baris dipotong.",
       "Semua aturan aktif secara bawaan. Matikan salah satunya jika baris perlu dipertahankan.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah urutan baris bisa diubah?",
@@ -2356,7 +2205,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
   "compare-text": {
     intro: [
       "Membandingkan dua versi dokumen, catatan, atau kode secara manual mudah melewatkan perubahan kecil. Utilo menandai bagian yang ditambah dan dihapus, lalu mempertahankan bagian yang sama sebagai konteks.",
-      "Pilih mode per baris untuk kode dan daftar, atau per kata untuk paragraf. Semua perbandingan berjalan di browser tanpa mengirim teks ke server.",
+      "Pilih mode per baris untuk kode dan daftar, atau per kata untuk paragraf. Perbedaan ditampilkan langsung di samping kedua teks.",
     ],
     when: [
       {
@@ -2384,7 +2233,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Perbandingan menandai tambahan dan penghapusan, bukan memindahkan blok teks yang berpindah tempat.",
       "Teks yang sangat berbeda panjangnya tetap dibandingkan, tetapi hasilnya bisa panjang dan padat.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apa bedanya mode per baris dan per kata?",
@@ -2392,9 +2240,9 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
           "Mode per baris membandingkan baris utuh dan menampilkan nomor baris lama dan baru. Mode per kata menandai kata yang berubah di dalam paragraf memakai garis bawah untuk tambahan dan coretan untuk penghapusan.",
       },
       {
-        question: "Apakah teks saya dikirim ke server?",
+        question: "Apakah perbandingan mempertahankan baris yang sama?",
         answer:
-          "Tidak. Perbandingan dihitung di browser dan teks tidak disimpan atau dikirim ke mana pun.",
+          "Ya. Bagian yang tidak berubah tetap ditampilkan sebagai konteks agar posisi tambahan dan penghapusan mudah dibaca.",
       },
       {
         question: "Apakah bisa menyalin ringkasan perbedaan?",
@@ -2434,7 +2282,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "PNG disimpan tanpa profil warna (ICC) agar metadata benar-benar bersih.",
       "Metadata yang dikenali meliputi EXIF, GPS, XMP, komentar, teks PNG, stempel waktu, dan profil ICC. Data lain di luar daftar tetap hilang karena gambar ditulis ulang.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah lokasi GPS benar-benar hilang?",
@@ -2455,7 +2302,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
   },
   "scan-qr": {
     intro: [
-      "QR code di screenshot, foto kemasan, atau poster bisa dibaca tanpa mengunggah gambar ke layanan luar. Utilo memindai gambar di browser menggunakan jsQR.",
+      "QR code di screenshot, foto kemasan, atau poster bisa dibaca langsung dari gambar. Utilo memindai pola QR menggunakan jsQR.",
       "Pilih gambar JPG, PNG, atau WebP, lalu salin teksnya, unduh sebagai .txt, atau buka langsung jika isinya tautan http atau https.",
     ],
     when: [
@@ -2483,12 +2330,11 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Gambar besar diperkecil otomatis dan gambar kecil diperbesar hingga beberapa kali agar QR terbaca.",
       "Satu gambar per proses, maksimal 25 MB.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
-        question: "Apakah gambar dikirim ke server?",
+        question: "Format gambar apa yang didukung?",
         answer:
-          "Tidak. Seluruh proses pembacaan berjalan di browser dan tidak ada gambar atau isi QR yang dikirim ke mana pun.",
+          "JPG, PNG, dan WebP. Satu gambar diproses setiap kali pemindaian, maksimal 25 MB.",
       },
       {
         question: "Kenapa QR tidak terbaca?",
@@ -2532,7 +2378,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Tanggal acuan usia harus sama atau setelah tanggal lahir.",
       "Tanggal lahir 29 Februari dihitung menjadi 28 Februari pada tahun non-kabisat.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah akhir pekan dikecualikan?",
@@ -2545,9 +2390,9 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
           "Hasilnya 28 Februari pada tahun biasa atau 29 Februari pada tahun kabisat, mengikuti jumlah hari bulan tujuan.",
       },
       {
-        question: "Apakah tanggal yang saya masukkan disimpan?",
+        question: "Apakah hari libur ikut dihitung?",
         answer:
-          "Tidak. Perhitungan berjalan di browser dan tanggal tidak dikirim ke server.",
+          "Ya, semua hari kalender dihitung. Kurangi sendiri jumlah hari libur jika kamu menghitung hari kerja.",
       },
     ],
   },
@@ -2581,7 +2426,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Input menerima koma atau titik desimal, termasuk pemisah ribuan gaya Indonesia.",
       "Hasil ditampilkan hingga dua angka desimal dan tidak memakai simbol mata uang.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah diskon tambahan dijumlahkan?",
@@ -2631,7 +2475,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "BMI tidak membedakan massa otot dan lemak, dan kategori dewasa tidak berlaku untuk anak, remaja, ibu hamil, atau atlet.",
       "Hasil hanya perkiraan kasar dan bukan diagnosis medis.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bagaimana BMI dihitung?",
@@ -2644,9 +2487,9 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
           "Tidak. BMI tidak membedakan otot dan lemak serta tidak berlaku untuk anak, remaja, ibu hamil, atau atlet. Konsultasikan dengan tenaga kesehatan untuk penilaian yang lebih tepat.",
       },
       {
-        question: "Apakah data berat dan tinggi disimpan?",
+        question: "Kategori BMI apa saja yang dipakai?",
         answer:
-          "Tidak. Perhitungan berjalan di browser dan data tidak dikirim ke server.",
+          "Kategori mengikuti acuan WHO: kurang, normal, kelebihan berat, dan obesitas. Hasilnya pendekatan umum, bukan diagnosis medis.",
       },
     ],
   },
@@ -2655,11 +2498,6 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
 };
 
 export const HOME_FAQ: FaqItem[] = [
-  {
-    question: "Apakah file saya aman?",
-    answer:
-      "Ya. File hanya dipakai untuk proses yang kamu minta. Utilo tidak menyimpan file setelah sesi selesai dan tidak membagikannya ke pihak lain.",
-  },
   {
     question: "Apakah Utilo gratis?",
     answer:

@@ -585,16 +585,16 @@ export function DateCalculatorPage() {
               </div>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
                 <CalendarDays
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Semua hitungan memakai kalender Gregorian dan berjalan di browser. Tanggal tidak dikirim ke server.",
-                    "Every calculation uses the Gregorian calendar and runs in your browser. Dates are never sent to a server.",
+                    "Perhitungan memakai kalender Gregorian, termasuk tahun kabisat, dan hasil ditampilkan dalam hari, minggu, bulan, serta tahun.",
+                    "Calculations use the Gregorian calendar, including leap years, and results appear in days, weeks, months, and years.",
                   )}
                 </p>
               </div>

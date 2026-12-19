@@ -305,16 +305,16 @@ export function CleanTextPage() {
               </section>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
                 <Eraser
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Teks dirapikan langsung di browser. Tidak ada data yang dikirim ke server, dan teks aslimu tidak diubah.",
-                    "Text is cleaned right in your browser. Nothing is sent to a server, and your original text stays untouched.",
+                    "Opsi yang aktif diterapkan saat kamu menekan tombol rapikan. Teks asli di kolom masukan tidak diubah.",
+                    "Active options are applied when you press the clean button. The original text in the input box is not changed.",
                   )}
                 </p>
               </div>

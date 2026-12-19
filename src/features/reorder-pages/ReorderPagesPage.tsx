@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, ListOrdered, ShieldCheck } from "lucide-react";
+import { ChevronDown, ChevronUp, Info, ListOrdered } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Dropzone } from "../../components/files/Dropzone";
 import { FileList } from "../../components/files/FileList";
@@ -92,7 +92,7 @@ function PageOrderRow({
           onClick={() => onMove(-1)}
           disabled={disabled || position === 0}
           aria-label={t(`Naikkan halaman ${pageNumber}`, `Move page ${pageNumber} up`)}
-          className="inline-flex h-11 w-9 cursor-pointer items-center justify-center rounded-control border border-paper-400 bg-surface text-paper-700 transition-colors duration-150 hover:bg-paper-100 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-11 w-9 cursor-pointer items-center justify-center rounded-control border border-paper-500 bg-surface text-paper-700 transition-colors duration-150 hover:bg-paper-100 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronUp className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -101,7 +101,7 @@ function PageOrderRow({
           onClick={() => onMove(1)}
           disabled={disabled || position === total - 1}
           aria-label={t(`Turunkan halaman ${pageNumber}`, `Move page ${pageNumber} down`)}
-          className="inline-flex h-11 w-9 cursor-pointer items-center justify-center rounded-control border border-paper-400 bg-surface text-paper-700 transition-colors duration-150 hover:bg-paper-100 disabled:cursor-not-allowed disabled:opacity-40"
+          className="inline-flex h-11 w-9 cursor-pointer items-center justify-center rounded-control border border-paper-500 bg-surface text-paper-700 transition-colors duration-150 hover:bg-paper-100 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <ChevronDown className="h-4 w-4" aria-hidden="true" />
         </button>
@@ -367,10 +367,10 @@ export function ReorderPagesPage() {
               </div>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">

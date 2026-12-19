@@ -271,7 +271,7 @@ export const TOOLS: ToolDefinition[] = [
     category: "pdf",
     h1: "Kunci PDF dengan password.",
     seoTitle: "Kunci PDF dengan Password Online",
-    seoDescription: "Beri proteksi password pada PDF agar tidak sembarang orang bisa membukanya. Proses berjalan di perangkatmu, tidak ada file yang diunggah.",
+    seoDescription: "Beri proteksi password pada PDF agar tidak sembarang orang bisa membukanya.",
   },
   {
     id: "page-numbers",
@@ -466,7 +466,7 @@ export const TOOLS: ToolDefinition[] = [
     h1: "Ubah PDF jadi Word yang bisa diedit.",
     seoTitle: "PDF ke Word: Konversi PDF ke DOCX Online",
     seoDescription:
-      "Ubah PDF menjadi dokumen Word (.docx) yang bisa diedit. Teks diekstrak per halaman dan disusun rapi. Gratis, tanpa akun, tanpa upload ke server.",
+      "Ubah PDF menjadi dokumen Word (.docx) yang bisa diedit. Teks diekstrak per halaman dan disusun rapi. Gratis, tanpa akun.",
   },
   {
     id: "crop-image",
@@ -571,7 +571,7 @@ export const TOOLS: ToolDefinition[] = [
     h1: "Buat password acak yang kuat dan aman.",
     seoTitle: "Generator Password Acak & Kuat",
     seoDescription:
-      "Buat kata sandi acak yang aman langsung di perangkat dengan crypto.getRandomValues, lengkap dengan hitungan entropi.",
+      "Buat kata sandi acak yang kuat dengan crypto.getRandomValues, lengkap dengan hitungan entropi.",
   },
   {
     id: "json-formatter",
@@ -586,7 +586,7 @@ export const TOOLS: ToolDefinition[] = [
     h1: "Format dan validasi JSON dengan cepat.",
     seoTitle: "Format & Validasi JSON Online",
     seoDescription:
-      "Rapikan, minify, urutkan key, dan periksa kesalahan sintaks JSON secara lokal dengan batas kedalaman yang aman.",
+      "Rapikan, minify, urutkan key, dan periksa kesalahan sintaks JSON dengan batas kedalaman yang aman.",
   },
   {
     id: "base64-url",
@@ -601,7 +601,7 @@ export const TOOLS: ToolDefinition[] = [
     h1: "Encode, decode Base64, URL, dan periksa JWT.",
     seoTitle: "Base64 UTF-8, URL Encoder & JWT Inspector",
     seoDescription:
-      "Encode dan decode Base64 UTF-8, URL encoding, serta inspeksi header dan payload JWT secara lokal.",
+      "Encode dan decode Base64 UTF-8, URL encoding, serta inspeksi header dan payload JWT.",
   },
   {
     id: "hash-generator",
@@ -616,7 +616,7 @@ export const TOOLS: ToolDefinition[] = [
     h1: "Hitung hash SHA-256/512 dan cek integritas file.",
     seoTitle: "Generator Hash SHA-256 & Cek Checksum File",
     seoDescription:
-      "Hitung hash SHA-256, SHA-384, SHA-512 untuk teks atau file lokal dan bandingkan checksum secara aman.",
+      "Hitung hash SHA-256, SHA-384, SHA-512 untuk teks atau file lokal dan bandingkan checksum.",
   },
   {
     id: "word-counter",
@@ -792,7 +792,7 @@ export const TOOLS: ToolDefinition[] = [
     category: "pdf",
     h1: "Hapus password dari PDF.",
     seoTitle: "Hapus Password PDF Online",
-    seoDescription: "Lepas proteksi password dari PDF. Masukkan password yang benar dan unduh versi PDF tanpa password. Proses berjalan di perangkatmu.",
+    seoDescription: "Lepas proteksi password dari PDF. Masukkan password yang benar dan unduh versi PDF tanpa password.",
   },
   {
     id: "clean-text",
@@ -808,7 +808,7 @@ export const TOOLS: ToolDefinition[] = [
     h1: "Rapikan teks berantakan jadi bersih.",
     seoTitle: "Rapikan Teks Online: Hapus Duplikat & Spasi Ganda",
     seoDescription:
-      "Rapikan teks langsung di browser: hapus baris duplikat dan kosong, rapatkan spasi, buang karakter tak terlihat, urutkan baris. Gratis tanpa unggah.",
+      "Rapikan teks: hapus baris duplikat dan kosong, rapatkan spasi, buang karakter tak terlihat, urutkan baris. Gratis, tanpa akun.",
   },
   {
     id: "compare-text",
@@ -824,7 +824,7 @@ export const TOOLS: ToolDefinition[] = [
     h1: "Bandingkan dua teks dan temukan perbedaannya.",
     seoTitle: "Bandingkan Teks Online: Diff per Baris & Kata",
     seoDescription:
-      "Bandingkan dua teks untuk melihat tambahan, penghapusan, dan bagian yang sama per baris atau per kata. Berjalan di browser tanpa mengunggah teks.",
+      "Bandingkan dua teks untuk melihat tambahan, penghapusan, dan bagian yang sama per baris atau per kata.",
   },
   {
     id: "remove-photo-metadata",
@@ -839,14 +839,14 @@ export const TOOLS: ToolDefinition[] = [
     h1: "Hapus metadata dan lokasi GPS dari foto.",
     seoTitle: "Hapus Metadata Foto: EXIF & GPS Online",
     seoDescription:
-      "Inspeksi dan hapus metadata EXIF, lokasi GPS, XMP, komentar, dan profil warna dari foto JPG, PNG, atau WebP. Proses di browser tanpa unggah.",
+      "Inspeksi dan hapus metadata EXIF, lokasi GPS, XMP, komentar, dan profil warna dari foto JPG, PNG, atau WebP.",
   },
   {
     id: "scan-qr",
     route: "/scan-qr",
     name: "Pembaca QR Code",
     wordmark: "Pembaca QR",
-    description: "Baca isi QR code dari gambar JPG, PNG, atau WebP secara offline.",
+    description: "Baca isi QR code dari gambar JPG, PNG, atau WebP.",
     detail:
       "Unggah screenshot atau foto QR code, lalu lihat teks hasilnya. Tautan http atau https bisa dibuka langsung.",
     icon: ScanQrCode,
@@ -854,7 +854,7 @@ export const TOOLS: ToolDefinition[] = [
     h1: "Baca QR code dari gambar.",
     seoTitle: "Pembaca QR Code Online dari Gambar",
     seoDescription:
-      "Scan dan baca QR code dari gambar JPG, PNG, atau WebP. Hasil teks bisa disalin atau diunduh. Diproses di browser tanpa unggah.",
+      "Scan dan baca QR code dari gambar JPG, PNG, atau WebP. Hasil teks bisa disalin atau diunduh.",
   },
   {
     id: "date-calculator",
@@ -870,7 +870,7 @@ export const TOOLS: ToolDefinition[] = [
     h1: "Hitung selisih tanggal, tambah hari, dan usia.",
     seoTitle: "Kalkulator Tanggal Online: Selisih, Tambah, Usia",
     seoDescription:
-      "Hitung selisih dua tanggal, tambah atau kurangi hari, minggu, bulan, tahun, dan hitung usia dari tanggal lahir. Akurat dan berjalan di browser.",
+      "Hitung selisih dua tanggal, tambah atau kurangi hari, minggu, bulan, tahun, dan hitung usia dari tanggal lahir.",
   },
   {
     id: "discount-calculator",
@@ -900,7 +900,7 @@ export const TOOLS: ToolDefinition[] = [
     h1: "Hitung BMI dan rentang berat sehat.",
     seoTitle: "Kalkulator BMI Online: Indeks Massa Tubuh & Rentang Sehat",
     seoDescription:
-      "Hitung BMI dari berat dan tinggi badan, lihat kategori WHO, rentang berat sehat, dan selisih menuju rentang ideal. Gratis di browser.",
+      "Hitung BMI dari berat dan tinggi badan, lihat kategori WHO, rentang berat sehat, dan selisih menuju rentang ideal.",
   },
   ...OFFICE_TOOLS,
   ...CREATIVE_TOOLS,
@@ -943,7 +943,7 @@ export function getRelatedTools(
 export function getNavLinks(locale: Locale = "id") {
   return [
     { href: "/#alat", label: locale === "en" ? "Tools" : "Alat" },
-    { href: "/privasi", label: locale === "en" ? "Privacy" : "Privasi" },
+    { href: "/tentang", label: locale === "en" ? "About" : "Tentang" },
   ];
 }
 

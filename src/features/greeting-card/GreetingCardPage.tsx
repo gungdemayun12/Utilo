@@ -1,4 +1,4 @@
-import { RotateCcw, ShieldCheck } from "lucide-react";
+import { Info, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef } from "react";
 import { CheckField } from "../../components/creative/CheckField";
 import { ColorControl } from "../../components/creative/ColorControl";
@@ -340,7 +340,10 @@ export function GreetingCardPage() {
               )}
             </div>
 
-            <div className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5">
+            <div
+              data-workbench-preview
+              className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5"
+            >
               <div className="flex flex-wrap items-baseline justify-between gap-2">
                 <h3 className="text-sm font-medium text-paper-900">
                   {t("Pratinjau kartu", "Card preview")}
@@ -364,16 +367,16 @@ export function GreetingCardPage() {
               </p>
             </div>
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Semua font dan proses berjalan di browser, jadi kartu bisa dibuat tanpa mengunggah file.",
-                    "All fonts and processing run in your browser, so cards can be made without uploading files.",
+                    "Teks, pola, dan foto dirender sesuai tema, rasio, dan format unduhan yang dipilih.",
+                    "Text, pattern, and photo are rendered to match the chosen theme, ratio, and download format.",
                   )}
                 </p>
               </div>

@@ -1,9 +1,9 @@
 import {
   Check,
   Download,
+  Info,
   PenLine,
   RotateCcw,
-  ShieldCheck,
   Upload,
 } from "lucide-react";
 import "@fontsource/dancing-script/latin-600.css";
@@ -17,6 +17,7 @@ import {
   ToolWorkbench,
   WorkbenchNote,
 } from "../../components/tools/ToolWorkbench";
+import { StickyActionBar } from "../../components/tools/StickyActionBar";
 import { ToolPage } from "../../components/tools/ToolPage";
 import { Alert } from "../../components/ui/Alert";
 import { Button } from "../../components/ui/Button";
@@ -414,7 +415,7 @@ export function SignatureMakerPage() {
                       onClick={handleUndoLast}
                       disabled={strokes.length === 0}
                       aria-label={t("Undo coretan terakhir", "Undo last stroke")}
-                      className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control border border-paper-400 px-3 text-xs text-paper-600 transition-colors hover:bg-paper-100 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control border border-paper-500 px-3 text-xs text-paper-600 transition-colors hover:bg-paper-100 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                       {t("Undo", "Undo")}
@@ -424,7 +425,7 @@ export function SignatureMakerPage() {
                       onClick={handleClearCanvas}
                       disabled={strokes.length === 0}
                       aria-label={t("Hapus semua coretan", "Clear canvas")}
-                      className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control border border-paper-400 px-3 text-xs text-paper-600 transition-colors hover:bg-paper-100 disabled:cursor-not-allowed disabled:opacity-40"
+                      className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control border border-paper-500 px-3 text-xs text-paper-600 transition-colors hover:bg-paper-100 disabled:cursor-not-allowed disabled:opacity-40"
                     >
                       {t("Hapus semua", "Clear all")}
                     </button>
@@ -518,7 +519,7 @@ export function SignatureMakerPage() {
                     ))}
                   </div>
                 ) : (
-                  <p className="mt-3 text-xs text-paper-400">
+                  <p className="mt-3 text-xs text-paper-500">
                     {t(
                       "Ketik namamu di atas untuk melihat pratinjau font.",
                       "Type your name above to preview fonts.",
@@ -551,7 +552,7 @@ export function SignatureMakerPage() {
                     tabIndex={0}
                     onKeyDown={(e) => e.key === "Enter" && uploadRef.current?.click()}
                   >
-                    <Upload className="mb-3 h-8 w-8 text-paper-400" aria-hidden="true" />
+                    <Upload className="mb-3 h-8 w-8 text-paper-500" aria-hidden="true" />
                     <p className="text-sm font-medium text-paper-700">
                       {t("Seret gambar ke sini atau klik untuk memilih", "Drop an image here or click to choose")}
                     </p>
@@ -568,7 +569,7 @@ export function SignatureMakerPage() {
                       <button
                         type="button"
                         onClick={() => { setUploadedDataUrl(null); setExportBlob(null); }}
-                        className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-control border border-paper-400 px-2.5 text-xs text-paper-600 transition-colors hover:bg-paper-100"
+                        className="inline-flex h-8 cursor-pointer items-center gap-1.5 rounded-control border border-paper-500 px-2.5 text-xs text-paper-600 transition-colors hover:bg-paper-100"
                       >
                         {t("Ganti", "Replace")}
                       </button>
@@ -627,7 +628,7 @@ export function SignatureMakerPage() {
                         "inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control border px-3 text-xs transition-colors",
                         copied
                           ? "border-accent-400 bg-accent-100 text-accent-700"
-                          : "border-paper-400 text-paper-600 hover:bg-paper-100",
+                          : "border-paper-500 text-paper-600 hover:bg-paper-100",
                       ].join(" ")}
                     >
                       {copied ? (
@@ -660,16 +661,16 @@ export function SignatureMakerPage() {
               </section>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Tanda tangan dibuat sepenuhnya di perangkatmu dan tidak dikirim ke server. File PNG bisa langsung ditempel ke dokumen, PDF, atau email.",
-                    "Your signature is created entirely on your device and never sent to any server. The PNG can be pasted directly into documents, PDFs, or emails.",
+                    "Hasil berupa PNG transparan yang bisa langsung ditempel ke dokumen, PDF, atau email.",
+                    "The output is a transparent PNG that can be pasted directly into documents, PDFs, or emails.",
                   )}
                 </p>
               </div>
@@ -690,7 +691,7 @@ export function SignatureMakerPage() {
                         "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-500",
                         inkColor === opt.value
                           ? "border-accent-500 bg-accent-50 font-medium text-accent-700"
-                          : "border-paper-400 bg-surface text-paper-800 hover:bg-paper-100",
+                          : "border-paper-500 bg-surface text-paper-800 hover:bg-paper-100",
                       ].join(" ")}
                     >
                       <input
@@ -822,6 +823,23 @@ export function SignatureMakerPage() {
             </AsideBlock>
           </>
         }
+      />
+
+      <StickyActionBar
+        countLabel={t(
+          `PNG transparan · ${outputSize} px`,
+          `Transparent PNG · ${outputSize} px`,
+        )}
+        buttonLabel={
+          exporting
+            ? t("Membuat...", "Generating...")
+            : exportBlob
+              ? t("Buat ulang", "Regenerate")
+              : t("Buat tanda tangan", "Create signature")
+        }
+        onClick={() => void handleGenerate()}
+        disabled={!hasContent || exporting}
+        loading={exporting}
       />
     </ToolPage>
   );

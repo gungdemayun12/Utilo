@@ -41,7 +41,7 @@ export function ColorControl({
             onChange(next);
           }}
           disabled={disabled}
-          aria-label={`${label} — color picker`}
+          aria-label={label}
           className="h-11 w-12 shrink-0 cursor-pointer rounded-control border border-paper-500 bg-surface p-1 disabled:cursor-not-allowed disabled:opacity-55"
         />
         <TextInput

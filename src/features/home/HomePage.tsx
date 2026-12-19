@@ -4,7 +4,6 @@ import {
   Check,
   Minus,
   Search,
-  ShieldCheck,
   X,
 } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -29,31 +28,63 @@ const SAMPLE_REDUCTION = reductionPercent(SAMPLE_BEFORE, SAMPLE_AFTER);
 const BUTTON_BASE =
   "inline-flex min-h-13 items-center justify-center gap-2 rounded-control px-5 text-[15px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500";
 
-function ToolCard({ tool }: { tool: ToolDefinition }) {
+function categoryLabel(category: ToolCategory, locale: "id" | "en") {
+  switch (category) {
+    case "pdf":
+      return "PDF";
+    case "office":
+      return "Office";
+    case "image":
+      return locale === "en" ? "Images" : "Gambar";
+    case "document":
+      return locale === "en" ? "Docs" : "Dokumen";
+    case "utility":
+      return locale === "en" ? "Utilities" : "Utilitas";
+  }
+}
+
+function ToolCard({
+  tool,
+  meta,
+}: {
+  tool: ToolDefinition;
+  meta: string;
+}) {
   const Icon = tool.icon;
 
   return (
     <Link
       to={tool.route}
-      className="group flex min-h-[132px] flex-col justify-between rounded-panel border border-paper-300 bg-surface p-4 transition-colors duration-150 hover:border-accent-500 hover:bg-accent-50/30"
+      className="group flex h-full items-center gap-3.5 rounded-card border border-paper-500 bg-surface p-4 transition-colors duration-150 hover:border-accent-500 hover:bg-accent-50 sm:flex-col sm:items-stretch sm:p-5"
     >
-      <div className="flex items-start justify-between gap-3">
-        <span className="flex h-10 w-10 items-center justify-center rounded-[6px] border border-paper-200 bg-paper-50">
-          <Icon className="h-[18px] w-[18px] text-paper-700" aria-hidden="true" />
-        </span>
-        <ArrowUpRight
-          className="h-4 w-4 text-paper-400 transition-colors duration-150 group-hover:text-accent-600"
-          aria-hidden="true"
-        />
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-paper-300 bg-paper-50 text-paper-700 transition-colors duration-150 group-hover:border-accent-300 group-hover:bg-surface group-hover:text-accent-700">
+        <Icon className="h-5 w-5" aria-hidden="true" />
       </div>
-      <div className="mt-4">
+
+      <div className="flex min-w-0 flex-1 flex-col sm:mt-4">
         <h3 className="text-[15px] font-medium leading-snug text-paper-900">
           {tool.name}
         </h3>
-        <p className="mt-1 text-xs leading-relaxed text-paper-600">
+        <p className="mt-1 text-[13px] leading-relaxed text-paper-600 sm:text-xs">
           {tool.description}
         </p>
+        <div className="mt-auto hidden sm:block">
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-paper-300 pt-3">
+            <span className="num text-[10px] uppercase tracking-[0.08em] text-paper-500">
+              {meta}
+            </span>
+            <ArrowUpRight
+              className="h-4 w-4 text-paper-500 transition-colors duration-150 group-hover:text-accent-700"
+              aria-hidden="true"
+            />
+          </div>
+        </div>
       </div>
+
+      <ArrowUpRight
+        className="h-4 w-4 shrink-0 text-paper-500 transition-colors duration-150 group-hover:text-accent-700 sm:hidden"
+        aria-hidden="true"
+      />
     </Link>
   );
 }
@@ -71,27 +102,35 @@ function ToolGroup({
   tools: ToolDefinition[];
   subtitle?: string;
 }) {
-  const { t } = useLocale();
+  const { locale, t } = useLocale();
 
   return (
     <div>
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-paper-200 pb-2">
-        <h3 className="font-display text-[22px] leading-none tracking-tight text-paper-900">
-          {title}
-        </h3>
+      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-paper-300 pb-3">
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h3 className="font-display text-[28px] leading-none tracking-tight text-paper-900 md:text-[32px]">
+            {title}
+          </h3>
+          {subtitle ? (
+            <span className="num text-[10px] uppercase tracking-[0.08em] text-paper-500">
+              {subtitle}
+            </span>
+          ) : null}
+        </div>
         <p className="num text-[11px] tracking-wide text-paper-500">
           {t(`${count} alat`, `${count} tools`)}
         </p>
       </div>
-      {subtitle ? (
-        <p className="num mt-2 text-[11px] tracking-wide text-paper-500">{subtitle}</p>
-      ) : null}
-      <p className="mt-2 max-w-[60ch] text-xs leading-relaxed text-paper-600">
+      <p className="mt-2.5 max-w-[62ch] text-[13px] leading-relaxed text-paper-600">
         {description}
       </p>
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {tools.map((tool) => (
-          <ToolCard key={tool.id} tool={tool} />
+          <ToolCard
+            key={tool.id}
+            tool={tool}
+            meta={categoryLabel(tool.category, locale)}
+          />
         ))}
       </div>
     </div>
@@ -165,14 +204,23 @@ export function HomePage() {
           target.tagName === "SELECT" ||
           target.isContentEditable);
 
-      if (event.key === "/" && !typing && !event.metaKey && !event.ctrlKey && !event.altKey) {
+      if (
+        event.key === "/" &&
+        !typing &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey
+      ) {
         event.preventDefault();
         searchRef.current?.focus();
         searchRef.current?.select();
         return;
       }
 
-      if (event.key === "Escape" && document.activeElement === searchRef.current) {
+      if (
+        event.key === "Escape" &&
+        document.activeElement === searchRef.current
+      ) {
         setQuery("");
         searchRef.current?.blur();
       }
@@ -204,12 +252,24 @@ export function HomePage() {
     });
   }, [category, categoryActive, queryTokens, tools]);
 
+  const categoryCounts = useMemo(() => {
+    const counts: Record<CategoryFilter, number> = {
+      all: tools.length,
+      pdf: 0,
+      office: 0,
+      image: 0,
+      document: 0,
+      utility: 0,
+    };
+    for (const tool of tools) counts[tool.category] += 1;
+    return counts;
+  }, [tools]);
+
   const featured = tools[0];
   const FeaturedIcon = featured.icon;
   const showFeatured = !filtering;
   const pdfEditTools = filtered.filter(
-    (tool) =>
-      PDF_EDIT_IDS.has(tool.id) && (filtering || tool.id !== featured.id),
+    (tool) => PDF_EDIT_IDS.has(tool.id) && (filtering || tool.id !== featured.id),
   );
   const pdfConvertTools = filtered.filter((tool) =>
     PDF_CONVERT_IDS.has(tool.id),
@@ -293,26 +353,26 @@ export function HomePage() {
 
   return (
     <>
-      <Seo
-        {...seo}
-        schema={[websiteSchema(locale), faqSchema(homeFaq)]}
-      />
+      <Seo {...seo} schema={[websiteSchema(locale), faqSchema(homeFaq)]} />
 
-      <section className="container-page pb-10 pt-10 md:pb-14 md:pt-16">
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-16">
+      <section className="container-page pb-10 pt-8 sm:pt-12 md:pb-16 md:pt-16">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.06fr)_minmax(0,0.94fr)] lg:gap-14">
           <div className="max-w-[640px]">
-            <p className="rule-label max-w-[320px]">
-              {t("Alat dokumen untuk kerja harian", "Document tools for everyday work")}
+            <p className="rule-label max-w-[340px]">
+              {t(
+                "Alat dokumen untuk kerja harian",
+                "Document tools for everyday work",
+              )}
             </p>
 
-            <h1 className="mt-5 font-display text-[46px] leading-[0.98] tracking-[-0.02em] text-paper-900 sm:text-[62px] lg:text-[70px]">
+            <h1 className="mt-5 font-display text-[clamp(2.7rem,12vw,4.4rem)] leading-[0.96] tracking-[-0.02em] text-paper-900">
               {t("PDF, Office, gambar,", "PDFs, Office, images,")}{" "}
-              <span className="block text-accent-600">
+              <span className="block text-accent-700">
                 {t("selesai tanpa ribet.", "done without friction.")}
               </span>
             </h1>
 
-            <p className="mt-6 max-w-[54ch] text-[16px] leading-relaxed text-paper-700 md:text-[17px]">
+            <p className="mt-5 max-w-[54ch] text-[16px] leading-relaxed text-paper-700 md:mt-6 md:text-[17px]">
               {t(
                 "Kompres, gabung, putar, dan ubah dokumen serta presentasi dalam satu tempat. Gratis dan tanpa akun, dengan hasil yang rapi.",
                 "Compress, merge, rotate, and convert documents and presentations in one place. Free and accountless, with polished results.",
@@ -322,7 +382,7 @@ export function HomePage() {
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <Link
                 to="/kompres-pdf"
-                className={`${BUTTON_BASE} bg-accent-solid text-white hover:bg-accent-solid-hover active:bg-accent-solid-active`}
+                className={`${BUTTON_BASE} bg-accent-solid text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] hover:bg-accent-solid-hover active:bg-accent-solid-active`}
               >
                 {t("Mulai kompres PDF", "Start compressing PDF")}
                 <ArrowRight className="h-4 w-4" aria-hidden="true" />
@@ -336,23 +396,31 @@ export function HomePage() {
             </div>
 
             <p className="mt-6 flex items-start gap-2 text-xs leading-relaxed text-paper-600">
-              <ShieldCheck
+              <Check
                 className="mt-0.5 h-4 w-4 shrink-0 text-accent-600"
                 aria-hidden="true"
               />
               {t(
-                "Tanpa akun, tanpa cap di dokumen, dan hasil tidak disimpan setelah sesi selesai.",
-                "No account, no in-document stamp, and outputs are not stored after the session ends.",
+                "Gratis, tanpa akun, dan tanpa cap di dokumen.",
+                "Free, no account required, and no in-document stamp.",
               )}
             </p>
           </div>
 
           <figure className="relative mx-auto w-full max-w-[400px] lg:mx-0">
-            <div aria-hidden="true" className="relative h-[360px] sm:h-[380px]">
-              <div className="absolute inset-x-10 top-6 h-[300px] rotate-[3deg] rounded-[12px] border border-paper-300 bg-paper-200/80" />
-              <div className="absolute inset-x-6 top-10 h-[300px] rotate-[-1.5deg] rounded-[12px] border border-paper-300 bg-paper-100" />
+            <div
+              aria-hidden="true"
+              className="relative px-2 pb-8 pt-3 sm:px-3"
+            >
+              <div className="absolute inset-x-8 bottom-8 top-7 rotate-[2.5deg] rounded-card border border-paper-300 bg-paper-200/75" />
+              <div className="absolute inset-x-5 bottom-10 top-4 rotate-[-1.5deg] rounded-card border border-paper-300 bg-paper-100" />
 
-              <div className="absolute inset-x-2 top-14 rotate-[-0.5deg] rounded-[12px] border border-paper-300 bg-surface p-4 shadow-card sm:p-5">
+              <div className="relative rotate-[-0.6deg] rounded-card border border-paper-300 bg-surface p-4 shadow-card sm:p-5">
+                <span className="absolute left-2 top-2 h-3 w-3 border-l border-t border-paper-400" />
+                <span className="absolute right-2 top-2 h-3 w-3 border-r border-t border-paper-400" />
+                <span className="absolute bottom-2 left-2 h-3 w-3 border-b border-l border-paper-400" />
+                <span className="absolute bottom-2 right-2 h-3 w-3 border-b border-r border-paper-400" />
+
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
                     <p className="truncate text-[13px] font-medium text-paper-900">
@@ -362,52 +430,69 @@ export function HomePage() {
                       {t("PDF / 12 halaman", "PDF / 12 pages")}
                     </p>
                   </div>
-                  <span className="num shrink-0 rounded-[3px] border border-paper-200 bg-paper-50 px-1.5 py-0.5 text-[9px] text-paper-600">
+                  <span className="num shrink-0 rounded-[4px] border border-paper-300 bg-paper-50 px-1.5 py-0.5 text-[10px] text-paper-700">
                     {formatBytes(SAMPLE_BEFORE)}
                   </span>
                 </div>
 
-                <div className="mt-4 h-px bg-paper-200" />
+                <div className="mt-4 border-t border-paper-200 pt-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="num text-[10px] uppercase tracking-[0.08em] text-paper-500">
+                      {t("Hasil kompres", "Compression result")}
+                    </span>
+                    <span className="num rounded-[4px] bg-accent-50 px-1.5 py-0.5 text-[10px] font-medium text-accent-700">
+                      {t(
+                        `${formatPercent(SAMPLE_REDUCTION)} lebih kecil`,
+                        `${formatPercent(SAMPLE_REDUCTION)} smaller`,
+                      )}
+                    </span>
+                  </div>
 
-                <div className="mt-4 space-y-2.5">
-                  <div className="h-1.5 w-full rounded-full bg-paper-200" />
-                  <div className="h-1.5 w-[92%] rounded-full bg-paper-200" />
-                  <div className="h-1.5 w-[76%] rounded-full bg-paper-200" />
+                  <div className="mt-4 space-y-3">
+                    <div>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="text-[11px] text-paper-600">
+                          {t("Sebelum", "Before")}
+                        </span>
+                        <span className="num text-[11px] text-paper-800">
+                          {formatBytes(SAMPLE_BEFORE)}
+                        </span>
+                      </div>
+                      <div className="mt-1.5 h-1.5 w-full rounded-full bg-paper-300" />
+                    </div>
+
+                    <div>
+                      <div className="flex items-baseline justify-between gap-3">
+                        <span className="text-[11px] text-paper-600">
+                          {t("Sesudah", "After")}
+                        </span>
+                        <span className="num text-[11px] font-medium text-paper-900">
+                          {formatBytes(SAMPLE_AFTER)}
+                        </span>
+                      </div>
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-paper-200">
+                        <div
+                          className="h-full rounded-full bg-accent-500"
+                          style={{
+                            width: `${Math.max(8, 100 - SAMPLE_REDUCTION)}%`,
+                          }}
+                        />
+                      </div>
+                    </div>
+                  </div>
                 </div>
 
-                <div className="mt-5 rounded-[6px] border border-paper-200 bg-paper-50 px-3 py-2.5">
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-[10px] text-paper-600">
-                      {t("Sebelum", "Before")}
-                    </span>
-                    <span className="num text-[10px] text-paper-800">
-                      {formatBytes(SAMPLE_BEFORE)}
-                    </span>
-                  </div>
-                  <div className="mt-2 h-1 overflow-hidden rounded-full bg-paper-200">
-                    <div
-                      className="h-full rounded-full bg-accent-500"
-                      style={{ width: `${Math.max(6, 100 - SAMPLE_REDUCTION)}%` }}
-                    />
-                  </div>
-                  <div className="mt-2 flex items-baseline justify-between gap-3">
-                    <span className="text-[10px] text-paper-600">
-                      {t("Sesudah", "After")}
-                    </span>
-                    <span className="num text-[10px] font-medium text-paper-900">
-                      {formatBytes(SAMPLE_AFTER)}
-                    </span>
-                  </div>
-                  <p className="num mt-1.5 text-right text-[10px] text-accent-700">
-                    {t(
-                      `${formatPercent(SAMPLE_REDUCTION)} lebih kecil`,
-                      `${formatPercent(SAMPLE_REDUCTION)} smaller`,
-                    )}
-                  </p>
+                <div className="mt-4 flex items-center justify-between gap-3 border-t border-paper-200 pt-3">
+                  <span className="num text-[10px] text-paper-500">
+                    {t("Target 500 KB", "Target 500 KB")}
+                  </span>
+                  <span className="num text-[10px] text-accent-700">
+                    {t("Siap diunduh", "Ready to download")}
+                  </span>
                 </div>
               </div>
 
-              <div className="absolute -bottom-1 right-1 rotate-[-8deg] rounded-[3px] border-[3px] border-double border-accent-600/70 px-3 py-1.5 text-center text-accent-700">
+              <div className="absolute bottom-1 right-0 rotate-[-7deg] rounded-[4px] border-[3px] border-double border-accent-600/70 bg-surface/80 px-3 py-1.5 text-center text-accent-700">
                 <p className="font-mono text-[8px] leading-[1.4] tracking-[0.16em]">
                   {t("HASIL BERSIH", "CLEAN OUTPUT")}
                 </p>
@@ -417,7 +502,7 @@ export function HomePage() {
               </div>
             </div>
 
-            <figcaption className="mt-4 text-center text-[11px] leading-relaxed text-paper-500 lg:text-left">
+            <figcaption className="mt-2 text-center text-[11px] leading-relaxed text-paper-500 lg:text-left">
               {t(
                 "Contoh hasil kompres. Bukan data pengguna dan bukan statistik.",
                 "Sample compression preview. Not user data and not a usage claim.",
@@ -427,28 +512,7 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="border-y border-paper-200 bg-surface/70">
-        <div className="container-page flex flex-col gap-2 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <p className="flex items-start gap-2 text-sm text-paper-700">
-            <ShieldCheck
-              className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
-              aria-hidden="true"
-            />
-            {t(
-              `${tools.length} alat untuk PDF, Office, gambar, dan utilitas. Tanpa biaya tersembunyi.`,
-              `${tools.length} tools for PDFs, Office, images, and utilities. No hidden fees.`,
-            )}
-          </p>
-          <Link
-            to="/privasi"
-            className="link-quiet inline-flex min-h-9 items-center text-sm"
-          >
-            {t("Cara kami menjaga file", "How we handle files")}
-          </Link>
-        </div>
-      </section>
-
-      <section id="alat" className="container-page pt-14 md:pt-20">
+      <section id="alat" className="container-page pt-10 md:pt-14">
         <div className="flex flex-col gap-4 border-b border-paper-300 pb-4 md:flex-row md:items-end md:justify-between">
           <div>
             <p className="kicker">{t("01 / Alat", "01 / Tools")}</p>
@@ -481,7 +545,7 @@ export function HomePage() {
                   "Search tools: word, excel, compress, signature...",
                 )}
                 aria-label={t("Cari alat", "Search tools")}
-                className="min-h-11 w-full rounded-control border border-paper-500 bg-surface pl-10 pr-20 text-sm text-paper-900 placeholder:text-paper-500 transition-colors duration-150 focus-visible:border-accent-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+                className="min-h-12 w-full rounded-control border border-paper-500 bg-surface pl-10 pr-20 text-sm text-paper-900 placeholder:text-paper-500 transition-colors duration-150 focus-visible:border-accent-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
               />
               {query ? (
                 <button
@@ -491,14 +555,14 @@ export function HomePage() {
                     searchRef.current?.focus();
                   }}
                   aria-label={t("Hapus pencarian", "Clear search")}
-                  className="absolute right-2 top-1/2 inline-flex h-8 min-w-8 -translate-y-1/2 cursor-pointer items-center justify-center gap-1 rounded-[4px] px-2 text-paper-600 transition-colors duration-150 hover:bg-paper-100 hover:text-paper-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+                  className="absolute right-1.5 top-1/2 inline-flex h-11 min-w-11 -translate-y-1/2 items-center justify-center gap-1 rounded-[6px] px-2 text-paper-600 transition-colors duration-150 hover:bg-paper-100 hover:text-paper-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
                 >
                   <X className="h-4 w-4" aria-hidden="true" />
                 </button>
               ) : (
                 <kbd
                   aria-hidden="true"
-                  className="num pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-[3px] border border-paper-300 bg-paper-50 px-1.5 py-0.5 text-[10px] text-paper-500 sm:inline-block"
+                  className="num pointer-events-none absolute right-3 top-1/2 hidden -translate-y-1/2 rounded-[4px] border border-paper-300 bg-paper-50 px-1.5 py-0.5 text-[10px] text-paper-500 sm:inline-block"
                 >
                   /
                 </kbd>
@@ -519,13 +583,21 @@ export function HomePage() {
                     aria-pressed={active}
                     onClick={() => setCategory(item)}
                     className={[
-                      "inline-flex min-h-10 cursor-pointer items-center rounded-control border px-3 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500",
+                      "inline-flex min-h-11 items-center gap-2 rounded-control border px-3 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500",
                       active
                         ? "border-accent-500 bg-accent-50 font-medium text-accent-700"
-                        : "border-paper-400 bg-surface text-paper-800 hover:bg-paper-100",
+                        : "border-paper-500 bg-surface text-paper-800 hover:border-accent-500 hover:bg-paper-100",
                     ].join(" ")}
                   >
                     {categoryLabels[item]}
+                    <span
+                      className={[
+                        "num text-[10px]",
+                        active ? "text-accent-700" : "text-paper-500",
+                      ].join(" ")}
+                    >
+                      {categoryCounts[item]}
+                    </span>
                   </button>
                 );
               })}
@@ -547,7 +619,7 @@ export function HomePage() {
                 <button
                   type="button"
                   onClick={clearFilters}
-                  className="inline-flex min-h-6 cursor-pointer items-center text-accent-700 underline decoration-paper-400 underline-offset-2 hover:text-accent-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+                  className="inline-flex min-h-11 items-center rounded-control px-1 text-accent-700 underline decoration-paper-400 underline-offset-2 transition-colors duration-150 hover:text-accent-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
                 >
                   {t("Bersihkan filter", "Clear filters")}
                 </button>
@@ -563,60 +635,62 @@ export function HomePage() {
 
         {showFeatured ? (
           <Link
-          to={featured.route}
-          className="group mt-6 grid gap-6 rounded-panel border border-paper-300 bg-surface p-5 shadow-card transition-colors duration-150 hover:border-accent-500 hover:bg-accent-50/20 sm:p-6 lg:grid-cols-[1.15fr_0.85fr] lg:items-center lg:gap-12"
-        >
-          <div>
-            <div className="flex items-center justify-between gap-3">
-              <span className="num text-[11px] tracking-wide text-paper-500">
-                {t("01 / Alat utama", "01 / Primary tool")}
-              </span>
-              <span className="flex h-10 w-10 items-center justify-center rounded-[6px] border border-paper-200 bg-paper-50">
-                <FeaturedIcon
-                  className="h-[18px] w-[18px] text-paper-700"
+            to={featured.route}
+            className="group mt-6 grid gap-6 rounded-panel border border-spot-line bg-spot p-5 text-spot-ink transition-colors duration-150 hover:border-spot-accent/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spot-accent sm:p-7 lg:grid-cols-[1.12fr_0.88fr] lg:items-center lg:gap-12 lg:p-8"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-3">
+                <span className="num text-[11px] tracking-wide text-spot-accent">
+                  {t("Alat utama", "Primary tool")}
+                </span>
+                <span className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-spot-line bg-spot-raised text-spot-accent">
+                  <FeaturedIcon className="h-5 w-5" aria-hidden="true" />
+                </span>
+              </div>
+
+              <h3 className="mt-6 font-display text-[38px] leading-none tracking-tight text-spot-ink md:text-[46px]">
+                {featured.name}
+              </h3>
+              <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-spot-muted">
+                {featured.detail}
+              </p>
+
+              <span className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-medium text-spot-accent">
+                <span className="border-b border-spot-accent/50 pb-0.5">
+                  {t("Buka alat", "Open tool")}
+                </span>
+                <ArrowRight
+                  className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
                   aria-hidden="true"
                 />
               </span>
             </div>
 
-            <h3 className="mt-8 font-display text-[38px] leading-none tracking-tight text-paper-900 md:text-[44px]">
-              {featured.name}
-            </h3>
-            <p className="mt-3 max-w-[42ch] text-sm leading-relaxed text-paper-700">
-              {featured.detail}
-            </p>
-
-            <span className="mt-6 inline-flex items-center gap-2 text-sm font-medium text-accent-700">
-              {t("Buka alat", "Open tool")}
-              <ArrowRight
-                className="h-4 w-4 transition-transform duration-150 group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </span>
-          </div>
-
-          <div className="rounded-card border border-paper-200 bg-paper-50 p-4">
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="num text-[10px] text-paper-600">
-                {formatBytes(SAMPLE_BEFORE)}
-              </span>
-              <span className="num text-[10px] text-accent-700">
-                {formatBytes(SAMPLE_AFTER)}
-              </span>
+            <div className="rounded-card border border-spot-line bg-spot-raised p-4 sm:p-5">
+              <div className="flex items-center justify-between gap-3">
+                <span className="num text-[10px] uppercase tracking-[0.08em] text-spot-muted">
+                  {t("Contoh hasil", "Sample result")}
+                </span>
+                <span className="num text-[10px] text-spot-accent">
+                  {formatBytes(SAMPLE_BEFORE)} → {formatBytes(SAMPLE_AFTER)}
+                </span>
+              </div>
+              <div className="mt-3 h-1.5 w-full rounded-full bg-spot-line" />
+              <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-spot-line/70">
+                <div
+                  className="h-full rounded-full bg-spot-accent"
+                  style={{
+                    width: `${Math.max(8, 100 - SAMPLE_REDUCTION)}%`,
+                  }}
+                />
+              </div>
+              <p className="mt-3 text-[11px] leading-relaxed text-spot-muted">
+                {t(
+                  "Contoh hasil. Angka sebenarnya tergantung isi PDF dan target yang kamu pilih.",
+                  "Sample result. Actual size depends on your PDF contents and chosen target.",
+                )}
+              </p>
             </div>
-            <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-paper-200">
-              <div
-                className="h-full rounded-full bg-accent-500"
-                style={{ width: `${Math.max(6, 100 - SAMPLE_REDUCTION)}%` }}
-              />
-            </div>
-            <p className="mt-3 text-[11px] leading-relaxed text-paper-500">
-              {t(
-                "Contoh hasil. Angka sebenarnya tergantung isi PDF dan target yang kamu pilih.",
-                "Sample result. Actual size depends on your PDF contents and chosen target.",
-              )}
-            </p>
-          </div>
           </Link>
         ) : null}
 
@@ -634,7 +708,7 @@ export function HomePage() {
             <button
               type="button"
               onClick={clearFilters}
-              className="mt-5 inline-flex min-h-11 cursor-pointer items-center justify-center rounded-control bg-accent-solid px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent-solid-hover active:bg-accent-solid-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+              className="mt-5 inline-flex min-h-11 items-center justify-center rounded-control bg-accent-solid px-4 text-sm font-medium text-white transition-colors duration-150 hover:bg-accent-solid-hover active:bg-accent-solid-active focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
             >
               {t("Bersihkan filter", "Clear filters")}
             </button>
@@ -644,7 +718,11 @@ export function HomePage() {
             {!filtering || pdfEditTools.length > 0 ? (
               <ToolGroup
                 title="PDF"
-                count={pdfEditTools.length + pdfConvertTools.length + (showFeatured ? 1 : 0)}
+                count={
+                  pdfEditTools.length +
+                  pdfConvertTools.length +
+                  (showFeatured ? 1 : 0)
+                }
                 description={t(
                   "Dari mengecilkan berkas lamaran sampai merapikan halaman hasil scan.",
                   "From shrinking application packets to tidying scanned pages.",
@@ -669,8 +747,8 @@ export function HomePage() {
                 title="Office"
                 count={officeTools.length}
                 description={t(
-                  "Word, PowerPoint, Excel, dan CSV. Ubah dokumen kerja tanpa aplikasi Office di perangkatmu.",
-                  "Word, PowerPoint, Excel, and CSV. Convert work documents without Office installed on your device.",
+                  "Word, PowerPoint, Excel, dan CSV. Ubah dokumen kerja tanpa perlu memasang aplikasi Office.",
+                  "Word, PowerPoint, Excel, and CSV. Convert work documents without installing Office.",
                 )}
                 tools={officeTools}
               />
@@ -727,19 +805,19 @@ export function HomePage() {
             </p>
           </div>
 
-          <div className="grid gap-6 sm:grid-cols-2">
+          <div className="grid gap-8 sm:grid-cols-2 sm:gap-6">
             <div>
-              <h3 className="text-sm font-medium text-paper-900">
+              <h3 className="border-b border-paper-300 pb-2 text-sm font-medium text-paper-900">
                 {t("Sudah tersedia", "Available now")}
               </h3>
               <ul className="mt-3 space-y-2">
                 {capabilities.map((item) => (
                   <li key={item} className="flex gap-2.5">
                     <Check
-                      className="mt-0.5 h-4 w-4 shrink-0 text-accent-600"
+                      className="mt-1 h-3.5 w-3.5 shrink-0 text-accent-600"
                       aria-hidden="true"
                     />
-                    <span className="text-sm leading-relaxed text-paper-700">
+                    <span className="text-[13px] leading-relaxed text-paper-700">
                       {item}
                     </span>
                   </li>
@@ -748,17 +826,17 @@ export function HomePage() {
             </div>
 
             <div>
-              <h3 className="text-sm font-medium text-paper-900">
+              <h3 className="border-b border-paper-300 pb-2 text-sm font-medium text-paper-900">
                 {t("Belum didukung", "Not supported")}
               </h3>
               <ul className="mt-3 space-y-2">
                 {notSupported.map((item) => (
                   <li key={item} className="flex gap-2.5">
                     <Minus
-                      className="mt-0.5 h-4 w-4 shrink-0 text-paper-500"
+                      className="mt-1 h-3.5 w-3.5 shrink-0 text-paper-500"
                       aria-hidden="true"
                     />
-                    <span className="text-sm leading-relaxed text-paper-600">
+                    <span className="text-[13px] leading-relaxed text-paper-600">
                       {item}
                     </span>
                   </li>
@@ -787,29 +865,32 @@ export function HomePage() {
             </p>
             <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-paper-600">
               {t(
-                "Jika masih ada yang mengganjal, mulai dari kebijakan privasi atau coba satu alat dengan file kecil.",
-                "If anything feels unclear, start with the privacy policy or test a tool with a small file.",
+                "Jika masih ada yang mengganjal, coba satu alat dengan file kecil.",
+                "If anything feels unclear, test a tool with a small file.",
               )}
             </p>
             <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2">
               <Link
-                to="/privasi"
-                className="link-quiet inline-flex min-h-9 items-center text-sm"
-              >
-                {t("Baca kebijakan privasi", "Read privacy policy")}
-              </Link>
-              <Link
                 to="/kompres-pdf"
-                className="link-quiet inline-flex min-h-9 items-center text-sm"
+                className="link-quiet inline-flex min-h-11 items-center text-sm"
               >
                 {t("Mulai dengan Kompres PDF", "Start with Compress PDF")}
+              </Link>
+              <Link
+                to="/tentang"
+                className="link-quiet inline-flex min-h-11 items-center text-sm"
+              >
+                {t("Pelajari Utilo", "About Utilo")}
               </Link>
             </div>
           </div>
 
           <Faq
             items={homeFaq}
-            title={t("Pertanyaan yang sering muncul", "Frequently asked questions")}
+            title={t(
+              "Pertanyaan yang sering muncul",
+              "Frequently asked questions",
+            )}
           />
         </div>
       </section>

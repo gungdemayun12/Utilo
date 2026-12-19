@@ -42,7 +42,7 @@ export function LegalPage({
           </p>
         </div>
 
-        <div className="legal-prose mt-10 border-t border-paper-200 pt-8 md:mt-12">
+        <div className="legal-prose mt-10 border-t border-paper-300 pt-8 md:mt-12">
           {children}
         </div>
       </div>

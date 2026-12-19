@@ -48,7 +48,7 @@ export function ResultCard({
   return (
     <section
       aria-labelledby="hasil-selesai"
-      className="rounded-panel border border-paper-200 bg-surface p-5 shadow-card md:p-6"
+      className="rounded-panel border border-paper-300 bg-surface p-5 shadow-card md:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -57,7 +57,7 @@ export function ResultCard({
               ref={headingRef}
               id="hasil-selesai"
               tabIndex={-1}
-              className="text-lg font-medium text-paper-900 focus:outline-none"
+              className="font-display text-[28px] leading-none tracking-tight text-paper-900 focus:outline-none"
             >
               {resolvedHeading}
             </h2>
@@ -161,7 +161,7 @@ export function BatchResultCard({
   return (
     <section
       aria-labelledby="hasil-batch"
-      className="rounded-panel border border-paper-200 bg-surface p-5 shadow-card md:p-6"
+      className="rounded-panel border border-paper-300 bg-surface p-5 shadow-card md:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -170,7 +170,7 @@ export function BatchResultCard({
               ref={headingRef}
               id="hasil-batch"
               tabIndex={-1}
-              className="text-lg font-medium text-paper-900 focus:outline-none"
+              className="font-display text-[28px] leading-none tracking-tight text-paper-900 focus:outline-none"
             >
               {t("Selesai", "Done")}
             </h2>
@@ -295,7 +295,7 @@ export function MultiResultCard({
   return (
     <section
       aria-labelledby="hasil-banyak"
-      className="rounded-panel border border-paper-200 bg-surface p-5 shadow-card md:p-6"
+      className="rounded-panel border border-paper-300 bg-surface p-5 shadow-card md:p-6"
     >
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -304,7 +304,7 @@ export function MultiResultCard({
               ref={headingRef}
               id="hasil-banyak"
               tabIndex={-1}
-              className="text-lg font-medium text-paper-900 focus:outline-none"
+              className="font-display text-[28px] leading-none tracking-tight text-paper-900 focus:outline-none"
             >
               {resolvedHeading}
             </h2>

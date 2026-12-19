@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { Info } from "lucide-react";
 import { useMemo, useState } from "react";
 import { Dropzone } from "../../components/files/Dropzone";
 import { ErrorAlerts } from "../../components/tools/ErrorAlerts";
@@ -360,16 +360,16 @@ export function TextToWordPage() {
               </Alert>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Teks dan file TXT diproses di perangkatmu. Dokumen .docx disusun memakai gaya Word standar sehingga bisa dibuka di Word, Google Docs, dan LibreOffice.",
-                    "Your text and TXT file are processed on your device. The .docx is built with standard Word styles so it opens in Word, Google Docs, and LibreOffice.",
+                    "Dokumen .docx disusun memakai gaya Word standar sehingga bisa dibuka di Word, Google Docs, dan LibreOffice.",
+                    "The .docx is built with standard Word styles so it opens in Word, Google Docs, and LibreOffice.",
                   )}
                 </p>
               </div>

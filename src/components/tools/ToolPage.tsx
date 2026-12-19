@@ -1,4 +1,4 @@
-import { Minus, ShieldCheck } from "lucide-react";
+import { Minus } from "lucide-react";
 import type { ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { getToolCopy } from "../../content/toolCopy";
@@ -30,9 +30,11 @@ function EditorialSection({
   children: ReactNode;
 }) {
   return (
-    <section className="grid gap-3 border-t border-paper-200 pt-8 md:grid-cols-[180px_1fr] md:gap-12">
-      <p className="num text-[11px] leading-4 tracking-wide text-paper-500">
-        {index} / {label}
+    <section className="grid gap-3 border-t border-paper-300 pt-8 md:grid-cols-[160px_1fr] md:gap-12">
+      <p className="num flex items-center gap-2 text-[11px] leading-4 tracking-[0.08em] text-paper-500">
+        <span className="text-accent-700">{index}</span>
+        <span aria-hidden="true">/</span>
+        <span>{label}</span>
       </p>
       <div className="min-w-0">{children}</div>
     </section>
@@ -59,75 +61,67 @@ export function ToolPage({ tool, children }: ToolPageProps) {
   return (
     <>
       <Seo {...seo} schema={schema} />
-      <div className="container-page pb-20 pt-6 md:pt-8 lg:pb-0">
+      <div className="container-page pb-20 pt-4 md:pt-6 lg:pb-0">
         <nav aria-label="Breadcrumb">
-          <ol className="flex flex-wrap items-center gap-2 text-xs text-paper-600">
+          <ol className="flex flex-wrap items-center gap-1 text-xs text-paper-600">
             <li>
               <Link
                 to="/"
-                className="inline-flex min-h-8 items-center rounded-control hover:text-paper-900"
+                className="inline-flex min-h-11 items-center rounded-control px-1.5 transition-colors duration-150 hover:bg-paper-100 hover:text-paper-900"
               >
                 {t("Beranda", "Home")}
               </Link>
             </li>
-            <li aria-hidden="true" className="text-paper-400">
+            <li aria-hidden="true" className="text-paper-500">
               /
             </li>
-            <li className="inline-flex min-h-8 items-center" aria-current="page">
+            <li className="inline-flex min-h-11 items-center px-1.5">
               {t("Alat", "Tools")}
             </li>
-            <li aria-hidden="true" className="text-paper-400">
+            <li aria-hidden="true" className="text-paper-500">
               /
             </li>
-            <li className="inline-flex min-h-8 items-center text-paper-800">
+            <li
+              className="inline-flex min-h-11 items-center px-1.5 text-paper-800"
+              aria-current="page"
+            >
               {tool.name}
             </li>
           </ol>
         </nav>
 
-        <header className="mt-5 max-w-[760px]">
+        <header className="mt-4 max-w-[780px] border-b border-paper-200 pb-8 md:mt-6 md:pb-10">
           <div className="flex flex-wrap items-center gap-2">
             <Badge tone="neutral">{t("Gratis", "Free")}</Badge>
-            <Badge tone="accent">{t("Tanpa cap di dokumen", "No in-document stamp")}</Badge>
+            <Badge tone="accent">
+              {t("Tanpa cap di dokumen", "No in-document stamp")}
+            </Badge>
           </div>
-          <h1 className="mt-4 font-display text-[34px] leading-[1.08] tracking-tight text-paper-900 sm:text-[42px] md:text-[50px]">
+          <h1 className="mt-4 font-display text-[clamp(2rem,6.5vw,3.2rem)] leading-[1.02] tracking-[-0.015em] text-paper-900">
             {tool.h1}
           </h1>
           <div className="tool-copy mt-4">
             {copy.intro.map((paragraph) => (
-              <p key={paragraph} className="text-[15px] leading-relaxed md:text-base">
+              <p
+                key={paragraph}
+                className="text-[15px] leading-relaxed md:text-base"
+              >
                 {paragraph}
               </p>
             ))}
-          </div>
-
-          <div className="mt-5 flex items-start gap-2">
-            <ShieldCheck
-              className="mt-1 h-4 w-4 shrink-0 text-accent-600"
-              aria-hidden="true"
-            />
-            <p className="text-sm leading-relaxed text-paper-700">
-              {t(
-                "File hanya dipakai untuk proses ini dan tidak disimpan setelah sesi selesai.",
-                "Files are used only for this task and are not stored after the session ends.",
-              )}{" "}
-              <Link to="/privasi" className="link-quiet">
-                {t("Cara kami menjaga file", "How we handle files")}
-              </Link>
-            </p>
           </div>
         </header>
 
         <div className="mt-8 md:mt-10">{children}</div>
 
-        <div className="mt-16 max-w-[880px] space-y-12 md:mt-20">
+        <div className="mt-16 max-w-[900px] space-y-12 md:mt-20">
           <EditorialSection index="01" label={t("Kegunaan", "Use cases")}>
             <h2 className="text-xl font-medium tracking-tight text-paper-900 md:text-2xl">
               {t("Kapan alat ini berguna", "When this tool helps")}
             </h2>
-            <div className="mt-5 space-y-5">
+            <div className="mt-5 divide-y divide-paper-200">
               {copy.when.map((item) => (
-                <div key={item.title}>
+                <div key={item.title} className="py-4 first:pt-0 last:pb-0">
                   <h3 className="text-[15px] font-medium text-paper-900">
                     {item.title}
                   </h3>
@@ -176,39 +170,11 @@ export function ToolPage({ tool, children }: ToolPageProps) {
             </ul>
           </EditorialSection>
 
-          <EditorialSection index="04" label={t("Privasi", "Privacy")}>
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4 md:p-5">
-              <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
-                  aria-hidden="true"
-                />
-                <div>
-                  <h2 className="text-[15px] font-medium text-paper-900">
-                    {t(
-                      "File tidak disimpan setelah proses",
-                      "Files are not kept after processing",
-                    )}
-                  </h2>
-                  <p className="mt-1 text-sm leading-relaxed text-paper-700">
-                    {copy.privacy}
-                  </p>
-                  <Link
-                    to="/privasi"
-                    className="link-quiet mt-2 inline-flex min-h-8 items-center text-sm"
-                  >
-                    {t("Baca kebijakan privasi", "Read privacy policy")}
-                  </Link>
-                </div>
-              </div>
-            </div>
-          </EditorialSection>
-
-          <EditorialSection index="05" label={t("Tanya", "FAQ")}>
+          <EditorialSection index="04" label={t("Tanya", "FAQ")}>
             <Faq items={copy.faq} />
           </EditorialSection>
 
-          <EditorialSection index="06" label={t("Lanjut", "Next")}>
+          <EditorialSection index="05" label={t("Lanjut", "Next")}>
             <RelatedTools current={tool.id} />
           </EditorialSection>
         </div>

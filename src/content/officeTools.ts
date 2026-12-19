@@ -51,7 +51,7 @@ export const OFFICE_TOOLS: OfficeToolDefinition[] = [
     h1: "Ubah dokumen Word menjadi PDF.",
     seoTitle: "Word ke PDF Online: DOCX Jadi PDF Rapi",
     seoDescription:
-      "Konversi DOCX ke PDF di perangkatmu. Judul, paragraf, daftar, dan tabel disusun ulang; pilih ukuran kertas dan nomor halaman. Tanpa unggah ke server.",
+      "Konversi DOCX ke PDF. Judul, paragraf, daftar, dan tabel disusun ulang; pilih ukuran kertas dan nomor halaman. Gratis, tanpa akun.",
   },
   {
     id: "word-to-text",
@@ -66,7 +66,7 @@ export const OFFICE_TOOLS: OfficeToolDefinition[] = [
     h1: "Ambil teks dari dokumen Word.",
     seoTitle: "Word ke Teks: Ekstrak Teks DOCX Online",
     seoDescription:
-      "Ekstrak teks dari file DOCX menjadi TXT biasa. Paragraf, daftar, dan tabel disusun rapi. Proses berjalan di browser tanpa unggahan.",
+      "Ekstrak teks dari file DOCX menjadi TXT biasa. Paragraf, daftar, dan tabel disusun rapi.",
   },
   {
     id: "word-extract-pages",
@@ -81,7 +81,7 @@ export const OFFICE_TOOLS: OfficeToolDefinition[] = [
     h1: "Ambil satu halaman dari dokumen Word.",
     seoTitle: "Potong Halaman Word: Ambil Halaman dari DOCX",
     seoDescription:
-      "Ekstrak halaman tertentu dari dokumen Word (.docx). File diubah ke PDF dulu untuk memastikan batas halaman, lalu halaman pilihan diunduh sebagai PDF. Tanpa unggah.",
+      "Ekstrak halaman tertentu dari dokumen Word (.docx). File diubah ke PDF dulu untuk memastikan batas halaman, lalu halaman pilihan diunduh sebagai PDF.",
   },
   {
     id: "pptx-to-pdf",
@@ -96,7 +96,7 @@ export const OFFICE_TOOLS: OfficeToolDefinition[] = [
     h1: "Ubah presentasi PowerPoint menjadi PDF.",
     seoTitle: "PowerPoint ke PDF Online: PPTX Jadi PDF",
     seoDescription:
-      "Konversi presentasi PPTX menjadi PDF, satu halaman per slide. Judul dan poin teks disusun ulang. Proses di perangkatmu, tanpa akun.",
+      "Konversi presentasi PPTX menjadi PDF, satu halaman per slide. Judul dan poin teks disusun ulang. Tanpa akun.",
   },
   {
     id: "xlsx-to-csv",
@@ -111,7 +111,7 @@ export const OFFICE_TOOLS: OfficeToolDefinition[] = [
     h1: "Ubah Excel menjadi CSV.",
     seoTitle: "Excel ke CSV Online: XLSX Jadi CSV",
     seoDescription:
-      "Konversi file XLSX ke CSV. Pilih sheet, tentukan pemisah kolom, dan unduh. Tanggal dan angka diformat agar tetap terbaca. Tanpa unggah.",
+      "Konversi file XLSX ke CSV. Pilih sheet, tentukan pemisah kolom, dan unduh. Tanggal dan angka diformat agar tetap terbaca.",
   },
   {
     id: "csv-to-xlsx",
@@ -126,7 +126,7 @@ export const OFFICE_TOOLS: OfficeToolDefinition[] = [
     h1: "Ubah CSV menjadi spreadsheet Excel.",
     seoTitle: "CSV ke Excel Online: CSV Jadi XLSX",
     seoDescription:
-      "Ubah CSV menjadi file XLSX dengan deteksi pemisah otomatis, kolom angka, dan judul tebal. Proses di browser tanpa unggahan.",
+      "Ubah CSV menjadi file XLSX dengan deteksi pemisah otomatis, kolom angka, dan judul tebal.",
   },
   {
     id: "text-to-word",
@@ -156,7 +156,7 @@ export const OFFICE_TOOLS: OfficeToolDefinition[] = [
     h1: "Ubah CSV menjadi JSON.",
     seoTitle: "CSV ke JSON Online: Konversi Tabel ke JSON",
     seoDescription:
-      "Konversi CSV ke JSON dengan header kolom, deteksi pemisah otomatis, dan pratinjau hasil. Berjalan di perangkatmu tanpa unggahan.",
+      "Konversi CSV ke JSON dengan header kolom, deteksi pemisah otomatis, dan pratinjau hasil.",
   },
   {
     id: "xlsx-to-pdf",
@@ -171,7 +171,7 @@ export const OFFICE_TOOLS: OfficeToolDefinition[] = [
     h1: "Ubah spreadsheet Excel menjadi PDF.",
     seoTitle: "Excel ke PDF Online: XLSX Jadi PDF Rapi",
     seoDescription:
-      "Konversi Excel XLSX ke PDF dengan pilihan sheet, kertas A4/F4/Letter, orientasi, skala kolom, dan nomor halaman. Berjalan di browser tanpa unggah.",
+      "Konversi Excel XLSX ke PDF dengan pilihan sheet, kertas A4/F4/Letter, orientasi, skala kolom, dan nomor halaman.",
   },
   {
     id: "xlsx-to-json",
@@ -186,7 +186,7 @@ export const OFFICE_TOOLS: OfficeToolDefinition[] = [
     h1: "Ubah spreadsheet Excel menjadi JSON.",
     seoTitle: "Excel ke JSON Online: XLSX Jadi JSON",
     seoDescription:
-      "Konversi Excel XLSX ke JSON: pilih sheet, bentuk array of objects atau arrays, baris judul, dan format rapi. Pratinjau langsung, tanpa unggah.",
+      "Konversi Excel XLSX ke JSON: pilih sheet, bentuk array of objects atau arrays, baris judul, dan format rapi. Pratinjau langsung.",
   },
   {
     id: "json-to-csv",
@@ -201,6 +201,6 @@ export const OFFICE_TOOLS: OfficeToolDefinition[] = [
     h1: "Ubah JSON menjadi CSV.",
     seoTitle: "JSON ke CSV Online: Konversi JSON ke Tabel",
     seoDescription:
-      "Konversi file JSON ke CSV: array objek, array baris, atau objek tunggal. Ratakan objek bertingkat, pilih pemisah, pratinjau hasil. Tanpa unggah.",
+      "Konversi file JSON ke CSV: array objek, array baris, atau objek tunggal. Ratakan objek bertingkat, pilih pemisah, pratinjau hasil.",
   },
 ];

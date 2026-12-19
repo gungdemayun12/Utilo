@@ -1,4 +1,4 @@
-import { Check, GitCompareArrows, ShieldCheck, X } from "lucide-react";
+import { Check, GitCompareArrows, Info, X } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { Dropzone } from "../../components/files/Dropzone";
 import { FileList } from "../../components/files/FileList";
@@ -205,8 +205,8 @@ export function ComparePdfPage() {
             {fileA && fileB ? (
               <p className="num text-[11px] leading-relaxed text-paper-600">
                 {t(
-                  `Membandingkan ${formatBytes(fileA.size)} dan ${formatBytes(fileB.size)}. Tidak ada file yang dikirim ke server.`,
-                  `Comparing ${formatBytes(fileA.size)} and ${formatBytes(fileB.size)}. No file is sent to a server.`,
+                  `Membandingkan ${formatBytes(fileA.size)} dan ${formatBytes(fileB.size)}.`,
+                  `Comparing ${formatBytes(fileA.size)} and ${formatBytes(fileB.size)}.`,
                 )}
               </p>
             ) : (
@@ -219,10 +219,10 @@ export function ComparePdfPage() {
               </p>
             )}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">

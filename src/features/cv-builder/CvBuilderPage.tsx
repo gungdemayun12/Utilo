@@ -1,9 +1,11 @@
-import { ImagePlus, Maximize2, ShieldCheck, Trash2, Wand2, X } from "lucide-react";
-import { useMemo, useRef, useState, type ReactNode } from "react";
+import { ImagePlus, Info, Maximize2, Trash2, Wand2, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { ErrorAlerts } from "../../components/tools/ErrorAlerts";
 import { JobProgress } from "../../components/tools/JobProgress";
 import { ResultCard } from "../../components/tools/ResultCard";
+import { SettingsFallbackButton, SettingsSheet } from "../../components/tools/SettingsSheet";
 import { StickyActionBar } from "../../components/tools/StickyActionBar";
+import { closeWorkbenchSheet } from "../../components/tools/workbenchSheet";
 import { WorkbenchNote } from "../../components/tools/ToolWorkbench";
 import { ToolPage } from "../../components/tools/ToolPage";
 import { Alert } from "../../components/ui/Alert";
@@ -192,7 +194,7 @@ function Toggle({
         "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-500",
         checked
           ? "border-accent-500 bg-accent-50 font-medium text-accent-700"
-          : "border-paper-400 bg-surface text-paper-800 hover:bg-paper-100",
+          : "border-paper-500 bg-surface text-paper-800 hover:bg-paper-100",
       ].join(" ")}
     >
       <input
@@ -211,6 +213,10 @@ export function CvBuilderPage() {
   const { locale, t } = useLocale();
   const tool = getTool("cv-builder", locale);
   const job = useJob<ResultFile>();
+
+  useEffect(() => {
+    if (job.result) closeWorkbenchSheet();
+  }, [job.result]);
 
   const [stored, setStored] = useStoredState<CvDraft>(
     "utilo:cv:draft",
@@ -385,7 +391,9 @@ export function CvBuilderPage() {
   return (
     <ToolPage tool={tool}>
       <div className="space-y-4 md:space-y-5">
-        <section className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5">
+        <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(0,390px)] lg:items-start lg:gap-x-8 lg:gap-y-5">
+          <SettingsSheet previewSelector="#pratinjau-cv">
+            <section className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5 lg:col-span-2">
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div>
               <h2 className="text-[15px] font-medium text-paper-900">
@@ -474,7 +482,7 @@ export function CvBuilderPage() {
                       "focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-accent-500",
                       draft.style.accent === option.value
                         ? "border-accent-500 bg-accent-50 font-medium text-accent-700"
-                        : "border-paper-400 bg-surface text-paper-800 hover:bg-paper-100",
+                        : "border-paper-500 bg-surface text-paper-800 hover:bg-paper-100",
                     ].join(" ")}
                   >
                     <input
@@ -535,10 +543,9 @@ export function CvBuilderPage() {
               </div>
             </Fieldset>
           </div>
-        </section>
+            </section>
 
-        <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,390px)] lg:gap-8">
-          <div className="min-w-0 space-y-4">
+            <div className="min-w-0 space-y-4 lg:col-span-1 lg:row-start-2">
             <Panel
               title={t("Data diri", "Personal details")}
               description={t(
@@ -691,8 +698,8 @@ export function CvBuilderPage() {
                     </div>
                     <p className="mt-1 text-xs leading-relaxed text-paper-600">
                       {t(
-                        "JPG, PNG, atau WebP. Foto dipotong bulat dan disimpan hanya sebagai draf.",
-                        "JPG, PNG, or WebP. The photo is cropped into a circle and kept only as a draft.",
+                        "JPG, PNG, atau WebP. Foto dipotong bulat dan ikut tersimpan dalam draf.",
+                        "JPG, PNG, or WebP. The photo is cropped into a circle and saved with the draft.",
                       )}
                     </p>
                   </div>
@@ -1247,17 +1254,17 @@ export function CvBuilderPage() {
               </div>
             </Panel>
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <div className="min-w-0">
                   <p className="text-xs leading-relaxed text-paper-600">
                     {t(
-                      "Isian CV tersimpan sebagai draf di perangkat ini agar tidak hilang saat halaman ditutup. File PDF hanya dibuat saat kamu menekan tombol, dan tidak ada data yang dikirim ke server.",
-                      "Your resume details are kept as a draft on this device so they survive a page reload. The PDF is built only when you press the button, and no data is sent to a server.",
+                      "Isian CV tersimpan otomatis sebagai draf agar tidak hilang saat halaman ditutup. File PDF dibuat saat kamu menekan tombol.",
+                      "Your resume details are saved automatically as a draft so they survive a page reload. The PDF is built when you press the button.",
                     )}
                   </p>
                   <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -1285,8 +1292,9 @@ export function CvBuilderPage() {
               </div>
             </div>
           </div>
+          </SettingsSheet>
 
-          <aside className="min-w-0 space-y-4 lg:sticky lg:top-24 lg:self-start">
+          <aside className="min-w-0 space-y-4 lg:col-start-2 lg:row-start-2 lg:sticky lg:top-24 lg:self-start">
             <div
               id="pratinjau-cv"
               className="scroll-mt-24 rounded-panel border border-paper-200 bg-surface p-3 shadow-card md:p-4"
@@ -1381,17 +1389,23 @@ export function CvBuilderPage() {
         ) : null}
       </div>
 
-      {nameReady && !processing && !job.result ? (
+      {!processing && !job.result ? (
         <StickyActionBar
-          countLabel={t(
-            `${draft.data.fullName.trim()} · ${activeSections} bagian`,
-            `${draft.data.fullName.trim()} · ${activeSections} sections`,
-          )}
+          countLabel={
+            nameReady
+              ? t(
+                  `${draft.data.fullName.trim()} · ${activeSections} bagian`,
+                  `${draft.data.fullName.trim()} · ${activeSections} sections`,
+                )
+              : t("Isi nama terlebih dahulu", "Enter your name first")
+          }
           buttonLabel={t("Buat PDF", "Create PDF")}
           onClick={handleBuild}
           disabled={disabled}
         />
       ) : null}
+
+      <SettingsFallbackButton />
 
       <dialog
         ref={previewDialogRef}

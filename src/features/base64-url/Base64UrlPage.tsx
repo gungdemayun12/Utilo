@@ -1,4 +1,4 @@
-import { Binary, Check, Copy, ShieldCheck, Trash2 } from "lucide-react";
+import { Binary, Check, Copy, Info, Trash2 } from "lucide-react";
 import { useMemo, useState } from "react";
 import {
   AsideBlock,
@@ -204,16 +204,16 @@ export function Base64UrlPage() {
               ) : null}
             </div>
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Semua proses encode, decode, dan inspeksi JWT berjalan lokal. Jangan pernah menganggap isi JWT aman sebelum tanda tangannya diverifikasi di server.",
-                    "All encoding, decoding, and JWT inspection happen locally. Never trust JWT claims before verifying the signature on your server.",
+                    "Encode, decode, dan inspeksi JWT menampilkan header serta payload. Verifikasi tanda tangan tetap harus dilakukan di server sebelum isi JWT dipercaya.",
+                    "Encoding, decoding, and JWT inspection show the header and payload. Signature verification must still be done on your server before trusting the JWT claims.",
                   )}
                 </p>
               </div>

@@ -139,16 +139,16 @@ export function CaseConverterPage() {
               </div>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
                 <Type
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Semua konversi terjadi secara lokal. Teks tidak dikirim ke server.",
-                    "All conversion happens locally. Text is never sent to any server.",
+                    "Teks asli tetap di kolom masukan sampai kamu menekan tombol konversi.",
+                    "The original text stays in the input box until you press the convert button.",
                   )}
                 </p>
               </div>

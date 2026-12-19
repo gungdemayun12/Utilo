@@ -1,14 +1,11 @@
 import type { ToolCopy } from "./toolCopy";
 import type { OfficeToolId } from "./officeTools";
 
-const PRIVACY_NOTE_EN =
-  "Utilo does not store your files after processing finishes. Results are only available while this tab stays open, and your original file is never modified.";
-
 export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
   "word-to-pdf": {
     intro: [
       "Many application portals, universities, and government offices only accept PDF. If your document is still DOCX, Utilo reads the Word structure and lays out headings, paragraphs, lists, and tables as a PDF page ready to send.",
-      "Your DOCX stays on your device. The PDF can be downloaded right away, and the original file is untouched.",
+      "The PDF can be downloaded right away, and the original DOCX is untouched.",
     ],
     when: [
       {
@@ -35,11 +32,10 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
       "Images, text boxes, and complex charts are not drawn; text content is still carried over. The number of skipped images is reported after processing.",
       "Layout is rebuilt with substitute fonts, so the result may not match Word pixel for pixel.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
-        question: "Is my DOCX uploaded?",
-        answer: "No. All reading and PDF layout happens in your browser, with no server involved.",
+        question: "Can I edit the PDF afterwards?",
+        answer: "The output is a PDF. Edit the source DOCX and convert it again if you need changes.",
       },
       {
         question: "Why does the result look slightly different from Word?",
@@ -80,7 +76,6 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
       "DOCX only; re-save legacy .doc files first.",
       "Image-only or scanned documents have no text to extract.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Is formatting preserved?",
@@ -126,7 +121,6 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
       "The output is a PDF, not DOCX, because DOCX cannot hold page slices reliably.",
       "Images and complex layout are simplified, the same as in Word to PDF.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Why convert to PDF first?",
@@ -145,7 +139,7 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
   "pptx-to-pdf": {
     intro: [
       "Presentations often need to be shared as PDF so anyone can open them without PowerPoint and without layout shifts. Utilo reads each slide in order, pulls the title, bullet points, and table text, and lays them out as PDF pages.",
-      "One slide becomes one page. Your original .pptx stays on your device and is never modified.",
+      "One slide becomes one page. The original .pptx is never modified.",
     ],
     when: [
       {
@@ -171,7 +165,6 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
       "Images, charts, diagrams, and animations are not drawn. What carries over is title text, bullets, and table content.",
       "Page size follows the slide ratio, such as 16:9 or 4:3.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Are slide images included?",
@@ -183,7 +176,7 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
       },
       {
         question: "Why only text?",
-        answer: "So processing stays fast and runs on your device without a heavy rendering engine. The text remains readable and searchable in the PDF.",
+        answer: "So processing stays fast without a heavy rendering engine. The text remains readable and searchable in the PDF.",
       },
     ],
   },
@@ -217,7 +210,6 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
       "Formulas are replaced by the last saved values; no recalculation is performed.",
       "Charts, images, comments, and visual formatting are not carried into CSV.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Which sheet do I get?",
@@ -263,7 +255,6 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
       "The sheet name follows the file name and is trimmed to 31 characters.",
       "Very large data is still capped at 50 MB per file.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "How is the delimiter detected?",
@@ -309,7 +300,6 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
       "List lines use a bullet character at the start of the paragraph, not Word's automatic numbering.",
       "Images and tables cannot be created from plain text.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Can I load a .txt file?",
@@ -356,7 +346,6 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
       "In objects mode without a header row, property names use kolom1, kolom2, and so on.",
       "In objects mode, rows with fewer columns still get empty properties so every object has the same shape.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "How are property names chosen?",
@@ -375,8 +364,8 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
   },
   "xlsx-to-pdf": {
     intro: [
-      "Excel is great for calculations, but PDF is safer to send or print because the layout never shifts. Utilo reads the .xlsx workbook, lays out each sheet as a table on PDF pages, and repeats the header row on every page.",
-      "Pick sheets, A4, F4, or Letter paper, orientation, and column scaling. Everything runs in your browser with no upload.",
+      "Excel is great for calculations, but PDF is more consistent to send or print because the layout never shifts. Utilo reads the .xlsx workbook, lays out each sheet as a table on PDF pages, and repeats the header row on every page.",
+      "Pick sheets, A4, F4, or Letter paper, orientation, and column scaling.",
     ],
     when: [
       {
@@ -405,7 +394,6 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
       "Characters unsupported by the PDF font are simplified, and the count is reported after processing.",
       "Fit to page shrinks all columns to fit the page width; Favor readability uses larger type and may split wide columns across pages.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Are formulas recalculated?",
@@ -455,7 +443,6 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
       "Simple numbers become JSON numbers, while very long numbers stay text so precision is not lost.",
       "When all sheets are selected and more than one has data, the result is a JSON object keyed by sheet name.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "How are property names chosen?",
@@ -505,7 +492,6 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
       "Null values are written blank, while objects or arrays that are not flattened are written as JSON text.",
       "With flattening off, nested objects are written as JSON text in a single cell.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Which JSON shapes are supported?",

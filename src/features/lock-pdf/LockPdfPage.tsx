@@ -1,4 +1,4 @@
-import { Eye, EyeOff, Lock, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, Info, Lock } from "lucide-react";
 import { useMemo, useState, useCallback } from "react";
 import { Dropzone } from "../../components/files/Dropzone";
 import { FileList } from "../../components/files/FileList";
@@ -171,11 +171,14 @@ export function LockPdfPage() {
               </div>
             </div>
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600" aria-hidden="true" />
+                <Info className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700" aria-hidden="true" />
                 <p className="text-xs leading-relaxed text-paper-600">
-                  {t("Password diproses sepenuhnya di perangkatmu. Tidak ada file atau password yang dikirim ke server.", "Password is processed entirely on your device. No file or password is sent to any server.")}
+                  {t(
+                    "Password yang sama diperlukan untuk membuka PDF hasilnya. Simpan password di password manager karena tidak bisa dipulihkan.",
+                    "The same password is required to open the resulting PDF. Store it in a password manager because it cannot be recovered.",
+                  )}
                 </p>
               </div>
             </div>

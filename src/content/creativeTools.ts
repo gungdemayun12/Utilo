@@ -43,7 +43,7 @@ export const CREATIVE_TOOLS: CreativeToolDefinition[] = [
     h1: "Buat twibbon dengan bingkai sendiri atau bawaan.",
     seoTitle: "Pembuat Twibbon Online: Pasang Foto ke Bingkai, Unduh PNG",
     seoDescription:
-      "Buat twibbon dari foto dan bingkai PNG sendiri. Atur posisi, zoom, rotasi, latar transparan, dan ukuran kanvas, lalu unduh PNG atau JPG. Gratis di browser tanpa unggah.",
+      "Buat twibbon dari foto dan bingkai PNG sendiri. Atur posisi, zoom, rotasi, latar transparan, dan ukuran kanvas, lalu unduh PNG atau JPG. Gratis, tanpa akun.",
   },
   {
     id: "photo-collage",
@@ -75,7 +75,7 @@ export const CREATIVE_TOOLS: CreativeToolDefinition[] = [
     h1: "Ubah kumpulan gambar menjadi GIF beranimasi.",
     seoTitle: "Pembuat GIF dari Gambar Online: Frame, Delay, Loop",
     seoDescription:
-      "Buat GIF dari hingga 50 gambar. Atur urutan, durasi tiap frame, ukuran, jumlah warna, latar, dan pengulangan. Pratinjau langsung dan unduh GIF tanpa unggah.",
+      "Buat GIF dari hingga 50 gambar. Atur urutan, durasi tiap frame, ukuran, jumlah warna, latar, dan pengulangan. Pratinjau langsung dan unduh GIF. Gratis, tanpa akun.",
   },
   {
     id: "greeting-card",
@@ -91,7 +91,7 @@ export const CREATIVE_TOOLS: CreativeToolDefinition[] = [
     h1: "Buat kartu ucapan dan kutipan yang siap dibagikan.",
     seoTitle: "Pembuat Kartu Ucapan & Kutipan Online: Tema, Foto, Font",
     seoDescription:
-      "Buat kartu ucapan, undangan, atau kutipan dengan 10 tema, pola latar, foto dengan efek dim, pilihan font, dan bingkai. Unduh PNG atau JPG, diproses di browser.",
+      "Buat kartu ucapan, undangan, atau kutipan dengan 10 tema, pola latar, foto dengan efek dim, pilihan font, dan bingkai. Unduh PNG atau JPG.",
   },
   {
     id: "image-watermark",

@@ -1,4 +1,4 @@
-import { FileSearch, Info, ShieldCheck, Trash2 } from "lucide-react";
+import { FileSearch, Info, Trash2 } from "lucide-react";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Dropzone } from "../../components/files/Dropzone";
 import { FileList } from "../../components/files/FileList";
@@ -337,16 +337,16 @@ export function MetadataPdfPage() {
               </Alert>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Metadata dibaca dan ditulis langsung di halaman ini. Tidak ada file yang dikirim ke server, termasuk nama penulis dan kata kunci.",
-                    "Metadata is read and written on this page. No file is sent to a server, including author names and keywords.",
+                    "Metadata dibaca dan ditulis ke salinan PDF. File asli tidak diubah.",
+                    "Metadata is read from and written to a copy of the PDF. The original file is unchanged.",
                   )}
                 </p>
               </div>

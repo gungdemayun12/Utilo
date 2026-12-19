@@ -1,4 +1,4 @@
-import { Eraser, EyeOff, ShieldCheck, Trash2 } from "lucide-react";
+import { Eraser, EyeOff, Trash2 } from "lucide-react";
 import {
   useCallback,
   useEffect,
@@ -570,13 +570,6 @@ export function RedactPdfPage() {
         />
       ) : null}
 
-      <p className="mt-4 flex gap-2 text-xs leading-relaxed text-paper-600">
-        <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-accent-600" aria-hidden="true" />
-        {t(
-          "Seluruh proses berjalan di perangkatmu. Tidak ada file yang diunggah ke server.",
-          "Everything runs on your device. No file is uploaded to a server.",
-        )}
-      </p>
     </ToolPage>
   );
 }

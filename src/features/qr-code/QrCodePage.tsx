@@ -1,5 +1,5 @@
 import { providerName } from "../../lib/format/names";
-import { Download, QrCode, ShieldCheck } from "lucide-react";
+import { Download, QrCode } from "lucide-react";
 import QRCode from "qrcode";
 import { useEffect, useRef, useState } from "react";
 import { ErrorAlerts } from "../../components/tools/ErrorAlerts";
@@ -287,7 +287,7 @@ export function QrCodePage() {
               <div className="mt-4 flex min-h-[240px] items-center justify-center rounded-card border border-paper-200 bg-paper-50 p-4">
                 {cleanText.length === 0 ? (
                   <div className="flex flex-col items-center gap-2 text-center">
-                    <QrCode className="h-8 w-8 text-paper-400" aria-hidden="true" />
+                    <QrCode className="h-8 w-8 text-paper-500" aria-hidden="true" />
                     <p className="text-xs text-paper-600">
                       {t(
                         "Tulis tautan atau teks untuk melihat pratinjau QR.",
@@ -309,21 +309,6 @@ export function QrCodePage() {
               </div>
             </div>
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
-              <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
-                  aria-hidden="true"
-                />
-                <p className="text-xs leading-relaxed text-paper-600">
-                  {tool.detail}{" "}
-                  {t(
-                    "Isi QR dibuat langsung dan tidak disimpan setelah halaman ditutup.",
-                    "QR content is generated locally and is not stored after the page is closed.",
-                  )}
-                </p>
-              </div>
-            </div>
           </>
         }
         aside={

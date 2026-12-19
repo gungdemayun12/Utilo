@@ -3,9 +3,9 @@ import {
   Copy,
   Download,
   ExternalLink,
+  Info,
   RotateCcw,
   ScanQrCode,
-  ShieldCheck,
   Trash2,
 } from "lucide-react";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -105,8 +105,8 @@ function QrResultCard({
           </div>
           <p className="mt-1 text-sm text-paper-600">
             {t(
-              "Isi QR code berhasil dibaca sepenuhnya di browser.",
-              "The QR code content was decoded entirely in your browser.",
+              "Isi QR code berhasil dibaca.",
+              "The QR code content was decoded.",
             )}
           </p>
         </div>
@@ -364,16 +364,16 @@ export function ScanQrPage() {
               </div>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "QR code dibaca langsung di browser. Gambar dan isi QR code tidak dikirim ke server atau disimpan.",
-                    "QR codes are decoded right in your browser. Images and decoded content are never sent to a server or stored.",
+                    "Hasil decode bisa disalin ke clipboard atau diunduh sebagai file .txt.",
+                    "The decoded text can be copied to the clipboard or downloaded as a .txt file.",
                   )}
                 </p>
               </div>

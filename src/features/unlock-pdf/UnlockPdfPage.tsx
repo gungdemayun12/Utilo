@@ -1,4 +1,4 @@
-import { Eye, EyeOff, LockOpen, ShieldCheck } from "lucide-react";
+import { Eye, EyeOff, Info, LockOpen } from "lucide-react";
 import { useMemo, useState, useCallback } from "react";
 import { Dropzone } from "../../components/files/Dropzone";
 import { FileList } from "../../components/files/FileList";
@@ -133,11 +133,11 @@ export function UnlockPdfPage() {
               </div>
             </div>
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600" aria-hidden="true" />
+                <Info className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700" aria-hidden="true" />
                 <p className="text-xs leading-relaxed text-paper-600">
-                  {t("PDF dan password hanya diproses di perangkatmu. Tidak ada data yang dikirim ke server.", "The PDF and password are processed only on your device. No data is sent to any server.")}
+                  {t("Masukkan password yang benar untuk membuka PDF. Hasil disimpan sebagai salinan PDF tanpa password.", "Enter the correct password to unlock the PDF. The output is saved as a copy without a password.")}
                 </p>
               </div>
             </div>

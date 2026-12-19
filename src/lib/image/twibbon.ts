@@ -61,6 +61,13 @@ export type TwibbonSizeId =
   | "wide"
   | "custom";
 
+export type TwibbonFrameSlot = {
+  x: number;
+  y: number;
+  width: number;
+  height: number;
+};
+
 export type TwibbonSettings = {
   sizeId: TwibbonSizeId;
   customWidth: number;
@@ -70,6 +77,7 @@ export type TwibbonSettings = {
   frameOpacity: number;
   frameFit: TwibbonFrameFit;
   frameScale: number;
+  autoSlot: boolean;
   photoFit: ImageFitMode;
   zoom: number;
   offsetX: number;
@@ -80,6 +88,132 @@ export type TwibbonSettings = {
   format: TwibbonImageFormat;
   quality: number;
 };
+
+const SLOT_ALPHA_THRESHOLD = 40;
+const SLOT_MAX_ANALYSIS_SIDE = 420;
+
+export function detectFrameSlot(
+  source: CanvasImageSource,
+  width: number,
+  height: number,
+): TwibbonFrameSlot | null {
+  if (
+    typeof document === "undefined" ||
+    !Number.isFinite(width) ||
+    !Number.isFinite(height) ||
+    width < 2 ||
+    height < 2
+  ) {
+    return null;
+  }
+
+  const scale = Math.min(1, SLOT_MAX_ANALYSIS_SIDE / Math.max(width, height));
+  const w = Math.max(2, Math.round(width * scale));
+  const h = Math.max(2, Math.round(height * scale));
+  const canvas = document.createElement("canvas");
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext("2d", { willReadFrequently: true });
+  if (!ctx) return null;
+
+  let data: Uint8ClampedArray;
+  try {
+    ctx.clearRect(0, 0, w, h);
+    ctx.drawImage(source, 0, 0, w, h);
+    data = ctx.getImageData(0, 0, w, h).data;
+  } catch {
+    return null;
+  }
+
+  const total = w * h;
+  const visited = new Uint8Array(total);
+  const stack: number[] = [];
+  let best: {
+    x0: number;
+    y0: number;
+    x1: number;
+    y1: number;
+    area: number;
+  } | null = null;
+
+  for (let start = 0; start < total; start += 1) {
+    if (visited[start]) continue;
+    if (data[start * 4 + 3] >= SLOT_ALPHA_THRESHOLD) {
+      visited[start] = 1;
+      continue;
+    }
+
+    let area = 0;
+    let minX = w;
+    let minY = h;
+    let maxX = -1;
+    let maxY = -1;
+    let touchesBorder = false;
+    visited[start] = 1;
+    stack.push(start);
+
+    while (stack.length > 0) {
+      const index = stack.pop() as number;
+      const px = index % w;
+      const py = (index - px) / w;
+      area += 1;
+      if (px < minX) minX = px;
+      if (px > maxX) maxX = px;
+      if (py < minY) minY = py;
+      if (py > maxY) maxY = py;
+      if (px === 0 || py === 0 || px === w - 1 || py === h - 1) {
+        touchesBorder = true;
+      }
+      if (px > 0) {
+        const next = index - 1;
+        if (!visited[next] && data[next * 4 + 3] < SLOT_ALPHA_THRESHOLD) {
+          visited[next] = 1;
+          stack.push(next);
+        }
+      }
+      if (px < w - 1) {
+        const next = index + 1;
+        if (!visited[next] && data[next * 4 + 3] < SLOT_ALPHA_THRESHOLD) {
+          visited[next] = 1;
+          stack.push(next);
+        }
+      }
+      if (py > 0) {
+        const next = index - w;
+        if (!visited[next] && data[next * 4 + 3] < SLOT_ALPHA_THRESHOLD) {
+          visited[next] = 1;
+          stack.push(next);
+        }
+      }
+      if (py < h - 1) {
+        const next = index + w;
+        if (!visited[next] && data[next * 4 + 3] < SLOT_ALPHA_THRESHOLD) {
+          visited[next] = 1;
+          stack.push(next);
+        }
+      }
+    }
+
+    if (touchesBorder) continue;
+    if (area < total * 0.02) continue;
+    const bw = maxX - minX + 1;
+    const bh = maxY - minY + 1;
+    if (bw < w * 0.08 || bh < h * 0.08) continue;
+    if (!best || area > best.area) {
+      best = { x0: minX, y0: minY, x1: maxX, y1: maxY, area };
+    }
+  }
+
+  if (!best) return null;
+
+  const padX = Math.max(1.5 / w, 0.012);
+  const padY = Math.max(1.5 / h, 0.012);
+  const nx0 = Math.max(0, best.x0 / w - padX);
+  const ny0 = Math.max(0, best.y0 / h - padY);
+  const nx1 = Math.min(1, (best.x1 + 1) / w + padX);
+  const ny1 = Math.min(1, (best.y1 + 1) / h + padY);
+  return { x: nx0, y: ny0, width: nx1 - nx0, height: ny1 - ny0 };
+}
 
 export function twibbonOutputSize(settings: TwibbonSettings): {
   width: number;
@@ -389,6 +523,7 @@ export type TwibbonDrawOptions = {
   frame?: CanvasImageSource | null;
   frameWidth?: number;
   frameHeight?: number;
+  frameSlot?: TwibbonFrameSlot | null;
   settings: TwibbonSettings;
 };
 
@@ -407,30 +542,13 @@ export function drawTwibbonCanvas(
     ctx.fillRect(0, 0, width, height);
   }
 
-  drawImageFitted(
-    ctx,
-    options.photo,
-    options.photoWidth,
-    options.photoHeight,
-    0,
-    0,
-    width,
-    height,
-    {
-      fit: settings.photoFit,
-      zoom: settings.zoom,
-      offsetX: settings.offsetX,
-      offsetY: settings.offsetY,
-      rotation: settings.rotation,
-    },
-  );
-
-  if (options.frame && options.frameWidth && options.frameHeight) {
-    ctx.save();
-    ctx.globalAlpha = clamp(settings.frameOpacity, 0, 1);
-    ctx.beginPath();
-    ctx.rect(0, 0, width, height);
-    ctx.clip();
+  const frame =
+    options.frame && options.frameWidth && options.frameHeight
+      ? options.frame
+      : null;
+  let frameRect: { dx: number; dy: number; drawW: number; drawH: number } | null =
+    null;
+  if (frame && options.frameWidth && options.frameHeight) {
     const scale = clamp(settings.frameScale, 0.5, 1.2);
     let drawW: number;
     let drawH: number;
@@ -445,11 +563,76 @@ export function drawTwibbonCanvas(
       drawW = options.frameWidth * base * scale;
       drawH = options.frameHeight * base * scale;
     }
-    const dx = (width - drawW) / 2;
-    const dy = (height - drawH) / 2;
+    frameRect = {
+      dx: (width - drawW) / 2,
+      dy: (height - drawH) / 2,
+      drawW,
+      drawH,
+    };
+  }
+
+  const slot =
+    frameRect && options.frameSlot && settings.autoSlot
+      ? options.frameSlot
+      : null;
+
+  if (slot && frameRect) {
+    const sx = frameRect.dx + clamp(slot.x, 0, 1) * frameRect.drawW;
+    const sy = frameRect.dy + clamp(slot.y, 0, 1) * frameRect.drawH;
+    const sw = Math.max(1, clamp(slot.width, 0, 1) * frameRect.drawW);
+    const sh = Math.max(1, clamp(slot.height, 0, 1) * frameRect.drawH);
+    drawImageFitted(
+      ctx,
+      options.photo,
+      options.photoWidth,
+      options.photoHeight,
+      sx,
+      sy,
+      sw,
+      sh,
+      {
+        fit: "cover",
+        zoom: Math.max(1, settings.zoom),
+        offsetX: settings.offsetX,
+        offsetY: settings.offsetY,
+        rotation: settings.rotation,
+      },
+    );
+  } else {
+    drawImageFitted(
+      ctx,
+      options.photo,
+      options.photoWidth,
+      options.photoHeight,
+      0,
+      0,
+      width,
+      height,
+      {
+        fit: settings.photoFit,
+        zoom: settings.zoom,
+        offsetX: settings.offsetX,
+        offsetY: settings.offsetY,
+        rotation: settings.rotation,
+      },
+    );
+  }
+
+  if (frame && frameRect) {
+    ctx.save();
+    ctx.globalAlpha = clamp(settings.frameOpacity, 0, 1);
+    ctx.beginPath();
+    ctx.rect(0, 0, width, height);
+    ctx.clip();
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = "high";
-    ctx.drawImage(options.frame, dx, dy, drawW, drawH);
+    ctx.drawImage(
+      frame,
+      frameRect.dx,
+      frameRect.dy,
+      frameRect.drawW,
+      frameRect.drawH,
+    );
     ctx.restore();
   } else if (settings.frameId !== "none") {
     drawBuiltinFrame(
@@ -498,6 +681,9 @@ export async function renderTwibbon(
     if (!ctx) throw new AppError("UTI-016");
 
     onProgress({ value: 45, label: "Menyusun twibbon..." });
+    const frameSlot = frame
+      ? detectFrameSlot(frame.source, frame.width, frame.height)
+      : null;
     drawTwibbonCanvas(ctx, {
       width,
       height,
@@ -507,6 +693,7 @@ export async function renderTwibbon(
       frame: frame?.source ?? null,
       frameWidth: frame?.width ?? 0,
       frameHeight: frame?.height ?? 0,
+      frameSlot,
       settings,
     });
     ensureNotAborted(signal);

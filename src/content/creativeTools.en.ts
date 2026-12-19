@@ -12,7 +12,7 @@ export const CREATIVE_TOOLS_EN: Record<CreativeToolId, ToolLocalizedFields> = {
     h1: "Make a twibbon with your own frame or a built-in one.",
     seoTitle: "Twibbon Maker Online: Put a Photo in a Frame, PNG",
     seoDescription:
-      "Create a twibbon from a photo and your own PNG frame. Adjust position, zoom, rotation, transparent background, and canvas size, then download PNG or JPG. Free in your browser with no upload.",
+      "Create a twibbon from a photo and your own PNG frame. Adjust position, zoom, rotation, transparent background, and canvas size, then download PNG or JPG. Free, no account required.",
   },
   "photo-collage": {
     name: "Photo Collage & Photostrip",
@@ -36,7 +36,7 @@ export const CREATIVE_TOOLS_EN: Record<CreativeToolId, ToolLocalizedFields> = {
     h1: "Turn a set of images into an animated GIF.",
     seoTitle: "Image to GIF Maker Online: Frames, Delay, Loop",
     seoDescription:
-      "Create a GIF from up to 50 images. Set order, per-frame delay, size, color count, background, and looping. Live preview and GIF download with no upload.",
+      "Create a GIF from up to 50 images. Set order, per-frame delay, size, color count, background, and looping. Live preview and GIF download.",
   },
   "greeting-card": {
     name: "Greeting Card & Quote",
@@ -48,7 +48,7 @@ export const CREATIVE_TOOLS_EN: Record<CreativeToolId, ToolLocalizedFields> = {
     h1: "Create greeting cards and quotes ready to share.",
     seoTitle: "Greeting Card & Quote Maker Online: Themes, Photo, Fonts",
     seoDescription:
-      "Make greeting cards, invitations, or quotes with 10 themes, pattern backgrounds, dimmed photos, font choices, and borders. Download PNG or JPG, processed in your browser.",
+      "Make greeting cards, invitations, or quotes with 10 themes, pattern backgrounds, dimmed photos, font choices, and borders. Download PNG or JPG.",
   },
   "image-watermark": {
     name: "Image Watermark",

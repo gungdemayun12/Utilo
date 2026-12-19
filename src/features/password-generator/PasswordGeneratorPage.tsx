@@ -1,4 +1,4 @@
-import { Check, Copy, KeyRound, RefreshCw, ShieldCheck } from "lucide-react";
+import { Check, Copy, Info, KeyRound, RefreshCw } from "lucide-react";
 import { useCallback, useEffect, useState } from "react";
 import {
   AsideBlock,
@@ -265,16 +265,16 @@ export function PasswordGeneratorPage() {
               </div>
             </div>
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Dibuat memakai crypto.getRandomValues di perangkatmu. Password tidak dikirim ke server dan tidak disimpan.",
-                    "Generated locally using crypto.getRandomValues. Passwords are never sent to any server and never saved.",
+                    "Dibuat memakai crypto.getRandomValues. Salin hasilnya sebelum menutup halaman karena tidak ada riwayat password.",
+                    "Generated with crypto.getRandomValues. Copy the result before closing the page because no password history is kept.",
                   )}
                 </p>
               </div>
@@ -330,7 +330,7 @@ export function PasswordGeneratorPage() {
                         type="checkbox"
                         checked={item.checked}
                         onChange={(e) => item.onChange(e.target.checked)}
-                        className="h-4 w-4 rounded border-paper-400 accent-accent-600"
+                        className="h-4 w-4 rounded border-paper-500 accent-accent-600"
                       />
                       <span>{item.label}</span>
                     </label>

@@ -1,4 +1,4 @@
-import { Check, Copy, Fingerprint, ShieldCheck, Trash2 } from "lucide-react";
+import { Check, Copy, Fingerprint, Info, Trash2 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { Dropzone } from "../../components/files/Dropzone";
 import {
@@ -206,8 +206,8 @@ export function HashGeneratorPage() {
                         : t("Tarik file apa saja ke sini", "Drop any file here")
                     }
                     hint={t(
-                      `Batas maksimal ${formatBytes(MAX_HASH_FILE_BYTES)}. File dihitung langsung di perangkat.`,
-                      `Maximum ${formatBytes(MAX_HASH_FILE_BYTES)}. Hashed locally on your device.`,
+                      `Batas maksimal ${formatBytes(MAX_HASH_FILE_BYTES)}.`,
+                      `Maximum ${formatBytes(MAX_HASH_FILE_BYTES)}.`,
                     )}
                     buttonLabel={
                       selectedFile ? t("Ganti file", "Replace file") : t("Pilih file", "Select file")
@@ -304,16 +304,16 @@ export function HashGeneratorPage() {
               ) : null}
             </div>
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Menggunakan Web Crypto API (crypto.subtle.digest) langsung di perangkatmu. SHA-256 atau SHA-512 direkomendasikan untuk verifikasi keamanan.",
-                    "Uses the Web Crypto API (crypto.subtle.digest) locally on your device. SHA-256 or SHA-512 is recommended for security checks.",
+                    "Dihitung memakai Web Crypto API (crypto.subtle.digest). SHA-256 atau SHA-512 direkomendasikan untuk verifikasi keamanan.",
+                    "Computed with the Web Crypto API (crypto.subtle.digest). SHA-256 or SHA-512 is recommended for security checks.",
                   )}
                 </p>
               </div>

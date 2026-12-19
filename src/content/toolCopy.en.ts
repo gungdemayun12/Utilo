@@ -3,14 +3,11 @@ import { CREATIVE_TOOL_COPY_EN } from "./creativeCopy.en";
 import type { FaqItem, ToolCopy } from "./toolCopy";
 import type { ToolId } from "./tools";
 
-const PRIVACY_NOTE_EN =
-  "Utilo does not store your files after processing finishes. Results are only available while this tab stays open, and your original file is never modified.";
-
 export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
   "compress-pdf": {
     intro: [
       "University portals, job applications, and government forms often reject files larger than 200 KB, 500 KB, 1 MB, or 2 MB. Utilo reads your PDF, re-renders pages when needed, and searches for the resolution and quality closest to your target.",
-      "The output is ready to download right away. Your original file stays untouched, and no copy is kept once you close this page.",
+      "The output is ready to download right away, and your original file stays untouched.",
     ],
     when: [
       {
@@ -40,13 +37,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Already compressed PDFs are harder to shrink further without lowering image clarity.",
       "A target size is not guaranteed. Utilo returns the smallest readable output it can build.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. Files are processed only for the action you request, and Utilo never stores or shares them.",
-      },
       {
         question: "Will text remain selectable?",
         answer:
@@ -101,7 +92,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Bookmarks, internal links, and interactive forms are not guaranteed to carry over.",
       "Locked or damaged PDFs are rejected with the specific filename.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "How many files can I merge?",
@@ -162,7 +152,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Duplicate page numbers are removed automatically with a notice.",
       "Every page mode outputs a ZIP archive containing one PDF per page.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Can I extract specific pages?",
@@ -223,7 +212,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Locked PDFs must be unlocked first.",
       "Your original file is untouched; output saves as a new PDF.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Does rotation reduce quality?",
@@ -284,7 +272,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Bookmarks and internal links may shift after pages are removed.",
       "Locked PDFs must be unlocked first.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Can I delete multiple pages at once?",
@@ -305,11 +292,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         question: "Do printed page numbers update automatically?",
         answer:
           "No. Page numbers already baked into the document text stay as printed.",
-      },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. Files are cleared when you leave the page.",
       },
     ],
   },
@@ -345,7 +327,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Dark page backgrounds may make dark number ink harder to read.",
       "Locked PDFs must be unlocked first.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Can I start numbering from a custom number?",
@@ -406,7 +387,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Very low opacity may appear faint when printed.",
       "Locked PDFs must be unlocked first.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Can I use an image logo?",
@@ -427,11 +407,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         question: "Does it apply to all pages?",
         answer:
           "Yes, the watermark is placed on every page in a single pass.",
-      },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. Processing finishes on the page and nothing is stored.",
       },
     ],
   },
@@ -467,7 +442,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Fonts, colors, and images are not included in TXT output.",
       "Locked PDFs must be unlocked first.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Why is the extracted text empty?",
@@ -488,11 +462,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         question: "Can I copy the text directly?",
         answer:
           "Yes. Use the Copy text button right after extraction finishes.",
-      },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. Text is extracted without uploading the file.",
       },
     ],
   },
@@ -528,7 +497,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "If any page fails to render, processing stops cleanly without touching the original file.",
       "Locked PDFs cannot be opened.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Can I convert all pages?",
@@ -549,11 +517,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         question: "Can text still be searched?",
         answer:
           "No. JPG is a raster image, so text inside cannot be selected or searched.",
-      },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. Pages are rendered on the fly and cleared when you close the tab.",
       },
     ],
   },
@@ -589,7 +552,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "300 DPI needs more memory and rendering time.",
       "Locked PDFs cannot be opened.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "How is PNG different from JPG?",
@@ -610,11 +572,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         question: "Does it download as a ZIP?",
         answer:
           "More than one page downloads as a ZIP. A single page downloads directly as a PNG.",
-      },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. Rendering happens locally and nothing is stored.",
       },
     ],
   },
@@ -650,7 +607,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Match image size uses each image's aspect ratio and ignores margins.",
       "PDF output places images on pages without editing image content.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Which formats are supported?",
@@ -711,7 +667,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Targets may not always be reached on already tiny or highly detailed images.",
       "EXIF metadata is stripped when images are re-encoded.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Can I target 100 KB?",
@@ -772,7 +727,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Camera metadata is removed during re-encoding.",
       "HEIC is not supported yet; convert to JPG first.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Which formats are supported?",
@@ -792,11 +746,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         question: "Does conversion affect quality?",
         answer:
           "PNG is lossless. JPG and WebP apply compression based on your quality setting.",
-      },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. Conversion runs locally and files are never stored.",
       },
     ],
   },
@@ -832,7 +781,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "PNG output ignores quality sliders.",
       "EXIF metadata is not carried over.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Does the aspect ratio change?",
@@ -892,7 +840,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Bookmarks and internal links may change after reordering.",
       "Locked PDFs must be unlocked first.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "How do I change the order?",
@@ -952,7 +899,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Content outside the crop box is hidden from view rather than permanently stripped.",
       "Locked PDFs must be unlocked first.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Is hidden content deleted?",
@@ -973,11 +919,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         question: "Can I revert a crop?",
         answer:
           "Your original PDF is never overwritten, so you can always start again from the original file.",
-      },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. Processing stays on your device and files are cleared on tab close.",
       },
     ],
   },
@@ -1013,7 +954,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Converting to JPG fills transparent regions with white.",
       "EXIF metadata is stripped during export.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Can I rotate multiple images at once?",
@@ -1074,14 +1014,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "High error correction improves durability in print but increases pattern density.",
       "Always test-scan before printing in bulk.",
     ],
-    privacy:
-      "QR content is never sent anywhere. Codes are generated when you press the button and cleared when the page closes.",
     faq: [
-      {
-        question: "Are QR codes private?",
-        answer:
-          "A QR code simply encodes the text or link you enter. Anyone who scans it can read that data, so avoid putting secrets inside.",
-      },
       {
         question: "When should I use SVG?",
         answer:
@@ -1136,7 +1069,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "The original background is kept; use Change Background if you need to replace it.",
       "For official submissions, verify specific agency guidelines.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Which print sizes are available?",
@@ -1157,17 +1089,12 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         question: "What is the output format?",
         answer: "High-quality JPG suitable for both online portals and photo printing.",
       },
-      {
-        question: "Are my photos safe?",
-        answer:
-          "Yes. Your photo is never uploaded or stored.",
-      },
     ],
   },
   "pdf-to-word": {
     intro: [
       "Need to edit a PDF but don't have Adobe Acrobat? Utilo extracts all the text from your PDF and arranges it into a Word file (.docx) you can open straight away in Microsoft Word, LibreOffice, or Google Docs.",
-      "Everything runs on your device. No file is sent to a server and no account is required.",
+      "No account or extra app is needed to turn a PDF into Word.",
     ],
     when: [
       {
@@ -1192,10 +1119,9 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
     ],
     limits: [
       "Scanned PDFs that contain only images have no text layer, so the DOCX output will be empty.",
-      "Visual formatting such as tables, columns, and images is not preserved — only text is extracted.",
+      "Visual formatting such as tables, columns, and images is not preserved. Only text is extracted.",
       "One PDF is processed at a time.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Is the PDF-to-Word conversion perfect?",
@@ -1205,12 +1131,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       {
         question: "Why is the downloaded DOCX empty?",
         answer:
-          "The PDF is likely a scanned document — its contents are images, not readable text. Use a PDF with selectable text instead.",
-      },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. The PDF is processed only on your device and is not sent to any server.",
+          "The PDF is likely a scanned document. Its contents are images, not readable text. Use a PDF with selectable text instead.",
       },
       {
         question: "What format is produced?",
@@ -1221,8 +1142,8 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
   },
   "lock-pdf": {
     intro: [
-      "Protect sensitive documents with a password so only authorised people can open them. Ideal for contracts, financial reports, certificates, and other private files.",
-      "Encryption runs entirely on your device. No file ever leaves the browser.",
+      "Protect sensitive documents with a password so only authorised people can open them. Ideal for contracts, financial reports, certificates, and other personal files.",
+      "The same password is required to open the resulting PDF.",
     ],
     when: [
       { title: "Send confidential documents", text: "Lock the PDF before emailing or messaging so only the intended recipient can open it." },
@@ -1234,18 +1155,16 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Enter the open password you want to use.",
       "Enter an owner password to restrict editing (optional).",
       "Press Lock PDF.",
-      "Download the locked PDF and store the password somewhere safe.",
+      "Download the locked PDF and store the password in a password manager.",
     ],
     limits: [
       "PDFs already protected with a password must be unlocked before being locked again.",
       "Encryption uses the standard supported by pdf-lib. For military-grade encryption, use a dedicated tool.",
-      "Keep the password safe — Utilo does not store passwords and cannot recover them.",
+      "The password cannot be recovered. Store it in a password manager.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       { question: "What is the difference between the open password and the owner password?", answer: "The open password is required to read the PDF. The owner password is required to edit, print, or copy its contents." },
-      { question: "Is my password safe?", answer: "Yes. The password is only processed in the browser and is never sent to a server." },
-      { question: "What if I forget the password?", answer: "Utilo does not store passwords. If you forget it, the PDF cannot be reopened through Utilo." },
+      { question: "What if I forget the password?", answer: "Passwords cannot be recovered. If you forget it, the PDF cannot be reopened through Utilo." },
     ],
   },
   "sign-pdf": {
@@ -1280,7 +1199,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Locked or damaged PDFs cannot be processed.",
       "One PDF and one signature image per job.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Is this signature legally valid?",
@@ -1295,17 +1213,12 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       {
         question: "Can I reuse the same signature?",
         answer:
-          "Yes. Keep the image on your device and upload it again for each new document.",
+          "Yes. Save the PNG and upload it again for each new document.",
       },
       {
         question: "Can I sign only certain pages?",
         answer:
           "Yes. Choose all pages, the first page, the last page, or type a range such as 2-3.",
-      },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. The PDF and signature image are used only for this task and are not stored once the page is closed.",
       },
     ],
   },
@@ -1341,7 +1254,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Locked or damaged PDFs cannot be processed.",
       "For legal use, double-check the redaction rules the receiving party requires.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Is the text under a box really gone?",
@@ -1362,11 +1274,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         question: "Can boxes be removed after saving?",
         answer:
           "A box becomes part of the PDF page. To remove it, start again from the original file.",
-      },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. The PDF is used only for this task and is not stored once the page is closed.",
       },
     ],
   },
@@ -1402,7 +1309,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Changing the output format cannot add detail that is not in the original.",
       "Images with transparency are best saved as PNG so the background stays clear.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Which ratios are available?",
@@ -1423,11 +1329,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         question: "Can I crop several images at once?",
         answer:
           "This page processes one image at a time so the preview stays accurate.",
-      },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. The image is used only for this task and is not stored once the page is closed.",
       },
     ],
   },
@@ -1463,13 +1364,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Pages that exist in only one version are flagged as present in a single file.",
       "Neither PDF is modified and nothing is downloaded from this page.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
-      {
-        question: "Are my PDFs uploaded to a server?",
-        answer:
-          "No. Both PDFs are read and rendered on this page. Nothing leaves your device.",
-      },
       {
         question: "How accurate is the comparison?",
         answer:
@@ -1488,7 +1383,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       {
         question: "Can I download the comparison result?",
         answer:
-          "Not yet. The comparison stays on this page. You can copy the visible text excerpts or screenshot it if you need a record.",
+          "Not yet. You can copy the visible text excerpts or screenshot it if you need a record.",
       },
     ],
   },
@@ -1522,9 +1417,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Flattening form fields is permanent in the output file. The values can no longer be reopened from it.",
       "Full flatten also removes links, comments, and page transparency. Keep the original file if you still need them.",
       "Locked or damaged PDFs cannot be flattened.",
-      "Processing runs on your device and never sends the file anywhere.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "What is the difference between the two modes?",
@@ -1545,11 +1438,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         question: "Does text quality change?",
         answer:
           "No. Flattening moves form fields into page content without re-rendering, so text and images stay sharp.",
-      },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. The PDF is used only for this task and is not stored once the page is closed.",
       },
     ],
   },
@@ -1585,7 +1473,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Elements with similar brightness, such as red and green, will look identical after conversion.",
       "Locked or damaged PDFs cannot be processed.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Can text still be copied after conversion?",
@@ -1606,11 +1493,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         question: "Will a colored background disappear?",
         answer:
           "Yes. Every color becomes a brightness level, so a light colored background will appear very light gray or white.",
-      },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. The PDF is processed when you press the button and is not stored once the page is closed.",
       },
     ],
   },
@@ -1646,7 +1528,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Removing metadata does not remove a digital signature attached to the file.",
       "Locked or damaged PDFs cannot have their metadata updated.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Which fields can I edit?",
@@ -1667,11 +1548,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         question: "Can metadata be restored?",
         answer:
           "Yes, as long as you have not overwritten the original. Metadata is only written to a new output file.",
-      },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. Metadata is read and written when you press save, and no file is sent to a server.",
       },
     ],
   },
@@ -1707,12 +1583,11 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Formatting such as bold, italics, or tables is not read because the source is plain text.",
       "Locked or damaged PDFs uploaded as TXT are not processed.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Do I need an account?",
         answer:
-          "No. Everything runs on your device with no account and no upload to a server.",
+          "No. Utilo works without an account.",
       },
       {
         question: "Which paper sizes are available?",
@@ -1729,17 +1604,12 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         answer:
           "Yes. The output contains real text rather than images, so it stays searchable and selectable.",
       },
-      {
-        question: "Are my files safe?",
-        answer:
-          "Yes. The text you type never leaves this page, including the contents of any TXT file you upload.",
-      },
     ],
   },
   "password-generator": {
     intro: [
       "Strong passwords must be random, long, and unique per account. Utilo uses crypto.getRandomValues with rejection sampling so every character is chosen uniformly without modulo bias.",
-      "Generated passwords are never sent to any server and never saved to localStorage.",
+      "Passwords are generated fresh on every click. Copy the result before closing the page; no history is kept.",
     ],
     when: [
       {
@@ -1760,12 +1630,11 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "At least one character set must be selected.",
       "Generated passwords are not saved automatically; store them in a password manager.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
-        question: "Are generated passwords stored or sent anywhere?",
+        question: "How are password characters chosen?",
         answer:
-          "No. Passwords are created locally using crypto.getRandomValues and only exist in memory while this tab is open.",
+          "Each character is picked with crypto.getRandomValues and rejection sampling so the selection is uniform and free of modulo bias.",
       },
     ],
   },
@@ -1791,12 +1660,11 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
     limits: [
       "Maximum 2,000,000 characters and 128 nesting levels.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
-        question: "Is my JSON sent to a server?",
+        question: "What happens if the JSON is invalid?",
         answer:
-          "No. Parsing and formatting finish without sending anything to a server.",
+          "The formatter shows an error message so the broken syntax can be fixed right away.",
       },
     ],
   },
@@ -1823,7 +1691,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Maximum input length is 500,000 characters.",
       "JWT Inspector only decodes header and payload; signature verification must still be done on your server.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Does JWT Inspector verify the signature?",
@@ -1855,19 +1722,17 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Maximum file size is 200 MB per check.",
       "SHA-1 is included only for legacy checksum compatibility and is not collision-resistant.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
-        question: "Is my file uploaded when hashing?",
+        question: "Which hash algorithms are available?",
         answer:
-          "No. The file is read locally and the hash is computed with crypto.subtle.digest.",
+          "SHA-256, SHA-384, and SHA-512. SHA-1 is included only for legacy checksum compatibility.",
       },
     ],
   },
   "word-counter": {
     intro: [
       "Paste or type text into the area below and Utilo instantly counts words, characters, sentences, paragraphs, and lines.",
-      "Text is never sent to any server.",
     ],
     when: [
       {
@@ -1888,12 +1753,11 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Maximum 100,000 characters.",
       "Sentence counting uses periods, exclamation marks, and question marks as delimiters.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
-        question: "Is my text saved anywhere?",
+        question: "Are spaces counted?",
         answer:
-          "No. Text is never sent to any server.",
+          "Yes. The character count includes spaces, while words are separated by spaces and line breaks.",
       },
     ],
   },
@@ -1921,11 +1785,11 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Maximum 100,000 characters.",
       "Title Case capitalises every word including conjunctions.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
-        question: "Is text sent to a server?",
-        answer: "No. Values are calculated without sending data to a server.",
+        question: "Can I choose the time zone?",
+        answer:
+          "Yes. Times appear in your local time zone and UTC so results can be matched against logs.",
       },
     ],
   },
@@ -1953,7 +1817,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Supports timestamps up to year 9999.",
       "Negative timestamps (before 1970) are not supported.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "What is the difference between seconds and milliseconds?",
@@ -1964,7 +1827,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
   },
   "color-converter": {
     intro: [
-      "Enter a colour in HEX, RGB, or HSL and see the equivalent values in the other formats instantly. All conversions are calculated without sending data.",
+      "Enter a colour in HEX, RGB, or HSL and see the equivalent values in the other formats instantly.",
       "Handy for web designers moving between Figma, Tailwind CSS, and CSS code.",
     ],
     when: [
@@ -1986,7 +1849,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Only solid RGB colours are supported. Alpha/opacity is not converted.",
       "HSL values are rounded to whole numbers.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Does it support oklch or lch?",
@@ -2014,9 +1876,8 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Temperature uses accurate affine conversion, not just a multiplication factor.",
       "Precision is limited by the browser's standard 64-bit floating point.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
-      { question: "Is data sent to a server?", answer: "No. No data is sent to a server." },
+      { question: "Which colour formats are supported?", answer: "HEX, RGB, and HSL. Each format shows the equivalent values ready to copy." },
     ],
   },
   "percent-calc": {
@@ -2038,7 +1899,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "A total value of zero cannot be used as a divisor.",
       "A starting value of zero cannot be used for percentage change calculations.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       { question: "Can I calculate more than one thing at a time?", answer: "Not yet. Each calculation is done one at a time. Switch the mode and values for a different calculation." },
     ],
@@ -2046,7 +1906,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
   "lorem-ipsum": {
     intro: [
       "Generate Lorem Ipsum dummy text for designs, prototypes, layout testing, or development. A live preview updates as you change settings.",
-      "Three formats are available: paragraphs, sentences, or words. All text is generated locally.",
+      "Three formats are available: paragraphs, sentences, or words. The preview updates live as you change settings.",
     ],
     when: [
       { title: "UI design mockups", text: "Fill text areas with dummy content before real content is available." },
@@ -2063,7 +1923,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Maximum 50 paragraphs, 200 sentences, or 2,000 words per generation.",
       "Text is generated from a classic Latin word pool and is not meaningful content.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       { question: "Is the text different every time?", answer: "Press Regenerate to get a new variation with the same settings." },
     ],
@@ -2071,7 +1930,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
   "table-to-csv": {
     intro: [
       "Have data in Excel or Google Sheets that needs to be a CSV? Just select and copy the whole table, paste it here, and download the result as CSV.",
-      "No Excel install, no Google account needed. Everything runs in the browser.",
+      "No Excel install or Google account needed. Paste the table and download CSV.",
     ],
     when: [
       { title: "Export Sheets data to another system", text: "Many systems accept data imports as CSV. Convert your Sheets table in one step." },
@@ -2081,15 +1940,14 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
     steps: [
       "Copy data from Excel or Google Sheets.",
       "Paste into the text area.",
-      "Check the table preview — adjust the delimiter if needed.",
+      "Check the table preview, then adjust the delimiter if needed.",
       "Enter a file name.",
       "Press Download CSV.",
     ],
     limits: [
       "Very large tables (more than 100,000 rows) may slow down the browser.",
-      "Special cell formats like colours or formulas are not preserved — only the text values.",
+      "Special cell formats like colours or formulas are not preserved. Only the text values are kept.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       { question: "How do I copy from Excel?", answer: "Select the cells you want to convert, press Ctrl+C, then paste into the Utilo text area." },
       { question: "Why does my data look garbled?", answer: "Try changing the delimiter from Auto to Tab or Comma to match your source data." },
@@ -2127,12 +1985,11 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Upload mode removes white backgrounds automatically; coloured backgrounds are not removed.",
       "This is not a certified electronic signature (it has no cryptographic certificate).",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
-        question: "Is my signature sent to a server?",
+        question: "What image format is produced?",
         answer:
-          "No. The image is never uploaded and never sent anywhere.",
+          "A transparent PNG, so the signature can be placed on documents without a background box.",
       },
       {
         question: "How do I use the PNG in a PDF?",
@@ -2170,12 +2027,10 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
     limits: [
       "Resumes use standard PDF fonts, so characters outside the Latin alphabet such as emoji and non-Latin scripts are simplified.",
       "The preview follows the paper width. The exact page count appears once the PDF is built.",
-      "Your details are kept as a draft on this device. Use the Clear draft button on a shared computer.",
-      "The photo is cropped into a circle and kept only as a draft. It is never sent anywhere.",
+      "Details are saved automatically as a draft. Use the Clear draft button to empty the form.",
+      "The photo is cropped into a circle for the resume preview.",
       "This resume is not a hiring assessment. The content and order remain your decision.",
     ],
-    privacy:
-      "Your resume details are kept as a draft on this device so they survive a page reload. The PDF is built when you press the button and is not stored after the session ends.",
     faq: [
       {
         question: "Can I edit the resume again?",
@@ -2229,11 +2084,9 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Invoices use standard PDF fonts, so characters outside the Latin alphabet such as emoji and non-Latin scripts are simplified.",
       "The preview follows the paper width. The exact page count appears once the PDF is built.",
       "Amounts are calculated from the numbers you enter. Thousand separators are ignored, so 1,500,000 and 1500000 are treated the same.",
-      "Your details are kept as a draft on this device. Use the Clear draft button on a shared computer.",
+      "Details are saved automatically as a draft. Use the Clear draft button to empty the form.",
       "This invoice is not an official tax document. The content and format remain your decision.",
     ],
-    privacy:
-      "Your invoice details are kept as a draft on this device so they survive a page reload. The PDF is built when you press the button and is not stored after the session ends.",
     faq: [
       {
         question: "Can I edit the invoice again?",
@@ -2260,7 +2113,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
   "unlock-pdf": {
     intro: [
       "Have a locked PDF you want to remove protection from for easier access? Enter the correct password and Utilo produces an unlocked copy.",
-      "Everything runs on your device. The PDF and password are never sent to a server.",
+      "The same password is required to open the resulting PDF.",
     ],
     when: [
       { title: "Open an old PDF you kept locked", text: "If you still remember the password, remove protection so you don't need to type it every time." },
@@ -2274,14 +2127,12 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Download the unlocked PDF.",
     ],
     limits: [
-      "You must know the correct password — Utilo cannot guess or brute-force passwords.",
+      "You must know the correct password. Utilo cannot guess or brute-force passwords.",
       "PDFs without protection do not need to be processed here.",
       "One PDF is processed at a time.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       { question: "Can Utilo open a PDF without a password?", answer: "No. Utilo requires the correct password. This is not a password cracking tool." },
-      { question: "Is my password sent to a server?", answer: "No. The password is processed only in the browser and never leaves your device." },
       { question: "What happens if the password is wrong?", answer: "The process fails and Utilo shows an error message. Try again with the correct password." },
     ],
   },
@@ -2316,7 +2167,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Duplicates are matched exactly after trailing edge spaces are trimmed.",
       "All rules are enabled by default. Turn one off if those lines need to stay.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Can I change the line order?",
@@ -2338,7 +2188,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
   "compare-text": {
     intro: [
       "Comparing two versions of a document, note, or snippet by eye makes it easy to miss small edits. Utilo marks what was added and removed, and keeps matching parts visible for context.",
-      "Use line mode for code and lists, or word mode for paragraphs. Every comparison runs in your browser without sending your text anywhere.",
+      "Use line mode for code and lists, or word mode for paragraphs. Differences appear side by side as you type.",
     ],
     when: [
       {
@@ -2366,7 +2216,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "The comparison marks additions and removals; it does not detect moved blocks.",
       "Texts with very different lengths still compare, but the output can be long and dense.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "What is the difference between line and word mode?",
@@ -2374,9 +2223,9 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
           "Line mode compares whole lines and shows old and new line numbers. Word mode marks changed words inside paragraphs, underlining additions and striking through removals.",
       },
       {
-        question: "Is my text sent to a server?",
+        question: "Does the comparison keep unchanged lines?",
         answer:
-          "No. The comparison runs in your browser and your text is never stored or uploaded.",
+          "Yes. Matching parts stay visible as context so additions and removals are easy to locate.",
       },
       {
         question: "Can I copy a summary of the differences?",
@@ -2416,7 +2265,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "PNG is saved without its color profile (ICC) so the file is completely clean.",
       "Recognized metadata includes EXIF, GPS, XMP, comments, PNG text, timestamps, and ICC profiles. Anything outside that list is gone too because the image is rewritten.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Is GPS location really removed?",
@@ -2437,7 +2285,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
   },
   "scan-qr": {
     intro: [
-      "QR codes in screenshots, packaging photos, or posters can be read without uploading the image to an outside service. Utilo scans images in your browser with jsQR.",
+      "QR codes in screenshots, packaging photos, or posters can be read straight from the image. Utilo scans the pattern with jsQR.",
       "Pick a JPG, PNG, or WebP image, then copy the text, download it as .txt, or open it directly when it contains an http or https link.",
     ],
     when: [
@@ -2465,12 +2313,11 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Large images are scaled down automatically and small images are enlarged several times so the QR code is readable.",
       "One image per run, up to 25 MB.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
-        question: "Is my image sent to a server?",
+        question: "Which image formats are supported?",
         answer:
-          "No. Decoding runs entirely in your browser and neither the image nor the QR content is sent anywhere.",
+          "JPG, PNG, and WebP. One image is scanned per run, up to 25 MB.",
       },
       {
         question: "Why is my QR code not detected?",
@@ -2514,7 +2361,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "The reference date for age must be on or after the birth date.",
       "A February 29 birthday falls on February 28 in non-leap years.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Are weekends excluded?",
@@ -2527,9 +2373,9 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
           "The result is February 28 in a regular year or February 29 in a leap year, following the number of days in the target month.",
       },
       {
-        question: "Are the dates I enter stored?",
+        question: "Are public holidays counted?",
         answer:
-          "No. Calculations run in your browser and dates are never sent to a server.",
+          "Yes, every calendar day is counted. Subtract public holidays yourself if you need working days.",
       },
     ],
   },
@@ -2563,7 +2409,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Input accepts comma or dot decimals, including Indonesian-style thousands separators.",
       "Results are shown with up to two decimal places and no currency symbol.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Are stacked discounts added together?",
@@ -2613,7 +2458,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "BMI does not distinguish muscle from fat, and adult categories do not apply to children, teens, pregnant people, or athletes.",
       "The result is a rough estimate, not a medical diagnosis.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "How is BMI calculated?",
@@ -2626,9 +2470,9 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
           "No. BMI does not distinguish muscle from fat and does not apply to children, teens, pregnant people, or athletes. Talk to a health professional for a proper assessment.",
       },
       {
-        question: "Is my weight and height data stored?",
+        question: "Which BMI categories are used?",
         answer:
-          "No. Calculations run in your browser and your data is never sent to a server.",
+          "The categories follow the WHO adult ranges: underweight, normal, overweight, and obese. The result is a general guide, not a medical diagnosis.",
       },
     ],
   },
@@ -2637,11 +2481,6 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
 };
 
 export const HOME_FAQ_EN: FaqItem[] = [
-  {
-    question: "Are my files safe?",
-    answer:
-      "Yes. Files are processed only for what you ask Utilo to do, and are never stored or shared.",
-  },
   {
     question: "Is Utilo free?",
     answer:

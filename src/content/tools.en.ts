@@ -193,7 +193,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     h1: "Convert image formats without the hassle.",
     seoTitle: "Convert Images: JPG, PNG, WebP",
     seoDescription:
-      "Batch convert images between JPG, PNG, and WebP on your device. Download one file or ZIP.",
+      "Batch convert images between JPG, PNG, and WebP. Download one file or ZIP.",
   },
   "resize-image": {
     name: "Resize Image",
@@ -257,7 +257,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     detail: "Set an open password and an optional owner password. The locked PDF cannot be opened without the correct password.",
     h1: "Lock a PDF with a password.",
     seoTitle: "Lock PDF with Password Online",
-    seoDescription: "Add password protection to a PDF so it cannot be opened by anyone without the password. Processed on your device, no file is uploaded.",
+    seoDescription: "Add password protection to a PDF so it cannot be opened by anyone without the password.",
   },
   "crop-image": {
     name: "Crop Image",
@@ -334,7 +334,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     h1: "Generate strong, cryptographically random passwords.",
     seoTitle: "Secure Random Password Generator",
     seoDescription:
-      "Generate strong random passwords locally using crypto.getRandomValues with real entropy scoring.",
+      "Generate strong random passwords using crypto.getRandomValues with real entropy scoring.",
   },
   "json-formatter": {
     name: "JSON Formatter & Validator",
@@ -345,7 +345,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     h1: "Format and validate JSON cleanly.",
     seoTitle: "JSON Formatter & Validator",
     seoDescription:
-      "Format, minify, sort keys, and validate JSON locally with size and nesting depth safeguards.",
+      "Format, minify, sort keys, and validate JSON with size and nesting depth safeguards.",
   },
   "base64-url": {
     name: "Base64, URL & JWT",
@@ -356,7 +356,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     h1: "Encode, decode Base64, URL, and inspect JWTs.",
     seoTitle: "UTF-8 Base64, URL Encoder & JWT Inspector",
     seoDescription:
-      "Encode and decode UTF-8 Base64, URL strings, and inspect JWT headers and payloads locally.",
+      "Encode and decode UTF-8 Base64, URL strings, and inspect JWT headers and payloads.",
   },
   "hash-generator": {
     name: "Hash & Checksum Generator",
@@ -367,7 +367,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     h1: "Compute SHA-256/512 hashes and verify file checksums.",
     seoTitle: "SHA-256 Hash Generator & Checksum Verifier",
     seoDescription:
-      "Compute SHA-256, SHA-384, and SHA-512 hashes for text or local files and compare checksums securely.",
+      "Compute SHA-256, SHA-384, and SHA-512 hashes for text or local files and compare checksums.",
   },
   "word-counter": {
     name: "Word Counter",
@@ -495,7 +495,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     detail: "Enter the correct password and Utilo produces a new PDF with no password.",
     h1: "Remove the password from a PDF.",
     seoTitle: "Remove PDF Password Online",
-    seoDescription: "Strip password protection from a PDF. Enter the correct password and download an unlocked version. Processed on your device.",
+    seoDescription: "Strip password protection from a PDF. Enter the correct password and download an unlocked version.",
   },
   "clean-text": {
     name: "Clean Text",
@@ -507,7 +507,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     h1: "Clean messy text into something tidy.",
     seoTitle: "Clean Text Online: Remove Duplicates & Extra Spaces",
     seoDescription:
-      "Clean text in your browser: remove duplicate and blank lines, collapse extra spaces, strip invisible characters, sort lines. Free, no upload.",
+      "Clean text: remove duplicate and blank lines, collapse extra spaces, strip invisible characters, sort lines. Free, no account required.",
   },
   "compare-text": {
     name: "Compare Text",
@@ -519,7 +519,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     h1: "Compare two texts and find the differences.",
     seoTitle: "Compare Text Online: Line & Word Diff",
     seoDescription:
-      "Compare two texts to see additions, removals, and unchanged parts by line or by word. Runs in your browser without uploading your text.",
+      "Compare two texts to see additions, removals, and unchanged parts by line or by word.",
   },
   "remove-photo-metadata": {
     name: "Remove Photo Metadata",
@@ -531,18 +531,18 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     h1: "Remove metadata and GPS location from photos.",
     seoTitle: "Remove Photo Metadata: EXIF & GPS Online",
     seoDescription:
-      "Inspect and remove EXIF, GPS location, XMP, comments, and color profiles from JPG, PNG, or WebP photos. Processed in your browser, no upload.",
+      "Inspect and remove EXIF, GPS location, XMP, comments, and color profiles from JPG, PNG, or WebP photos.",
   },
   "scan-qr": {
     name: "QR Code Reader",
     wordmark: "QR reader",
-    description: "Decode QR codes from JPG, PNG, or WebP images offline.",
+    description: "Decode QR codes from JPG, PNG, or WebP images.",
     detail:
       "Upload a screenshot or photo of a QR code and see its text. http or https links can be opened directly.",
     h1: "Read QR codes from an image.",
     seoTitle: "QR Code Reader Online from Images",
     seoDescription:
-      "Scan and decode QR codes from JPG, PNG, or WebP images. Copy or download the text. Processed in your browser with no upload.",
+      "Scan and decode QR codes from JPG, PNG, or WebP images. Copy or download the text.",
   },
   "date-calculator": {
     name: "Date Calculator",
@@ -554,7 +554,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     h1: "Calculate date differences, add days, and age.",
     seoTitle: "Date Calculator Online: Difference, Add, Age",
     seoDescription:
-      "Calculate the difference between two dates, add or subtract days, weeks, months, or years, and work out age from a birth date. Accurate and browser-based.",
+      "Calculate the difference between two dates, add or subtract days, weeks, months, or years, and work out age from a birth date.",
   },
   "discount-calculator": {
     name: "Discount Calculator",
@@ -576,7 +576,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     h1: "Calculate BMI and a healthy weight range.",
     seoTitle: "BMI Calculator Online: Body Mass Index & Healthy Range",
     seoDescription:
-      "Calculate BMI from your weight and height, see the WHO category, healthy weight range, and how far you are from it. Free in your browser.",
+      "Calculate BMI from your weight and height, see the WHO category, healthy weight range, and how far you are from it.",
   },
   ...OFFICE_TOOLS_EN,
   ...CREATIVE_TOOLS_EN,

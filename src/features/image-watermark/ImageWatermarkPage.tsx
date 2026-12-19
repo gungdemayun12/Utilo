@@ -1,4 +1,4 @@
-import { ShieldCheck, Stamp } from "lucide-react";
+import { Info, Stamp } from "lucide-react";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { CheckField } from "../../components/creative/CheckField";
 import { ColorControl } from "../../components/creative/ColorControl";
@@ -116,7 +116,6 @@ export function ImageWatermarkPage() {
     [stored],
   );
   const [previewId, setPreviewId] = useState("");
-
   const files = filesPicker.files;
   const processing = job.isProcessing;
   const previewFile =
@@ -343,8 +342,8 @@ export function ImageWatermarkPage() {
       label: settings.mode === "text" ? t("Teks", "Text") : t("Logo", "Logo"),
       value:
         settings.mode === "text"
-          ? settings.text.trim() || "—"
-          : logoFile?.name ?? "—",
+          ? settings.text.trim() || "-"
+          : logoFile?.name ?? "-",
       title: settings.mode === "text" ? settings.text : logoFile?.name,
     },
     {
@@ -359,7 +358,7 @@ export function ImageWatermarkPage() {
     { label: t("Format", "Format"), value: formatLabel },
     {
       label: t("Gambar", "Images"),
-      value: files.length > 0 ? formatCount(files.length) : "—",
+      value: files.length > 0 ? formatCount(files.length) : "-",
     },
   ];
 
@@ -494,7 +493,10 @@ export function ImageWatermarkPage() {
             </div>
 
             {files.length > 0 && previewFile ? (
-              <div className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5">
+              <div
+                data-workbench-preview
+                className="rounded-panel border border-paper-200 bg-surface p-4 shadow-card md:p-5"
+              >
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <h3 className="text-sm font-medium text-paper-900">
                     {t("Pratinjau watermark", "Watermark preview")}
@@ -548,16 +550,16 @@ export function ImageWatermarkPage() {
               </div>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Gambar dan logo watermark diproses di browser dan tidak diunggah ke server. File asli tidak diubah.",
-                    "Images and watermark logos are processed in your browser and never uploaded to a server. Original files are untouched.",
+                    "Watermark ditempel ke salinan gambar sesuai posisi, ukuran, dan opacity pratinjau. File asli tidak diubah.",
+                    "The watermark is placed on a copy of the image to match the preview's position, size, and opacity. Original files are untouched.",
                   )}
                 </p>
               </div>
@@ -1084,9 +1086,13 @@ export function ImageWatermarkPage() {
         }
       />
 
-      {files.length > 0 && !processing && !job.result ? (
+      {!processing && !job.result ? (
         <StickyActionBar
-          countLabel={`${formatCount(files.length)} ${t("gambar", "images")} / ${modeLabel} / ${formatLabel}`}
+          countLabel={
+            files.length > 0
+              ? `${formatCount(files.length)} ${t("gambar", "images")} / ${modeLabel} / ${formatLabel}`
+              : t("Pilih gambar dulu", "Select images first")
+          }
           buttonLabel={t("Beri watermark", "Add watermark")}
           onClick={handleProcess}
           disabled={!canProcess}

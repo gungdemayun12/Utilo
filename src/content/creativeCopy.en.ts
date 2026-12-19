@@ -1,14 +1,11 @@
 import type { ToolCopy } from "./toolCopy";
 import type { CreativeToolId } from "./creativeTools";
 
-const PRIVACY_NOTE_EN =
-  "Utilo does not store your files after processing finishes. Results are only available while this tab stays open, and your original file is never modified.";
-
 export const CREATIVE_TOOL_COPY_EN: Record<CreativeToolId, ToolCopy> = {
   "twibbon-maker": {
     intro: [
       "Twibbons are used for campaigns, graduations, seminars, and community events so everyone's profile photo looks uniform. Utilo layers a transparent frame over your photo without a design app, and includes built-in frames if you do not have your own PNG yet.",
-      "Upload a photo, add a PNG frame if you have one, then adjust position, zoom, rotation, and canvas size until it fits. Everything runs in your browser and the result downloads as a transparent PNG or a JPG.",
+      "Upload a photo, add a PNG frame if you have one, then adjust position, zoom, rotation, and canvas size until it fits. The result downloads as a transparent PNG or a JPG.",
     ],
     when: [
       {
@@ -37,12 +34,11 @@ export const CREATIVE_TOOL_COPY_EN: Record<CreativeToolId, ToolCopy> = {
       "A custom frame works best as a transparent PNG so the photo stays visible.",
       "A transparent background is only saved with PNG; JPG always uses the solid background color.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
-        question: "Is my PNG frame uploaded?",
+        question: "Does the PNG frame need to be transparent?",
         answer:
-          "No. The photo and frame are only read on your device and drawn onto a browser canvas. No file is sent to a server.",
+          "Ideally yes. Transparent areas let the photo show through behind the frame.",
       },
       {
         question: "Can I make a twibbon without a PNG frame?",
@@ -64,7 +60,7 @@ export const CREATIVE_TOOL_COPY_EN: Record<CreativeToolId, ToolCopy> = {
   "photo-collage": {
     intro: [
       "Collages and photostrips are a fast way to sum up many moments in one image. Utilo arranges your photos into a tidy grid with color themes and pattern backgrounds you can change, including floral, minimal, and film styles.",
-      "Choose a grid layout or set your own columns and rows up to 16 cells, then add a title, name, caption, and date. Everything is processed in your browser and downloads as PNG or JPG.",
+      "Choose a grid layout or set your own columns and rows up to 16 cells, then add a title, name, caption, and date. The result downloads as PNG or JPG.",
     ],
     when: [
       {
@@ -93,7 +89,6 @@ export const CREATIVE_TOOL_COPY_EN: Record<CreativeToolId, ToolCopy> = {
       "Custom canvas sizes range from 256–4096 px per side.",
       "If there are more photos than cells, only the first photos in order are used.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Can I adjust each photo separately?",
@@ -119,7 +114,7 @@ export const CREATIVE_TOOL_COPY_EN: Record<CreativeToolId, ToolCopy> = {
   },
   "image-to-gif": {
     intro: [
-      "GIFs are handy for small animations, stickers, step guides, or sequences of image jokes. Utilo turns a stack of images into an animated GIF right in your browser without uploading anything to a server.",
+      "GIFs are handy for small animations, stickers, step guides, or sequences of image jokes. Utilo turns a stack of images into an animated GIF.",
       "Set frame order and per-frame durations if they need to differ, choose the output size, color count, background, and how many times the animation loops. The preview plays live on the page before you download the .gif file.",
     ],
     when: [
@@ -149,7 +144,6 @@ export const CREATIVE_TOOL_COPY_EN: Record<CreativeToolId, ToolCopy> = {
       "Output sides range from 32–1600 px; color counts are 64, 128, or 256.",
       "GIFs use a limited color palette, so smooth gradients can show banding.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Can every frame have a different duration?",
@@ -205,7 +199,6 @@ export const CREATIVE_TOOL_COPY_EN: Record<CreativeToolId, ToolCopy> = {
       "Very long text can be clipped or push the body block down; keep sentences concise when needed.",
       "Only PNG and JPG formats are available for cards.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "How many themes are available?",
@@ -225,7 +218,7 @@ export const CREATIVE_TOOL_COPY_EN: Record<CreativeToolId, ToolCopy> = {
       {
         question: "Do script fonts need an internet connection?",
         answer:
-          "No. All available fonts are bundled with this page so cards can still be made offline.",
+          "No. All available fonts are bundled with this page.",
       },
     ],
   },
@@ -261,7 +254,6 @@ export const CREATIVE_TOOL_COPY_EN: Record<CreativeToolId, ToolCopy> = {
       "Logo mode works best with a transparent PNG logo, though JPG can also be used.",
       "WebP output depends on browser canvas support.",
     ],
-    privacy: PRIVACY_NOTE_EN,
     faq: [
       {
         question: "Do dimensions or image quality change?",

@@ -196,7 +196,7 @@ export function PercentCalcPage() {
                       {result.ok ? (
                         result.formatted
                       ) : (
-                        <span className="text-lg font-normal text-paper-400">—</span>
+                        <span className="text-lg font-normal text-paper-500">-</span>
                       )}
                     </p>
                     {result.ok ? (
@@ -212,7 +212,7 @@ export function PercentCalcPage() {
                       type="button"
                       onClick={() => void handleCopy()}
                       aria-label={copied ? t("Disalin", "Copied") : t("Salin hasil", "Copy result")}
-                      className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control border border-paper-400 px-3 text-xs text-paper-600 transition-colors hover:bg-paper-100 shrink-0"
+                      className="inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-control border border-paper-500 px-3 text-xs text-paper-600 transition-colors hover:bg-paper-100 shrink-0"
                     >
                       {copied ? (
                         <Check className="h-3.5 w-3.5" aria-hidden="true" />
@@ -226,16 +226,16 @@ export function PercentCalcPage() {
               </div>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
                 <Percent
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Tidak ada data yang dikirim ke server. Langkah penghitungan ditampilkan di bawah hasil.",
-                    "Nothing is sent to a server. The calculation steps are shown below the result.",
+                    "Langkah penghitungan ditampilkan di bawah hasil.",
+                    "The calculation steps are shown below the result.",
                   )}
                 </p>
               </div>

@@ -14,7 +14,7 @@ type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
 
 const VARIANTS: Record<Variant, string> = {
   primary:
-    "bg-accent-solid text-white hover:bg-accent-solid-hover active:bg-accent-solid-active border border-transparent",
+    "bg-accent-solid text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.14)] hover:bg-accent-solid-hover active:bg-accent-solid-active border border-transparent",
   secondary:
     "bg-surface text-paper-900 border border-paper-500 hover:bg-paper-100 active:bg-paper-200",
   ghost:

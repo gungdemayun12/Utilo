@@ -17,12 +17,6 @@ export const ROUTE_SEO = {
       "Kompres PDF ke 200 KB, gabung PDF, putar halaman, ubah gambar jadi PDF, plus alat utilitas untuk teks, angka, dan konversi. Gratis dan tanpa akun.",
     path: "/",
   },
-  privacy: {
-    title: "Kebijakan Privasi Utilo",
-    description:
-      "Cara Utilo menangani file dan data, apa yang disimpan, dan bagaimana hasil proses dikelola.",
-    path: "/privasi",
-  },
   terms: {
     title: "Syarat Penggunaan Utilo",
     description:
@@ -49,12 +43,6 @@ const ROUTE_SEO_EN: Record<keyof typeof ROUTE_SEO, RouteSeo> = {
     description:
       "Compress PDFs to 200 KB, merge PDFs, rotate pages, turn images into PDFs, plus utility tools for text, numbers, and conversions. Free, with no account required.",
     path: "/",
-  },
-  privacy: {
-    title: "Utilo Privacy Policy",
-    description:
-      "How Utilo handles your files and preferences, what stays local, and how processed outputs work.",
-    path: "/privasi",
   },
   terms: {
     title: "Utilo Terms of Use",

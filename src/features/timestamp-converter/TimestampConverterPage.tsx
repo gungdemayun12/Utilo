@@ -235,16 +235,16 @@ export function TimestampConverterPage() {
               </div>
             </div>
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
                 <Timer
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
                   {t(
-                    "Waktu diambil dari perangkatmu. Tidak ada data yang dikirim ke server.",
-                    "Time is taken from your device. Nothing is sent to a server.",
+                    "Waktu ditampilkan dalam zona waktu lokal dan UTC agar hasil bisa dicocokkan dengan log.",
+                    "Times appear in your local time zone and UTC so results can be matched against logs.",
                   )}
                 </p>
               </div>

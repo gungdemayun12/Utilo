@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react";
+import { Info } from "lucide-react";
 import { useCallback, useMemo, useState } from "react";
 import { Dropzone } from "../../components/files/Dropzone";
 import { FileList } from "../../components/files/FileList";
@@ -429,10 +429,10 @@ export function WordExtractPage() {
               </div>
             ) : null}
 
-            <div className="rounded-card border border-paper-200 bg-paper-100 p-4">
+            <div className="rounded-card border border-paper-300 bg-paper-100 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck
-                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-600"
+                <Info
+                  className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent-700"
                   aria-hidden="true"
                 />
                 <p className="text-xs leading-relaxed text-paper-600">
@@ -530,8 +530,8 @@ export function WordExtractPage() {
               ) : !prepared ? (
                 <WorkbenchNote>
                   {t(
-                    "Penyiapan mengubah DOCX ke PDF di perangkatmu dan menunjukkan jumlah halaman.",
-                    "Preparation converts the DOCX to PDF on your device and shows how many pages it has.",
+                    "Penyiapan mengubah DOCX ke PDF lalu menunjukkan jumlah halaman.",
+                    "Preparation converts the DOCX to PDF and shows how many pages it has.",
                   )}
                 </WorkbenchNote>
               ) : rangeParse.error ? (

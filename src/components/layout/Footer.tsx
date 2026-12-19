@@ -14,34 +14,39 @@ const THEME_OPTIONS: {
   { id: "dark", icon: Moon, labelId: "Gelap", labelEn: "Dark" },
 ];
 
+const FOOTER_FOCUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-spot-accent";
+
 export function Footer() {
   const year = new Date().getFullYear();
   const { theme, setTheme } = useTheme();
   const { locale, setLocale, t } = useLocale();
 
   const footerLinks = [
-    { href: "/#alat", label: t("Alat", "Tools") },
-    { href: "/privasi", label: t("Privasi", "Privacy") },
-    { href: "/syarat", label: t("Syarat", "Terms") },
+    { href: "/#alat", label: t("Semua alat", "All tools") },
     { href: "/tentang", label: t("Tentang", "About") },
+    { href: "/syarat", label: t("Syarat & ketentuan", "Terms") },
   ];
 
   return (
-    <footer className="mt-16 border-t border-paper-200 bg-paper-50 md:mt-24">
-      <div className="container-page py-10 md:py-12">
-        <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <footer className="mt-20 border-t border-paper-200 bg-spot text-spot-ink md:mt-28">
+      <div className="container-page py-12 md:py-16">
+        <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-12">
           <div>
             <Link
               to="/"
-              className="inline-flex items-baseline rounded-control focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+              className={`inline-flex min-h-11 items-center rounded-control ${FOOTER_FOCUS}`}
               aria-label={t("Utilo, kembali ke beranda", "Utilo, back to home")}
             >
-              <span className="font-display text-2xl leading-none text-paper-900">
+              <span className="font-display text-[34px] leading-none text-spot-ink">
                 utilo
               </span>
-              <span className="ml-0.5 h-1.5 w-1.5 rounded-full bg-accent-500" aria-hidden="true" />
+              <span
+                className="ml-1 h-2 w-2 rounded-full bg-spot-accent"
+                aria-hidden="true"
+              />
             </Link>
-            <p className="mt-2 max-w-md text-sm text-paper-600">
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-spot-muted">
               {t(
                 "PDF dan gambar, tanpa ribet. Alat dokumen untuk kerja sehari-hari.",
                 "PDF and images, without the fuss. Document tools for everyday work.",
@@ -51,13 +56,13 @@ export function Footer() {
 
           <nav
             aria-label={t("Navigasi footer", "Footer navigation")}
-            className="flex flex-wrap gap-x-5 gap-y-2"
+            className="flex flex-col items-start gap-1 sm:flex-row sm:gap-6"
           >
             {footerLinks.map((link) => (
               <Link
                 key={link.href}
                 to={link.href}
-                className="inline-flex min-h-11 items-center text-sm text-paper-600 transition-colors duration-150 hover:text-paper-900"
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-control text-sm font-medium text-spot-ink transition-colors duration-150 hover:text-spot-accent sm:justify-start ${FOOTER_FOCUS}`}
               >
                 {link.label}
               </Link>
@@ -65,11 +70,11 @@ export function Footer() {
           </nav>
         </div>
 
-        <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-paper-200 pt-5">
+        <div className="mt-10 flex flex-wrap items-center gap-3 border-t border-spot-line pt-6">
           <div
             role="group"
             aria-label={t("Pilih tema tampilan", "Choose color theme")}
-            className="inline-flex flex-wrap items-center gap-1 rounded-control border border-paper-300 bg-surface p-1"
+            className="inline-flex flex-wrap items-center gap-1 rounded-control border border-spot-line bg-spot-raised p-1"
           >
             {THEME_OPTIONS.map((option) => {
               const Icon = option.icon;
@@ -81,10 +86,10 @@ export function Footer() {
                   onClick={() => setTheme(option.id)}
                   aria-pressed={active}
                   className={[
-                    "inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-[6px] px-2.5 text-xs font-medium transition-colors duration-150",
+                    `inline-flex min-h-11 items-center gap-1.5 rounded-[6px] px-2.5 text-xs font-medium transition-colors duration-150 ${FOOTER_FOCUS}`,
                     active
-                      ? "bg-paper-900 text-paper-50"
-                      : "text-paper-600 hover:text-paper-900",
+                      ? "bg-spot-ink text-spot"
+                      : "text-spot-muted hover:bg-spot-line/60 hover:text-spot-ink",
                   ].join(" ")}
                 >
                   <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -97,17 +102,17 @@ export function Footer() {
           <div
             role="group"
             aria-label={t("Pilih bahasa", "Choose language")}
-            className="inline-flex items-center gap-1 rounded-control border border-paper-300 bg-surface p-1"
+            className="inline-flex items-center gap-1 rounded-control border border-spot-line bg-spot-raised p-1"
           >
             <button
               type="button"
               onClick={() => setLocale("id")}
               aria-pressed={locale === "id"}
               className={[
-                "inline-flex min-h-9 cursor-pointer items-center rounded-[6px] px-2.5 text-xs font-medium transition-colors duration-150",
+                `inline-flex min-h-11 items-center rounded-[6px] px-2.5 text-xs font-medium transition-colors duration-150 ${FOOTER_FOCUS}`,
                 locale === "id"
-                  ? "bg-paper-900 text-paper-50"
-                  : "text-paper-600 hover:text-paper-900",
+                  ? "bg-spot-ink text-spot"
+                  : "text-spot-muted hover:bg-spot-line/60 hover:text-spot-ink",
               ].join(" ")}
             >
               Indonesia
@@ -117,10 +122,10 @@ export function Footer() {
               onClick={() => setLocale("en")}
               aria-pressed={locale === "en"}
               className={[
-                "inline-flex min-h-9 cursor-pointer items-center rounded-[6px] px-2.5 text-xs font-medium transition-colors duration-150",
+                `inline-flex min-h-11 items-center rounded-[6px] px-2.5 text-xs font-medium transition-colors duration-150 ${FOOTER_FOCUS}`,
                 locale === "en"
-                  ? "bg-paper-900 text-paper-50"
-                  : "text-paper-600 hover:text-paper-900",
+                  ? "bg-spot-ink text-spot"
+                  : "text-spot-muted hover:bg-spot-line/60 hover:text-spot-ink",
               ].join(" ")}
             >
               English
@@ -128,11 +133,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-6 flex flex-col gap-2 border-t border-paper-200 pt-5 text-xs text-paper-600 sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-6 flex flex-col gap-2 border-t border-spot-line pt-5 text-xs text-spot-muted sm:flex-row sm:items-center sm:justify-between">
           <p>
             {t(
-              "Gratis, tanpa akun, dan isi file tetap bersih.",
-              "Free, no account required, and your files stay clean.",
+              "Gratis, tanpa akun, dan tanpa cap di dokumen.",
+              "Free, no account, and no in-document stamp.",
             )}
           </p>
           <p className="num">{year} Utilo</p>

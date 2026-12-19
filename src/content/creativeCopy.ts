@@ -1,14 +1,11 @@
 import type { ToolCopy } from "./toolCopy";
 import type { CreativeToolId } from "./creativeTools";
 
-const PRIVACY_NOTE =
-  "Utilo tidak menyimpan file setelah proses selesai. Hasil hanya tersedia selama halaman ini terbuka, dan file asli tidak diubah.";
-
 export const CREATIVE_TOOL_COPY: Record<CreativeToolId, ToolCopy> = {
   "twibbon-maker": {
     intro: [
       "Twibbon dipakai untuk kampanye, wisuda, seminar, dan acara komunitas supaya foto profil terlihat seragam. Utilo menumpuk bingkai transparan di atas fotomu tanpa aplikasi desain, lengkap dengan bingkai bawaan bila belum punya file PNG sendiri.",
-      "Unggah foto, tambahkan bingkai PNG bila ada, lalu atur posisi, zoom, rotasi, dan ukuran kanvas sampai pas. Semua diproses di browser dan hasilnya bisa diunduh sebagai PNG transparan atau JPG.",
+      "Unggah foto, tambahkan bingkai PNG bila ada, lalu atur posisi, zoom, rotasi, dan ukuran kanvas sampai pas. Hasilnya bisa diunduh sebagai PNG transparan atau JPG.",
     ],
     when: [
       {
@@ -37,12 +34,11 @@ export const CREATIVE_TOOL_COPY: Record<CreativeToolId, ToolCopy> = {
       "Bingkai kustom sebaiknya PNG berlatar transparan agar foto tetap terlihat.",
       "Latar transparan hanya tersimpan pada format PNG; JPG selalu memakai latar warna.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
-        question: "Apakah bingkai PNG saya ikut terunggah?",
+        question: "Apakah bingkai PNG perlu transparan?",
         answer:
-          "Tidak. Foto dan bingkai hanya dibaca di perangkatmu, lalu digambar ke kanvas browser. Tidak ada file yang dikirim ke server.",
+          "Idealnya ya. Area transparan pada bingkai membuat foto tetap terlihat di bagian tengah.",
       },
       {
         question: "Apakah bisa membuat twibbon tanpa bingkai PNG?",
@@ -64,7 +60,7 @@ export const CREATIVE_TOOL_COPY: Record<CreativeToolId, ToolCopy> = {
   "photo-collage": {
     intro: [
       "Kolase dan photostrip adalah cara cepat merangkum banyak momen dalam satu gambar. Utilo menyusun foto-fotomu ke grid rapi dengan tema warna dan pola latar yang bisa diganti, termasuk gaya floral, minimal, dan film.",
-      "Pilih tata letak grid atau atur kolom dan baris sendiri hingga 16 sel, lalu tambahkan judul, nama, caption, dan tanggal. Semua diproses di browser dan bisa diunduh sebagai PNG atau JPG.",
+      "Pilih tata letak grid atau atur kolom dan baris sendiri hingga 16 sel, lalu tambahkan judul, nama, caption, dan tanggal. Hasilnya bisa diunduh sebagai PNG atau JPG.",
     ],
     when: [
       {
@@ -93,7 +89,6 @@ export const CREATIVE_TOOL_COPY: Record<CreativeToolId, ToolCopy> = {
       "Kanvas kustom berkisar 256–4096 px per sisi.",
       "Foto yang melebihi jumlah sel hanya foto pertama sesuai urutan yang dipakai.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Bisakah mengatur posisi setiap foto secara terpisah?",
@@ -119,7 +114,7 @@ export const CREATIVE_TOOL_COPY: Record<CreativeToolId, ToolCopy> = {
   },
   "image-to-gif": {
     intro: [
-      "GIF berguna untuk animasi kecil, stiker, tunjuk langkah, atau lelucon gambar berurutan. Utilo mengubah tumpukan gambar menjadi GIF beranimasi langsung di browser tanpa mengunggah apa pun ke server.",
+      "GIF berguna untuk animasi kecil, stiker, tunjuk langkah, atau lelucon gambar berurutan. Utilo mengubah tumpukan gambar menjadi GIF beranimasi.",
       "Atur urutan frame, durasi tiap frame kalau perlu berbeda, ukuran keluaran, jumlah warna, latar, dan berapa kali animasi mengulang. Pratinjau berjalan langsung di halaman sebelum kamu mengunduh file .gif.",
     ],
     when: [
@@ -149,7 +144,6 @@ export const CREATIVE_TOOL_COPY: Record<CreativeToolId, ToolCopy> = {
       "Sisi gambar keluaran 32–1600 px; jumlah warna 64, 128, atau 256.",
       "GIF memakai palet warna terbatas sehingga gradien halus bisa tampak bergaris.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah semua frame bisa punya durasi berbeda?",
@@ -205,7 +199,6 @@ export const CREATIVE_TOOL_COPY: Record<CreativeToolId, ToolCopy> = {
       "Teks yang sangat panjang dapat terpotong atau mendorong blok isi ke bawah; ringkas kalimat bila perlu.",
       "Format PNG dan JPG saja yang tersedia untuk kartu.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Berapa tema yang tersedia?",
@@ -225,7 +218,7 @@ export const CREATIVE_TOOL_COPY: Record<CreativeToolId, ToolCopy> = {
       {
         question: "Apakah font script membutuhkan koneksi internet?",
         answer:
-          "Tidak. Semua font yang tersedia sudah dibundel bersama halaman ini sehingga kartu tetap bisa dibuat secara offline.",
+          "Tidak. Semua font yang tersedia sudah dibundel bersama halaman ini.",
       },
     ],
   },
@@ -261,7 +254,6 @@ export const CREATIVE_TOOL_COPY: Record<CreativeToolId, ToolCopy> = {
       "Mode logo memerlukan gambar logo dengan latar transparan agar rapi, meski PNG maupun JPG bisa dipakai.",
       "Format WebP mengikuti dukungan browser untuk penyimpanan kanvas.",
     ],
-    privacy: PRIVACY_NOTE,
     faq: [
       {
         question: "Apakah ukuran dan kualitas gambar berubah?",
