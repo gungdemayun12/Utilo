@@ -6,7 +6,7 @@ import type { ToolId } from "./tools";
 export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
   "compress-pdf": {
     intro: [
-      "University portals, job applications, and government forms often reject files larger than 200 KB, 500 KB, 1 MB, or 2 MB. Utilo reads your PDF, re-renders pages when needed, and searches for the resolution and quality closest to your target.",
+      "University portals, job applications, and government forms set their own upload limits, such as 200 KB, 500 KB, 1 MB, or 2 MB. Utilo reads your PDF, re-renders pages when needed, and tries a few resolution and quality combinations to approach your target.",
       "The output is ready to download right away, and your original file stays untouched.",
     ],
     when: [
@@ -35,7 +35,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Sharp, Balanced, and Small modes convert pages to images, so text is no longer selectable or searchable.",
       "Keep text mode keeps text selectable, though file size savings are usually modest.",
       "Already compressed PDFs are harder to shrink further without lowering image clarity.",
-      "A target size is not guaranteed. Utilo returns the smallest readable output it can build.",
+      "A target size is not guaranteed. Utilo returns the smallest output from the combinations it tried.",
     ],
     faq: [
       {
@@ -46,7 +46,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       {
         question: "Why did the output miss my target?",
         answer:
-          "Every PDF is built differently. Files packed with high-resolution photos may stay large. When a target is not met, Utilo gives you the smallest result and suggests another mode.",
+          "Every PDF is built differently. Files packed with high-resolution photos may stay large. When a target is not met, Utilo gives you the smallest result it built and suggests another mode.",
       },
       {
         question: "Can I compress multiple PDFs at once?",
@@ -1087,7 +1087,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       },
       {
         question: "What is the output format?",
-        answer: "High-quality JPG suitable for both online portals and photo printing.",
+        answer: "JPG at 300 DPI, suitable for printing and sending.",
       },
     ],
   },
@@ -1368,7 +1368,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       {
         question: "How accurate is the comparison?",
         answer:
-          "The text comparison is very accurate because it compares the actual text per page. The visual comparison uses a fixed grid of areas, which is enough to spot shifted regions without reading every character.",
+          "The text comparison compares the actual text per page. The visual comparison uses a fixed grid of areas, which is enough to spot shifted regions without reading every character.",
       },
       {
         question: "Why are two pages that look the same flagged as different?",
@@ -1640,7 +1640,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
   },
   "json-formatter": {
     intro: [
-      "API responses and config files often arrive minified or with syntax typos. Utilo validates JSON syntax, formats indentation, sorts keys, or minifies output instantly.",
+      "API responses and config files often arrive minified or with syntax typos. Utilo validates JSON syntax, formats indentation, sorts keys, or minifies output on this page.",
     ],
     when: [
       {
@@ -1732,7 +1732,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
   },
   "word-counter": {
     intro: [
-      "Paste or type text into the area below and Utilo instantly counts words, characters, sentences, paragraphs, and lines.",
+      "Paste or type text into the area below and Utilo counts words, characters, sentences, paragraphs, and lines as you type.",
     ],
     when: [
       {
@@ -1763,7 +1763,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
   },
   "case-converter": {
     intro: [
-      "Paste text, choose a case format, and copy the result. Conversion happens instantly with no button press required.",
+      "Paste text, choose a case format, and copy the result. Conversion happens as you type with no button press required.",
       "Eight formats are available: UPPER, lower, Title Case, Sentence case, camelCase, PascalCase, snake_case, and kebab-case.",
     ],
     when: [
@@ -1801,7 +1801,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
     when: [
       {
         title: "Debug API responses",
-        text: "Many APIs return created_at or expires_at as Unix timestamps. Convert to a readable date instantly.",
+        text: "Many APIs return created_at or expires_at as Unix timestamps. Convert to a readable date on this page.",
       },
       {
         title: "Check token expiry",
@@ -1827,7 +1827,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
   },
   "color-converter": {
     intro: [
-      "Enter a colour in HEX, RGB, or HSL and see the equivalent values in the other formats instantly.",
+      "Enter a colour in HEX, RGB, or HSL and see the equivalent values in the other formats as you type.",
       "Handy for web designers moving between Figma, Tailwind CSS, and CSS code.",
     ],
     when: [
@@ -1862,7 +1862,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
       "Pick a unit category, enter a value, and see all conversions at once. Eight categories: length, weight, temperature, area, volume, speed, time, and digital data.",
     ],
     when: [
-      { title: "Physics and maths homework", text: "Convert metres to feet, kilograms to pounds, or Celsius to Fahrenheit in seconds." },
+      { title: "Physics and maths homework", text: "Convert metres to feet, kilograms to pounds, or Celsius to Fahrenheit without leaving the page." },
       { title: "Cooking and recipes", text: "Convert cups to millilitres, tablespoons to millilitres, or gallons to litres." },
       { title: "IT and networking", text: "Convert MB to GB, or Mbit to Mbit/s for bandwidth and capacity planning." },
     ],
@@ -1965,7 +1965,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
         text: "Create a signature PNG once, then paste it into PDFs via Utilo's Sign PDF tool, or insert it into Word, Excel, or Google Docs.",
       },
       {
-        title: "Professional email signatures",
+        title: "Email signatures for work",
         text: "Add a stylised signature to your email footer as a PNG image.",
       },
       {
@@ -2382,7 +2382,7 @@ export const TOOL_COPY_EN: Record<ToolId, ToolCopy> = {
   "discount-calculator": {
     intro: [
       "Calculate the final price after a single discount, stacked discounts, and tax. An extra discount applies to the already-discounted price instead of being added on top.",
-      "Enter the price, discount percentages, and optional tax. The full step-by-step breakdown appears instantly.",
+      "Enter the price, discount percentages, and optional tax. The full step-by-step breakdown updates as you type.",
     ],
     when: [
       {

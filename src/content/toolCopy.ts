@@ -20,7 +20,7 @@ export type ToolCopy = {
 export const TOOL_COPY: Record<ToolId, ToolCopy> = {
   "compress-pdf": {
     intro: [
-      "Portal kampus, CPNS, dan lamaran kerja sering menolak file di atas 200 KB, 500 KB, 1 MB, atau 2 MB. Utilo membaca PDF, merender ulang halaman seperlunya, lalu mencari kombinasi resolusi dan kualitas yang paling dekat dengan targetmu.",
+      "Portal kampus, CPNS, dan lamaran kerja punya batas unggah sendiri, misalnya 200 KB, 500 KB, 1 MB, atau 2 MB. Utilo membaca PDF, merender ulang halaman seperlunya, lalu mencoba beberapa kombinasi resolusi dan kualitas untuk mendekati targetmu.",
       "Hasil bisa diunduh langsung setelah proses selesai, dan file asli tidak diubah.",
     ],
     when: [
@@ -49,7 +49,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Mode Tajam, Seimbang, dan Kecil mengubah halaman menjadi gambar. Teks tidak lagi bisa dipilih atau dicari.",
       "Mode Pertahankan teks menjaga teks tetap bisa dipilih, tetapi penurunan ukurannya biasanya kecil.",
       "PDF yang sudah terkompresi sulit dikecilkan lagi tanpa mengurangi kualitas gambar.",
-      "Target tidak selalu tercapai. Utilo menampilkan hasil terkecil yang bisa dibuat.",
+      "Target tidak selalu tercapai. Utilo menampilkan hasil terkecil dari kombinasi yang dicoba.",
     ],
     faq: [
       {
@@ -60,7 +60,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       {
         question: "Kenapa hasil tidak mencapai target?",
         answer:
-          "Setiap PDF punya isi yang berbeda. PDF dengan banyak gambar beresolusi tinggi bisa tetap besar. Jika target tidak tercapai, Utilo memberi hasil terkecil dan saran mode.",
+          "Setiap PDF punya isi yang berbeda. PDF dengan banyak gambar beresolusi tinggi bisa tetap besar. Jika target tidak tercapai, Utilo memberi hasil terkecil yang berhasil dibuat dan saran mode.",
       },
       {
         question: "Apakah bisa kompres banyak PDF sekaligus?",
@@ -1104,7 +1104,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       },
       {
         question: "Format hasilnya apa?",
-        answer: "JPG dengan kualitas tinggi agar mudah dicetak dan dikirim.",
+        answer: "JPG pada 300 DPI, siap dicetak dan dikirim.",
       },
     ],
   },
@@ -1385,7 +1385,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       {
         question: "Seberapa akurat perbandingannya?",
         answer:
-          "Perbandingan teks sangat akurat karena membandingkan isi teks per halaman. Perbandingan visual memakai grid area berukuran tetap, jadi cukup untuk menemukan bagian yang bergeser tanpa mengenali tiap karakter.",
+          "Perbandingan teks membandingkan isi teks per halaman. Perbandingan visual memakai grid area berukuran tetap, jadi cukup untuk menemukan bagian yang bergeser tanpa mengenali tiap karakter.",
       },
       {
         question: "Kenapa dua halaman yang terlihat sama ditandai berbeda?",
@@ -1657,7 +1657,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
   },
   "json-formatter": {
     intro: [
-      "API response dan file konfigurasi sering berbentuk satu baris panjang atau punya koma yang kurang. Utilo memvalidasi sintaks JSON, merapikan indentasi, atau memperkecil ukuran (minify) secara instan.",
+      "API response dan file konfigurasi sering berbentuk satu baris panjang atau punya koma yang kurang. Utilo memvalidasi sintaks JSON, merapikan indentasi, atau memperkecil ukuran (minify) langsung di halaman ini.",
     ],
     when: [
       {
@@ -1696,7 +1696,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       },
       {
         title: "Encode parameter URL atau payload",
-        text: "Ubah teks menjadi format aman untuk query string atau Base64 UTF-8.",
+        text: "Ubah teks menjadi format siap pakai untuk query string atau Base64 UTF-8.",
       },
     ],
     steps: [
@@ -1727,7 +1727,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       },
       {
         title: "Cek integritas teks atau payload",
-        text: "Hasilkan hash heksadesimal cepat tanpa menginstal utilitas tambahan.",
+        text: "Hasilkan hash heksadesimal tanpa menginstal utilitas tambahan.",
       },
     ],
     steps: [
@@ -1780,7 +1780,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
   },
   "case-converter": {
     intro: [
-      "Tempel teks, pilih format huruf yang diinginkan, lalu salin hasilnya. Konversi terjadi seketika tanpa perlu menekan tombol apa pun.",
+      "Tempel teks, pilih format huruf yang diinginkan, lalu salin hasilnya. Konversi berjalan saat kamu mengetik, tanpa perlu menekan tombol apa pun.",
       "Tersedia delapan format: KAPITAL, kecil, Title Case, Sentence case, camelCase, PascalCase, snake_case, dan kebab-case.",
     ],
     when: [
@@ -1790,7 +1790,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       },
       {
         title: "Konversi nama variabel",
-        text: "Ubah nama variabel dengan cepat dari snake_case ke camelCase, atau sebaliknya.",
+        text: "Ubah nama variabel dari snake_case ke camelCase, atau sebaliknya.",
       },
     ],
     steps: [
@@ -1879,7 +1879,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
       "Pilih kategori satuan, masukkan nilai, dan lihat konversi ke semua satuan sekaligus. Didukung 8 kategori: panjang, berat, suhu, luas, volume, kecepatan, waktu, dan data digital.",
     ],
     when: [
-      { title: "Pelajaran fisika dan matematika", text: "Konversi satuan meter ke kaki, kilogram ke pon, Celsius ke Fahrenheit dalam hitungan detik." },
+      { title: "Pelajaran fisika dan matematika", text: "Konversi satuan meter ke kaki, kilogram ke pon, Celsius ke Fahrenheit tanpa pindah aplikasi." },
       { title: "Memasak dan resep", text: "Ubah cangkir ke mililiter, sendok makan ke mililiter, atau galon ke liter." },
       { title: "IT dan jaringan", text: "Konversi MB ke GB, Mbit ke Mbit/s untuk perencanaan bandwidth dan kapasitas." },
     ],
@@ -1928,7 +1928,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
     when: [
       { title: "Mockup desain UI", text: "Isi area teks dengan konten dummy sebelum konten nyata tersedia." },
       { title: "Pengujian tipografi", text: "Lihat bagaimana font dan ukuran teks terlihat dengan konten yang realistis." },
-      { title: "Prototipe web atau dokumen", text: "Cepat isi placeholder teks tanpa perlu menulis konten nyata." },
+      { title: "Prototipe web atau dokumen", text: "Isi placeholder teks tanpa perlu menulis konten nyata." },
     ],
     steps: [
       "Pilih format keluaran: paragraf, kalimat, atau kata.",
@@ -1982,7 +1982,7 @@ export const TOOL_COPY: Record<ToolId, ToolCopy> = {
         text: "Buat tanda tangan PNG sekali, lalu tempel ke PDF lewat alat Tanda Tangan PDF di Utilo, atau masukkan ke Word, Excel, atau Google Docs.",
       },
       {
-        title: "Tanda tangan email profesional",
+        title: "Tanda tangan email kerja",
         text: "Tambahkan tanda tangan bergaya ke footer email sebagai gambar PNG.",
       },
       {

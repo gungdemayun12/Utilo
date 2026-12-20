@@ -154,6 +154,15 @@ export function ToolWorkbench({ main, aside, result }: ToolWorkbenchProps) {
                 : "max-lg:invisible max-lg:translate-y-full",
             ].join(" ")}
           >
+            <div className="mb-4 hidden items-center gap-2 border-b border-paper-200 pb-3 lg:flex">
+              <SlidersHorizontal
+                className="h-4 w-4 text-accent-700"
+                aria-hidden="true"
+              />
+              <h2 className="text-sm font-medium text-paper-900">
+                {t("Pengaturan", "Settings")}
+              </h2>
+            </div>
             <div className="relative flex shrink-0 items-center border-b border-paper-200 bg-surface px-4 pb-2 pt-4 md:px-5 lg:hidden">
               <span
                 aria-hidden="true"

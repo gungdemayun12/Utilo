@@ -59,7 +59,7 @@ export const CREATIVE_TOOL_COPY: Record<CreativeToolId, ToolCopy> = {
   },
   "photo-collage": {
     intro: [
-      "Kolase dan photostrip adalah cara cepat merangkum banyak momen dalam satu gambar. Utilo menyusun foto-fotomu ke grid rapi dengan tema warna dan pola latar yang bisa diganti, termasuk gaya floral, minimal, dan film.",
+      "Kolase dan photostrip merangkum banyak momen dalam satu gambar. Utilo menyusun foto-fotomu ke grid rapi dengan tema warna dan pola latar yang bisa diganti, termasuk gaya floral, minimal, dan film.",
       "Pilih tata letak grid atau atur kolom dan baris sendiri hingga 16 sel, lalu tambahkan judul, nama, caption, dan tanggal. Hasilnya bisa diunduh sebagai PNG atau JPG.",
     ],
     when: [
@@ -120,7 +120,7 @@ export const CREATIVE_TOOL_COPY: Record<CreativeToolId, ToolCopy> = {
     when: [
       {
         title: "Animasi berurutan",
-        text: "Gabungkan beberapa gambar atau tangkapan layar menjadi animasi dengan durasi yang mudah diatur.",
+        text: "Gabungkan beberapa gambar atau tangkapan layar menjadi animasi dengan durasi yang bisa diatur.",
       },
       {
         title: "Stiker dan reaksi",

@@ -37,7 +37,7 @@ export function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-40 border-b border-paper-200 bg-paper-50">
+    <header className="sticky top-0 z-40 border-b border-paper-300 bg-paper-50/95 backdrop-blur-sm supports-[backdrop-filter]:bg-paper-50/85">
       <div className="container-page flex h-14 items-center justify-between gap-2 md:h-16 md:gap-4">
         <div className="flex min-w-0 items-center gap-3 md:gap-7">
           <Link

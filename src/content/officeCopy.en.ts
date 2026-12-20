@@ -39,7 +39,7 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
       },
       {
         question: "Why does the result look slightly different from Word?",
-        answer: "Utilo rebuilds pages with built-in PDF fonts. Sizes, spacing, and table positions can shift a little, but the text stays the same.",
+        answer: "Utilo rebuilds pages with built-in PDF fonts. Sizes, spacing, and table positions can shift a little, but the text is kept where possible.",
       },
       {
         question: "Can it convert .doc files?",
@@ -138,13 +138,13 @@ export const OFFICE_TOOL_COPY_EN: Record<OfficeToolId, ToolCopy> = {
   },
   "pptx-to-pdf": {
     intro: [
-      "Presentations often need to be shared as PDF so anyone can open them without PowerPoint and without layout shifts. Utilo reads each slide in order, pulls the title, bullet points, and table text, and lays them out as PDF pages.",
+      "Presentations often need to be shared as PDF so anyone can open them without PowerPoint. Utilo reads each slide in order, pulls the title, bullet points, and table text, and lays them out as PDF pages.",
       "One slide becomes one page. The original .pptx is never modified.",
     ],
     when: [
       {
         title: "Share presentation material",
-        text: "Send a lightweight PDF that opens anywhere as an email or chat attachment.",
+        text: "Send a PDF that opens anywhere as an email or chat attachment.",
       },
       {
         title: "Print handouts",

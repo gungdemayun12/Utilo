@@ -168,6 +168,14 @@ export function DocumentTool({
               data-workbench-preview
               className="rounded-panel border border-paper-300 bg-surface p-4 shadow-card md:p-5"
             >
+              <div className="mb-4 flex items-center justify-between gap-3 border-b border-paper-200 pb-3">
+                <p className="num text-[10px] uppercase tracking-[0.1em] text-accent-700">
+                  {t("01 / Berkas", "01 / File")}
+                </p>
+                <p className="num text-[10px] text-paper-500">
+                  {file ? file.detail : t("Satu file", "One file")}
+                </p>
+              </div>
               <Dropzone
                 accept={accept}
                 onFiles={(incoming) => void handleFiles(incoming)}

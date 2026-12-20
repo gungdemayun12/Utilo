@@ -22,16 +22,24 @@ export function Footer() {
   const { theme, setTheme } = useTheme();
   const { locale, setLocale, t } = useLocale();
 
-  const footerLinks = [
-    { href: "/#alat", label: t("Semua alat", "All tools") },
-    { href: "/tentang", label: t("Tentang", "About") },
-    { href: "/syarat", label: t("Syarat & ketentuan", "Terms") },
+  const toolLinks = [
+    { href: "/kompres-pdf", labelId: "Kompres PDF", labelEn: "Compress PDF" },
+    { href: "/pdf-ke-word", labelId: "PDF ke Word", labelEn: "PDF to Word" },
+    { href: "/gambar-ke-pdf", labelId: "Gambar ke PDF", labelEn: "Images to PDF" },
+    { href: "/tanda-tangan", labelId: "Tanda tangan", labelEn: "Signature" },
+    { href: "/#alat", labelId: "Semua alat", labelEn: "All tools" },
+  ];
+
+  const infoLinks = [
+    { href: "/tentang", labelId: "Tentang", labelEn: "About" },
+    { href: "/#tanya", labelId: "Pertanyaan", labelEn: "FAQ" },
+    { href: "/syarat", labelId: "Syarat & ketentuan", labelEn: "Terms" },
   ];
 
   return (
     <footer className="mt-20 border-t border-paper-200 bg-spot text-spot-ink md:mt-28">
       <div className="container-page py-12 md:py-16">
-        <div className="grid gap-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-start md:gap-12">
+        <div className="grid gap-10 md:grid-cols-[minmax(0,1.25fr)_minmax(0,0.55fr)_minmax(0,0.55fr)] md:items-start md:gap-12">
           <div>
             <Link
               to="/"
@@ -48,25 +56,46 @@ export function Footer() {
             </Link>
             <p className="mt-3 max-w-md text-sm leading-relaxed text-spot-muted">
               {t(
-                "PDF dan gambar, tanpa ribet. Alat dokumen untuk kerja sehari-hari.",
-                "PDF and images, without the fuss. Document tools for everyday work.",
+                "Alat PDF, Office, dan gambar untuk kerja harian. Gratis dan tanpa akun.",
+                "PDF, Office, and image tools for everyday work. Free and no account.",
               )}
             </p>
           </div>
 
-          <nav
-            aria-label={t("Navigasi footer", "Footer navigation")}
-            className="flex flex-col items-start gap-1 sm:flex-row sm:gap-6"
-          >
-            {footerLinks.map((link) => (
-              <Link
-                key={link.href}
-                to={link.href}
-                className={`inline-flex min-h-11 min-w-11 items-center justify-center rounded-control text-sm font-medium text-spot-ink transition-colors duration-150 hover:text-spot-accent sm:justify-start ${FOOTER_FOCUS}`}
-              >
-                {link.label}
-              </Link>
-            ))}
+          <nav aria-label={t("Alat populer", "Popular tools")}>
+            <p className="num text-[10px] uppercase tracking-[0.1em] text-spot-muted">
+              {t("Alat", "Tools")}
+            </p>
+            <ul className="mt-2">
+              {toolLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    to={link.href}
+                    className={`-ml-2 inline-flex min-h-11 min-w-11 items-center px-2 text-sm text-spot-muted transition-colors duration-150 hover:text-spot-ink ${FOOTER_FOCUS}`}
+                  >
+                    {t(link.labelId, link.labelEn)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <nav aria-label={t("Informasi Utilo", "Utilo information")}>
+            <p className="num text-[10px] uppercase tracking-[0.1em] text-spot-muted">
+              {t("Utilo", "Utilo")}
+            </p>
+            <ul className="mt-2">
+              {infoLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    to={link.href}
+                    className={`-ml-2 inline-flex min-h-11 min-w-11 items-center px-2 text-sm text-spot-muted transition-colors duration-150 hover:text-spot-ink ${FOOTER_FOCUS}`}
+                  >
+                    {t(link.labelId, link.labelEn)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           </nav>
         </div>
 

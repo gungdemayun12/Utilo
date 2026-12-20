@@ -13,7 +13,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     wordmark: "Compress",
     description: "Shrink PDFs to 200 KB, 500 KB, 1 MB, or 2 MB.",
     detail:
-      "Pick a target size and Utilo finds the smallest readable result for your file.",
+      "Pick a target size and Utilo adjusts resolution and quality.",
     h1: "Compress PDFs to the size you need.",
     seoTitle: "Compress PDF to 200 KB, 500 KB, 1 MB",
     seoDescription:
@@ -72,7 +72,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     h1: "Reorder PDF pages cleanly.",
     seoTitle: "Reorder PDF Pages Online",
     seoDescription:
-      "Change the page order of any PDF with up, down, or reverse controls. The new order is ready to download in seconds.",
+      "Change the page order of any PDF with up, down, or reverse controls. The new order is ready to download right away.",
   },
   "crop-pdf": {
     name: "Crop PDF",
@@ -332,7 +332,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     detail:
       "Set length from 8-128 characters, pick letters, numbers, symbols, and check entropy bits.",
     h1: "Generate strong, cryptographically random passwords.",
-    seoTitle: "Secure Random Password Generator",
+    seoTitle: "Random Password Generator",
     seoDescription:
       "Generate strong random passwords using crypto.getRandomValues with real entropy scoring.",
   },
@@ -378,7 +378,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     h1: "Count words and characters in your text.",
     seoTitle: "Word Counter: Count Words, Characters & Paragraphs",
     seoDescription:
-      "Count words, characters, sentences, paragraphs, and lines from any text instantly. For writers, students, and editors.",
+      "Count words, characters, sentences, paragraphs, and lines as you type. For writers, students, and editors.",
   },
   "case-converter": {
     name: "Case Converter",
@@ -386,10 +386,10 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     description: "Convert text to UPPER, lower, Title Case, camelCase, and more.",
     detail:
       "Convert text to eight formats: UPPER, lower, Title Case, Sentence case, camelCase, PascalCase, snake_case, and kebab-case.",
-    h1: "Convert text case instantly.",
+    h1: "Convert text case.",
     seoTitle: "Case Converter: UPPER, lower, Title, camelCase",
     seoDescription:
-      "Convert text to UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, or kebab-case instantly.",
+      "Convert text to UPPER CASE, lower case, Title Case, Sentence case, camelCase, PascalCase, snake_case, or kebab-case on this page.",
   },
   "timestamp-converter": {
     name: "Unix Timestamp",
@@ -407,11 +407,11 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     wordmark: "Color",
     description: "Convert colors between HEX, RGB, and HSL.",
     detail:
-      "Enter a HEX, RGB, or HSL value and see all equivalent representations instantly. For web designers and developers.",
+      "Enter a HEX, RGB, or HSL value and see all equivalent representations on this page. For web designers and developers.",
     h1: "Convert colors between HEX, RGB, and HSL.",
     seoTitle: "Color Converter: HEX to RGB to HSL",
     seoDescription:
-      "Convert color codes between HEX, RGB, and HSL instantly on this page. No app installation needed.",
+      "Convert color codes between HEX, RGB, and HSL on this page. No app installation needed.",
   },
   "unit-converter": {
     name: "Unit Converter",
@@ -440,7 +440,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     wordmark: "Lorem ipsum",
     description: "Generate Lorem Ipsum dummy text for designs and prototypes.",
     detail:
-      "Set the number of paragraphs, sentences, or words. Live preview appears instantly and can be copied in one click.",
+      "Set the number of paragraphs, sentences, or words. The live preview updates as you type and can be copied in one click.",
     h1: "Generate Lorem Ipsum dummy text.",
     seoTitle: "Lorem Ipsum Generator: Paragraphs, Sentences, Words",
     seoDescription:
@@ -450,7 +450,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     name: "Table to CSV",
     wordmark: "Table to CSV",
     description: "Convert table data from Excel or Sheets into a CSV file.",
-    detail: "Paste data from Excel, Google Sheets, or an HTML table. A live preview appears instantly, then download CSV or copy the result.",
+    detail: "Paste data from Excel, Google Sheets, or an HTML table. The live preview updates as you type, then download CSV or copy the result.",
     h1: "Convert a table to CSV.",
     seoTitle: "Table to CSV: Convert Excel Data to CSV Online",
     seoDescription: "Paste data from Excel, Google Sheets, or an HTML table and download it as CSV. Auto-detects the delimiter, live preview, free.",
@@ -469,7 +469,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
   "cv-builder": {
     name: "Resume Builder",
     wordmark: "Resume",
-    description: "Build a tidy resume in minutes and download the PDF.",
+    description: "Build a tidy resume and download the PDF.",
     detail:
       "Fill in your details, experience, and skills. Pick a template, accent colour, and density, then download a ready-to-send PDF.",
     h1: "Build a tidy resume without fighting the layout.",
@@ -561,7 +561,7 @@ export const TOOLS_EN: Record<ToolId, ToolLocalizedFields> = {
     wordmark: "Discount",
     description: "Calculate prices after discounts, stacked discounts, and tax.",
     detail:
-      "Enter the price, main discount, extra discount, and tax. Savings and final price appear instantly.",
+      "Enter the price, main discount, extra discount, and tax. Savings and final price update as you type.",
     h1: "Calculate the final price after discounts and tax.",
     seoTitle: "Discount Calculator Online: Final Price, Stacked Discounts, Tax",
     seoDescription:

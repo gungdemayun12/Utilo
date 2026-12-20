@@ -17,6 +17,8 @@
   --color-accent-50: #e6f0ea;
   --color-accent-100: #c9e0d4;
   --color-accent-200: #a5cbb9;
+  --color-accent-300: #86bfa7;
+  --color-accent-400: #5aa88b;
   --color-accent-500: #0f6b4a;
   --color-accent-600: #0b573c;
   --color-accent-700: #084530;
@@ -79,6 +81,8 @@
     --color-accent-50: #142a21;
     --color-accent-100: #1a3a2d;
     --color-accent-200: #245340;
+    --color-accent-300: #2f7a5b;
+    --color-accent-400: #35936c;
     --color-accent-500: #3eb586;
     --color-accent-600: #4cc293;
     --color-accent-700: #70d4ab;
@@ -120,6 +124,8 @@
       --color-accent-50: #142a21;
       --color-accent-100: #1a3a2d;
       --color-accent-200: #245340;
+      --color-accent-300: #2f7a5b;
+      --color-accent-400: #35936c;
       --color-accent-500: #3eb586;
       --color-accent-600: #4cc293;
       --color-accent-700: #70d4ab;

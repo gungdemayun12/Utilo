@@ -132,13 +132,13 @@ export const TOOLS: ToolDefinition[] = [
     wordmark: "Kompres",
     description: "Kecilkan PDF ke 200 KB, 500 KB, 1 MB, atau 2 MB.",
     detail:
-      "Pilih target ukuran, lalu Utilo mencari hasil terkecil yang masih layak dibaca.",
+      "Pilih target ukuran, lalu Utilo menyesuaikan resolusi dan kualitas.",
     icon: FileText,
     category: "pdf",
     h1: "Kompres PDF ke ukuran yang kamu butuhkan.",
     seoTitle: "Kompres PDF ke 200 KB, 500 KB, 1 MB",
     seoDescription:
-      "Kecilkan PDF sesuai batas portal kampus, CPNS, dan lamaran. Gratis, tanpa akun, dan tanpa batas jumlah unduhan.",
+      "Kecilkan PDF sesuai batas portal kampus, CPNS, dan lamaran. Gratis dan tanpa akun.",
   },
   {
     id: "merge-pdf",
@@ -183,7 +183,7 @@ export const TOOLS: ToolDefinition[] = [
     h1: "Putar PDF supaya semua halaman tegak.",
     seoTitle: "Putar PDF Online: 90, 180, 270 Derajat",
     seoDescription:
-      "Putar semua atau halaman tertentu di PDF dengan hasil rapi dan cepat. Tentukan sudut 90, 180, atau 270 derajat.",
+      "Putar semua atau halaman tertentu di PDF. Tentukan sudut 90, 180, atau 270 derajat.",
   },
   {
     id: "delete-pages",
@@ -213,7 +213,7 @@ export const TOOLS: ToolDefinition[] = [
     h1: "Susun ulang halaman PDF.",
     seoTitle: "Susun Ulang Urutan Halaman PDF",
     seoDescription:
-      "Ubah urutan halaman PDF dengan tombol naik, turun, atau balik seluruh urutan. Susunan baru siap diunduh dalam hitungan detik.",
+      "Ubah urutan halaman PDF dengan tombol naik, turun, atau balik seluruh urutan. Susunan baru bisa langsung diunduh.",
   },
   {
     id: "crop-pdf",
@@ -338,15 +338,15 @@ export const TOOLS: ToolDefinition[] = [
     route: "/pdf-ke-png",
     name: "PDF ke PNG",
     wordmark: "PDF ke PNG",
-    description: "Ubah halaman PDF jadi PNG yang tajam.",
+    description: "Ubah halaman PDF jadi PNG.",
     detail:
-      "Pilih resolusi dan rentang halaman. PNG cocok untuk gambar yang perlu detail bersih.",
+      "Pilih resolusi dan rentang halaman. PNG menyimpan gambar tanpa kompresi lossy.",
     icon: Image,
     category: "pdf",
     h1: "Ubah PDF jadi PNG.",
-    seoTitle: "PDF ke PNG: Gambar Tajam per Halaman",
+    seoTitle: "PDF ke PNG: Gambar per Halaman",
     seoDescription:
-      "Ubah halaman PDF jadi PNG berkualitas tinggi. Unduh satu gambar atau ZIP semua halaman.",
+      "Ubah halaman PDF jadi PNG. Unduh satu gambar atau ZIP semua halaman.",
   },
   {
     id: "images-to-pdf",
@@ -568,7 +568,7 @@ export const TOOLS: ToolDefinition[] = [
       "Atur panjang 8-128 karakter, pilih huruf, angka, simbol, dan cek entropi kekuatannya.",
     icon: KeyRound,
     category: "utility",
-    h1: "Buat password acak yang kuat dan aman.",
+    h1: "Buat password acak yang kuat.",
     seoTitle: "Generator Password Acak & Kuat",
     seoDescription:
       "Buat kata sandi acak yang kuat dengan crypto.getRandomValues, lengkap dengan hitungan entropi.",
@@ -583,10 +583,10 @@ export const TOOLS: ToolDefinition[] = [
       "Tempel JSON untuk mengecek error sintaks, merapikan indentasi, atau mengunduh file .json.",
     icon: Braces,
     category: "utility",
-    h1: "Format dan validasi JSON dengan cepat.",
+    h1: "Format dan validasi JSON.",
     seoTitle: "Format & Validasi JSON Online",
     seoDescription:
-      "Rapikan, minify, urutkan key, dan periksa kesalahan sintaks JSON dengan batas kedalaman yang aman.",
+      "Rapikan, minify, urutkan key, dan periksa kesalahan sintaks JSON dengan batas kedalaman.",
   },
   {
     id: "base64-url",
@@ -643,10 +643,10 @@ export const TOOLS: ToolDefinition[] = [
       "Konversi teks ke delapan format huruf: KAPITAL, kecil, Title Case, Sentence case, camelCase, PascalCase, snake_case, dan kebab-case.",
     icon: Type,
     category: "utility",
-    h1: "Ubah format huruf teks dengan cepat.",
+    h1: "Ubah format huruf teks.",
     seoTitle: "Ubah Kapital Teks: UPPER, lower, Title, camelCase",
     seoDescription:
-      "Konversi teks ke KAPITAL, kecil, Title Case, Sentence case, camelCase, PascalCase, snake_case, atau kebab-case seketika.",
+      "Konversi teks ke KAPITAL, kecil, Title Case, Sentence case, camelCase, PascalCase, snake_case, atau kebab-case langsung di halaman ini.",
   },
   {
     id: "timestamp-converter",
@@ -688,7 +688,7 @@ export const TOOLS: ToolDefinition[] = [
       "Pilih kategori satuan, masukkan nilai, dan lihat hasil konversi ke semua satuan sekaligus.",
     icon: Ruler,
     category: "utility",
-    h1: "Konversi satuan dengan cepat.",
+    h1: "Konversi satuan.",
     seoTitle: "Konversi Satuan: Panjang, Berat, Suhu, Volume",
     seoDescription:
       "Konversi panjang, berat, suhu, luas, volume, kecepatan, waktu, dan data digital. Semua satuan diproses langsung di halaman ini.",
@@ -703,7 +703,7 @@ export const TOOLS: ToolDefinition[] = [
       "Lima mode kalkulasi: X% dari Y, X adalah berapa % dari Y, perubahan %, tambah %, dan kurang %.",
     icon: Percent,
     category: "utility",
-    h1: "Hitung persentase dengan mudah.",
+    h1: "Hitung persentase.",
     seoTitle: "Kalkulator Persentase Online",
     seoDescription:
       "Hitung X% dari Y, perubahan persentase, diskon, kenaikan harga, dan lebih banyak lagi. Langkah kalkulasi ditampilkan.",
@@ -756,7 +756,7 @@ export const TOOLS: ToolDefinition[] = [
     route: "/buat-cv",
     name: "Pembuat CV",
     wordmark: "CV",
-    description: "Susun CV rapi dalam hitungan menit, lalu unduh PDF.",
+    description: "Susun CV rapi, lalu unduh PDF.",
     detail:
       "Isi data diri, pengalaman, dan keahlian. Pilih template, warna aksen, dan kerapatan, lalu unduh PDF siap kirim.",
     icon: IdCard,

@@ -43,21 +43,115 @@ function categoryLabel(category: ToolCategory, locale: "id" | "en") {
   }
 }
 
+const QUICK_START = [
+  {
+    route: "/kompres-pdf",
+    id: "Kompres PDF",
+    en: "Compress PDF",
+    noteId: "200 KB sampai 2 MB",
+    noteEn: "200 KB to 2 MB target",
+  },
+  {
+    route: "/pdf-ke-word",
+    id: "PDF ke Word",
+    en: "PDF to Word",
+    noteId: "Ambil teks ke file .docx",
+    noteEn: "Pull the text into .docx",
+  },
+  {
+    route: "/gambar-ke-pdf",
+    id: "Gambar ke PDF",
+    en: "Images to PDF",
+    noteId: "Susun JPG atau PNG",
+    noteEn: "Arrange JPG or PNG",
+  },
+  {
+    route: "/tanda-tangan",
+    id: "Tanda tangan",
+    en: "Signature",
+    noteId: "Hasil PNG transparan",
+    noteEn: "Transparent PNG output",
+  },
+];
+
+type CardVariant = "grid" | "lead" | "row";
+
 function ToolCard({
   tool,
   meta,
+  variant = "grid",
 }: {
   tool: ToolDefinition;
   meta: string;
+  variant?: CardVariant;
 }) {
+  const { t } = useLocale();
   const Icon = tool.icon;
+
+  if (variant === "row") {
+    return (
+      <Link
+        to={tool.route}
+        className="group flex min-h-14 min-w-0 items-center gap-3 border-b border-paper-200 py-2.5 transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+      >
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[8px] border border-paper-300 bg-paper-50 text-paper-600 transition-colors duration-150 group-hover:border-accent-400 group-hover:text-accent-700">
+          <Icon className="h-4 w-4" aria-hidden="true" />
+        </span>
+        <span className="min-w-0 flex-1">
+          <span className="block truncate text-sm font-medium text-paper-900 group-hover:text-accent-700">
+            {tool.name}
+          </span>
+          <span className="mt-0.5 block line-clamp-2 text-xs leading-relaxed text-paper-600">
+            {tool.description}
+          </span>
+        </span>
+        <ArrowUpRight
+          className="h-4 w-4 shrink-0 text-paper-400 transition-colors duration-150 group-hover:text-accent-700"
+          aria-hidden="true"
+        />
+      </Link>
+    );
+  }
+
+  if (variant === "lead") {
+    return (
+      <Link
+        to={tool.route}
+        className="group flex h-full flex-col rounded-card border border-paper-400 bg-surface p-5 transition-colors duration-150 hover:border-accent-500 hover:bg-accent-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 sm:p-6"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <span className="flex h-11 w-11 items-center justify-center rounded-[10px] border border-paper-300 bg-paper-50 text-paper-700 transition-colors duration-150 group-hover:border-accent-400 group-hover:bg-surface group-hover:text-accent-700">
+            <Icon className="h-5 w-5" aria-hidden="true" />
+          </span>
+          <span className="num text-[10px] uppercase tracking-[0.08em] text-paper-500">
+            {meta}
+          </span>
+        </div>
+        <h3 className="mt-5 font-display text-[27px] leading-[1.05] tracking-tight text-paper-900">
+          {tool.name}
+        </h3>
+        <p className="mt-2.5 text-[13px] leading-relaxed text-paper-600">
+          {tool.detail}
+        </p>
+        <span className="mt-auto flex min-h-11 items-end justify-between gap-3 pt-6">
+          <span className="border-b border-accent-400 pb-0.5 text-xs font-medium text-accent-700">
+            {t("Mulai dari sini", "Start here")}
+          </span>
+          <ArrowRight
+            className="h-4 w-4 text-accent-700 transition-transform duration-150 group-hover:translate-x-0.5"
+            aria-hidden="true"
+          />
+        </span>
+      </Link>
+    );
+  }
 
   return (
     <Link
       to={tool.route}
-      className="group flex h-full items-center gap-3.5 rounded-card border border-paper-500 bg-surface p-4 transition-colors duration-150 hover:border-accent-500 hover:bg-accent-50 sm:flex-col sm:items-stretch sm:p-5"
+      className="group flex h-full items-center gap-3.5 rounded-card border border-paper-400 bg-surface p-4 transition-[border-color,background-color,transform] duration-150 hover:border-accent-500 hover:bg-accent-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500 sm:flex-col sm:items-stretch sm:p-5 motion-safe:hover:-translate-y-0.5"
     >
-      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-paper-300 bg-paper-50 text-paper-700 transition-colors duration-150 group-hover:border-accent-300 group-hover:bg-surface group-hover:text-accent-700">
+      <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[10px] border border-paper-300 bg-paper-50 text-paper-700 transition-colors duration-150 group-hover:border-accent-400 group-hover:bg-surface group-hover:text-accent-700">
         <Icon className="h-5 w-5" aria-hidden="true" />
       </div>
 
@@ -69,12 +163,12 @@ function ToolCard({
           {tool.description}
         </p>
         <div className="mt-auto hidden sm:block">
-          <div className="mt-4 flex items-center justify-between gap-3 border-t border-paper-300 pt-3">
+          <div className="mt-4 flex items-center justify-between gap-3 border-t border-paper-200 pt-3">
             <span className="num text-[10px] uppercase tracking-[0.08em] text-paper-500">
               {meta}
             </span>
             <ArrowUpRight
-              className="h-4 w-4 text-paper-500 transition-colors duration-150 group-hover:text-accent-700"
+              className="h-4 w-4 text-paper-400 transition-colors duration-150 group-hover:text-accent-700"
               aria-hidden="true"
             />
           </div>
@@ -82,7 +176,7 @@ function ToolCard({
       </div>
 
       <ArrowUpRight
-        className="h-4 w-4 shrink-0 text-paper-500 transition-colors duration-150 group-hover:text-accent-700 sm:hidden"
+        className="h-4 w-4 shrink-0 text-paper-400 transition-colors duration-150 group-hover:text-accent-700 sm:hidden"
         aria-hidden="true"
       />
     </Link>
@@ -90,29 +184,38 @@ function ToolCard({
 }
 
 function ToolGroup({
+  id,
+  index,
   title,
   count,
   description,
   tools,
   subtitle,
+  layout = "grid",
 }: {
+  id: string;
+  index: string;
   title: string;
   count: number;
   description: string;
   tools: ToolDefinition[];
   subtitle?: string;
+  layout?: "grid" | "lead" | "rows";
 }) {
   const { locale, t } = useLocale();
 
   return (
-    <div>
-      <div className="flex flex-wrap items-end justify-between gap-x-4 gap-y-2 border-b border-paper-300 pb-3">
+    <section id={id} className="scroll-mt-24">
+      <div className="flex flex-wrap items-end justify-between gap-x-5 gap-y-2 border-t border-paper-900 pt-4">
         <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <span className="num text-[11px] font-medium tracking-[0.08em] text-accent-700">
+            {index}
+          </span>
           <h3 className="font-display text-[28px] leading-none tracking-tight text-paper-900 md:text-[32px]">
             {title}
           </h3>
           {subtitle ? (
-            <span className="num text-[10px] uppercase tracking-[0.08em] text-paper-500">
+            <span className="text-xs leading-relaxed text-paper-500">
               {subtitle}
             </span>
           ) : null}
@@ -124,16 +227,37 @@ function ToolGroup({
       <p className="mt-2.5 max-w-[62ch] text-[13px] leading-relaxed text-paper-600">
         {description}
       </p>
-      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-        {tools.map((tool) => (
-          <ToolCard
-            key={tool.id}
-            tool={tool}
-            meta={categoryLabel(tool.category, locale)}
-          />
-        ))}
-      </div>
-    </div>
+
+      {layout === "rows" ? (
+        <div className="mt-3 grid grid-cols-1 gap-x-8 sm:grid-cols-2">
+          {tools.map((tool) => (
+            <ToolCard
+              key={tool.id}
+              tool={tool}
+              meta={categoryLabel(tool.category, locale)}
+              variant="row"
+            />
+          ))}
+        </div>
+      ) : (
+        <div
+          className={
+            layout === "lead"
+              ? "mt-4 grid gap-3 sm:grid-cols-3"
+              : "mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+          }
+        >
+          {tools.map((tool) => (
+            <ToolCard
+              key={tool.id}
+              tool={tool}
+              meta={categoryLabel(tool.category, locale)}
+              variant={layout === "lead" ? "lead" : "grid"}
+            />
+          ))}
+        </div>
+      )}
+    </section>
   );
 }
 
@@ -279,6 +403,40 @@ export function HomePage() {
   const documentTools = filtered.filter((tool) => tool.category === "document");
   const utilityTools = filtered.filter((tool) => tool.category === "utility");
 
+  const railItems = [
+    {
+      id: "grup-pdf",
+      mark: "A",
+      label: "PDF",
+      count: pdfEditTools.length + (showFeatured ? 1 : 0),
+    },
+    {
+      id: "grup-konversi",
+      mark: "B",
+      label: t("Konversi PDF", "PDF conversion"),
+      count: pdfConvertTools.length,
+    },
+    { id: "grup-office", mark: "C", label: "Office", count: officeTools.length },
+    {
+      id: "grup-gambar",
+      mark: "D",
+      label: t("Gambar", "Images"),
+      count: imageTools.length,
+    },
+    {
+      id: "grup-karier",
+      mark: "E",
+      label: t("Karier & dokumen", "Career & docs"),
+      count: documentTools.length,
+    },
+    {
+      id: "grup-utilitas",
+      mark: "F",
+      label: t("Utilitas", "Utilities"),
+      count: utilityTools.length,
+    },
+  ].filter((item) => item.count > 0);
+
   const categoryLabels: Record<CategoryFilter, string> = {
     all: t("Semua", "All"),
     pdf: "PDF",
@@ -367,15 +525,15 @@ export function HomePage() {
 
             <h1 className="mt-5 font-display text-[clamp(2.7rem,12vw,4.4rem)] leading-[0.96] tracking-[-0.02em] text-paper-900">
               {t("PDF, Office, gambar,", "PDFs, Office, images,")}{" "}
-              <span className="block text-accent-700">
+              <span className="block italic text-accent-700">
                 {t("selesai tanpa ribet.", "done without friction.")}
               </span>
             </h1>
 
             <p className="mt-5 max-w-[54ch] text-[16px] leading-relaxed text-paper-700 md:mt-6 md:text-[17px]">
               {t(
-                "Kompres, gabung, putar, dan ubah dokumen serta presentasi dalam satu tempat. Gratis dan tanpa akun, dengan hasil yang rapi.",
-                "Compress, merge, rotate, and convert documents and presentations in one place. Free and accountless, with polished results.",
+                "Kompres, gabung, putar, dan ubah dokumen serta presentasi dalam satu tempat. Tanpa akun, dan hasilnya bisa langsung diunduh.",
+                "Compress, merge, rotate, and convert documents and presentations in one place. No account needed, and results download right away.",
               )}
             </p>
 
@@ -512,23 +670,58 @@ export function HomePage() {
         </div>
       </section>
 
+      <nav
+        aria-label={t("Mulai cepat", "Quick start")}
+        className="container-page pb-10 md:pb-14"
+      >
+        <div className="border-y border-paper-300 bg-paper-300">
+          <div className="grid grid-cols-2 gap-px lg:grid-cols-4">
+            {QUICK_START.map((item, index) => (
+              <Link
+                key={item.route}
+                to={item.route}
+                className="group flex min-h-24 flex-col justify-start gap-3 bg-paper-50 p-4 transition-colors duration-150 hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+              >
+                <span className="flex items-center justify-between gap-3">
+                  <span className="num text-[10px] tracking-[0.08em] text-paper-500">
+                    0{index + 1}
+                  </span>
+                  <ArrowUpRight
+                    className="h-4 w-4 text-paper-400 transition-colors duration-150 group-hover:text-accent-700"
+                    aria-hidden="true"
+                  />
+                </span>
+                <span>
+                  <span className="block text-sm font-medium text-paper-900 group-hover:text-accent-700">
+                    {t(item.id, item.en)}
+                  </span>
+                  <span className="mt-0.5 block text-xs leading-relaxed text-paper-600">
+                    {t(item.noteId, item.noteEn)}
+                  </span>
+                </span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </nav>
+
       <section id="alat" className="container-page pt-10 md:pt-14">
-        <div className="flex flex-col gap-4 border-b border-paper-300 pb-4 md:flex-row md:items-end md:justify-between">
+        <div className="grid gap-4 border-b border-paper-300 pb-5 lg:grid-cols-[minmax(0,1fr)_minmax(260px,340px)] lg:items-end lg:gap-10">
           <div>
-            <p className="kicker">{t("01 / Alat", "01 / Tools")}</p>
-            <h2 className="mt-2 font-display text-[34px] leading-none tracking-tight text-paper-900 md:text-[42px]">
+            <p className="kicker">{t("01 / Katalog", "01 / Catalog")}</p>
+            <h2 className="mt-2 font-display text-[34px] leading-none tracking-tight text-paper-900 md:text-[46px]">
               {t("Pilih alat.", "Pick a tool.")}
             </h2>
           </div>
           <p className="max-w-[380px] text-sm leading-relaxed text-paper-600">
             {t(
-              `${tools.length} alat untuk dokumen, presentasi, gambar, dan utilitas. Semua alat gratis dan tanpa akun.`,
-              `${tools.length} tools for documents, presentations, images, and utilities. Every tool is free and requires no account.`,
+              `${tools.length} alat untuk dokumen, presentasi, gambar, dan utilitas. Semua alat gratis dan tidak memerlukan akun.`,
+              `${tools.length} tools for documents, presentations, images, and utilities. Every tool is free and needs no account.`,
             )}
           </p>
         </div>
 
-        <div className="mt-6 rounded-panel border border-paper-300 bg-surface p-4 shadow-card md:p-5">
+        <div className="mt-6 rounded-panel border border-paper-400 bg-surface p-4 md:p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center">
             <div className="relative min-w-0 flex-1">
               <Search
@@ -585,15 +778,15 @@ export function HomePage() {
                     className={[
                       "inline-flex min-h-11 items-center gap-2 rounded-control border px-3 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500",
                       active
-                        ? "border-accent-500 bg-accent-50 font-medium text-accent-700"
-                        : "border-paper-500 bg-surface text-paper-800 hover:border-accent-500 hover:bg-paper-100",
+                        ? "border-paper-900 bg-paper-900 font-medium text-paper-50"
+                        : "border-paper-400 bg-surface text-paper-800 hover:border-accent-500 hover:text-accent-700",
                     ].join(" ")}
                   >
                     {categoryLabels[item]}
                     <span
                       className={[
                         "num text-[10px]",
-                        active ? "text-accent-700" : "text-paper-500",
+                        active ? "text-paper-300" : "text-paper-500",
                       ].join(" ")}
                     >
                       {categoryCounts[item]}
@@ -714,78 +907,142 @@ export function HomePage() {
             </button>
           </div>
         ) : (
-          <div className="mt-10 space-y-10 md:mt-12 md:space-y-12">
-            {!filtering || pdfEditTools.length > 0 ? (
-              <ToolGroup
-                title="PDF"
-                count={
-                  pdfEditTools.length +
-                  pdfConvertTools.length +
-                  (showFeatured ? 1 : 0)
-                }
-                description={t(
-                  "Dari mengecilkan berkas lamaran sampai merapikan halaman hasil scan.",
-                  "From shrinking application packets to tidying scanned pages.",
-                )}
-                tools={pdfEditTools}
-                subtitle={t("Ubah dan sunting", "Edit and organize")}
-              />
+          <div
+            className={
+              filtering
+                ? "mt-10"
+                : "mt-10 lg:grid lg:grid-cols-[176px_minmax(0,1fr)] lg:items-start lg:gap-10"
+            }
+          >
+            {!filtering ? (
+              <aside
+                aria-label={t("Indeks katalog", "Catalog index")}
+                className="hidden lg:block"
+              >
+                <div className="sticky top-24">
+                  <p className="kicker">{t("Indeks", "Index")}</p>
+                  <nav
+                    aria-label={t("Lompat ke kategori", "Jump to a category")}
+                    className="mt-3 border-t border-paper-300"
+                  >
+                    {railItems.map((item) => (
+                      <a
+                        key={item.id}
+                        href={`#${item.id}`}
+                        className="group flex min-h-11 items-center gap-2 border-b border-paper-200 py-2 text-sm transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
+                      >
+                        <span className="num w-4 shrink-0 text-[10px] text-paper-500">
+                          {item.mark}
+                        </span>
+                        <span className="min-w-0 flex-1 truncate text-paper-800 group-hover:text-accent-700">
+                          {item.label}
+                        </span>
+                        <span className="num text-[10px] text-paper-500">
+                          {item.count}
+                        </span>
+                      </a>
+                    ))}
+                  </nav>
+                  <p className="num mt-3 text-[10px] leading-relaxed text-paper-500">
+                    {t(
+                      `${tools.length} alat, tanpa akun`,
+                      `${tools.length} tools, no account`,
+                    )}
+                  </p>
+                </div>
+              </aside>
             ) : null}
-            {!filtering || pdfConvertTools.length > 0 ? (
-              <ToolGroup
-                title={t("Konversi PDF", "PDF conversion")}
-                count={pdfConvertTools.length}
-                description={t(
-                  "Ubah isi PDF ke format lain, atau sebaliknya.",
-                  "Move PDF content into other formats, or back again.",
-                )}
-                tools={pdfConvertTools}
-              />
-            ) : null}
-            {!filtering || officeTools.length > 0 ? (
-              <ToolGroup
-                title="Office"
-                count={officeTools.length}
-                description={t(
-                  "Word, PowerPoint, Excel, dan CSV. Ubah dokumen kerja tanpa perlu memasang aplikasi Office.",
-                  "Word, PowerPoint, Excel, and CSV. Convert work documents without installing Office.",
-                )}
-                tools={officeTools}
-              />
-            ) : null}
-            {!filtering || imageTools.length > 0 ? (
-              <ToolGroup
-                title={t("Gambar", "Images")}
-                count={imageTools.length}
-                description={t(
-                  "Untuk foto formulir, katalog, dan kebutuhan cetak.",
-                  "For form photos, catalogs, and print-ready files.",
-                )}
-                tools={imageTools}
-              />
-            ) : null}
-            {!filtering || documentTools.length > 0 ? (
-              <ToolGroup
-                title={t("Karier & dokumen", "Career & documents")}
-                count={documentTools.length}
-                description={t(
-                  "Susun CV, faktur, dan tanda tangan digital tanpa mengatur tata letak dari nol.",
-                  "Build a resume, invoice, and digital signature without laying anything out from scratch.",
-                )}
-                tools={documentTools}
-              />
-            ) : null}
-            {!filtering || utilityTools.length > 0 ? (
-              <ToolGroup
-                title={t("Utilitas", "Utilities")}
-                count={utilityTools.length}
-                description={t(
-                  "Alat serba guna untuk teks, angka, kode, dan konversi.",
-                  "General-purpose tools for text, numbers, code, and conversions.",
-                )}
-                tools={utilityTools}
-              />
-            ) : null}
+
+            <div
+              className={
+                filtering
+                  ? "space-y-10 md:space-y-12"
+                  : "space-y-12 md:space-y-14"
+              }
+            >
+              {!filtering || pdfEditTools.length > 0 ? (
+                <ToolGroup
+                  id="grup-pdf"
+                  index="A"
+                  title="PDF"
+                  count={pdfEditTools.length + (showFeatured ? 1 : 0)}
+                  description={t(
+                    "Dari mengecilkan berkas lamaran sampai merapikan halaman hasil scan.",
+                    "From shrinking application packets to tidying scanned pages.",
+                  )}
+                  tools={pdfEditTools}
+                  subtitle={t("Ubah dan sunting", "Edit and organize")}
+                />
+              ) : null}
+              {!filtering || pdfConvertTools.length > 0 ? (
+                <ToolGroup
+                  id="grup-konversi"
+                  index="B"
+                  title={t("Konversi PDF", "PDF conversion")}
+                  count={pdfConvertTools.length}
+                  description={t(
+                    "Ubah isi PDF ke format lain, atau sebaliknya.",
+                    "Move PDF content into other formats, or back again.",
+                  )}
+                  tools={pdfConvertTools}
+                  layout="rows"
+                />
+              ) : null}
+              {!filtering || officeTools.length > 0 ? (
+                <ToolGroup
+                  id="grup-office"
+                  index="C"
+                  title="Office"
+                  count={officeTools.length}
+                  description={t(
+                    "Word, PowerPoint, Excel, dan CSV. Ubah dokumen kerja tanpa perlu memasang aplikasi Office.",
+                    "Word, PowerPoint, Excel, and CSV. Convert work documents without installing Office.",
+                  )}
+                  tools={officeTools}
+                />
+              ) : null}
+              {!filtering || imageTools.length > 0 ? (
+                <ToolGroup
+                  id="grup-gambar"
+                  index="D"
+                  title={t("Gambar", "Images")}
+                  count={imageTools.length}
+                  description={t(
+                    "Untuk foto formulir, katalog, dan kebutuhan cetak.",
+                    "For form photos, catalogs, and print-ready files.",
+                  )}
+                  tools={imageTools}
+                />
+              ) : null}
+              {!filtering || documentTools.length > 0 ? (
+                <ToolGroup
+                  id="grup-karier"
+                  index="E"
+                  title={t("Karier & dokumen", "Career & documents")}
+                  count={documentTools.length}
+                  description={t(
+                    "Susun CV, faktur, dan tanda tangan digital tanpa mengatur tata letak dari nol.",
+                    "Build a resume, invoice, and digital signature without laying anything out from scratch.",
+                  )}
+                  tools={documentTools}
+                  layout="lead"
+                />
+              ) : null}
+              {!filtering || utilityTools.length > 0 ? (
+                <ToolGroup
+                  id="grup-utilitas"
+                  index="F"
+                  title={t("Utilitas", "Utilities")}
+                  count={utilityTools.length}
+                  description={t(
+                    "Alat serba guna untuk teks, angka, kode, dan konversi.",
+                    "General-purpose tools for text, numbers, code, and conversions.",
+                  )}
+                  tools={utilityTools}
+                  layout="rows"
+                />
+              ) : null}
+            </div>
           </div>
         )}
       </section>
@@ -799,8 +1056,8 @@ export function HomePage() {
             </h2>
             <p className="mt-4 max-w-[42ch] text-sm leading-relaxed text-paper-700">
               {t(
-                "Yang tidak ada di sini bukan karena lupa. Fitur yang butuh mesin konversi berat belum masuk. Lebih baik jujur soal batas daripada menawarkan tombol yang tidak bekerja.",
-                "What is missing here is intentional. Features requiring heavy server conversion engines are left out. Being upfront about limits beats offering broken buttons.",
+                "Fitur yang membutuhkan mesin konversi berat belum masuk. Daftar di bawah menunjukkan apa yang sudah bisa dipakai dan apa yang belum.",
+                "Features that need heavy conversion engines are not included. The list below shows what works now and what does not.",
               )}
             </p>
           </div>
@@ -853,14 +1110,14 @@ export function HomePage() {
         </div>
       </section>
 
-      <section className="container-page py-14 md:py-20">
+      <section id="tanya" className="container-page py-14 md:py-20">
         <div className="grid gap-8 md:grid-cols-[0.8fr_1.2fr] md:gap-16">
           <div>
             <p className="kicker">{t("03 / Tanya", "03 / FAQ")}</p>
             <p className="mt-3 font-display text-[30px] leading-[1.05] tracking-tight text-paper-900 md:text-[36px]">
               {t(
-                "Jawaban singkat, tanpa syarat tersembunyi.",
-                "Short answers, with no hidden catches.",
+                "Jawaban singkat soal cara kerja dan batasnya.",
+                "Short answers about how it works and where it stops.",
               )}
             </p>
             <p className="mt-4 max-w-[36ch] text-sm leading-relaxed text-paper-600">

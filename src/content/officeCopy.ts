@@ -39,7 +39,7 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       },
       {
         question: "Kenapa hasilnya sedikit berbeda dari di Word?",
-        answer: "Utilo menyusun ulang halaman dengan font bawaan PDF. Ukuran, spasi, dan posisi tabel bisa bergeser tipis, tetapi isi teks tetap sama.",
+        answer: "Utilo menyusun ulang halaman dengan font bawaan PDF. Ukuran, spasi, dan posisi tabel bisa bergeser tipis, tetapi isi teks dipertahankan sebisa mungkin.",
       },
       {
         question: "Apakah file .doc bisa diubah?",
@@ -99,7 +99,7 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
     when: [
       {
         title: "Mengirim satu bab dari laporan",
-        text: "Ambil halaman tertentu tanpa perlu mengirim seluruh dokumen ke pihak lain.",
+        text: "Ambil halaman tertentu untuk dikirim tanpa menyertakan seluruh dokumen.",
       },
       {
         title: "Melampirkan halaman lampiran",
@@ -138,13 +138,13 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
   },
   "pptx-to-pdf": {
     intro: [
-      "Presentasi PowerPoint sering perlu dibagikan dalam bentuk PDF agar bisa dibuka tanpa PowerPoint dan tanpa perubahan tata letak. Utilo membaca setiap slide sesuai urutan, mengambil judul, poin, dan teks tabel, lalu menatanya menjadi halaman PDF.",
+      "Presentasi PowerPoint sering perlu dibagikan sebagai PDF agar bisa dibuka tanpa PowerPoint. Utilo membaca setiap slide sesuai urutan, mengambil judul, poin, dan teks tabel, lalu menatanya menjadi halaman PDF.",
       "Satu slide menjadi satu halaman. File .pptx asli tidak diubah.",
     ],
     when: [
       {
         title: "Membagikan materi presentasi",
-        text: "Kirim PDF yang ringan dan bisa dibuka siapa saja sebagai lampiran email atau chat.",
+        text: "Kirim PDF yang bisa dibuka siapa saja sebagai lampiran email atau chat.",
       },
       {
         title: "Mencetak handout",
@@ -176,7 +176,7 @@ export const OFFICE_TOOL_COPY: Record<OfficeToolId, ToolCopy> = {
       },
       {
         question: "Kenapa teksnya saja yang diubah?",
-        answer: "Agar proses tetap cepat tanpa mesin rendering berat. Teks tetap bisa dibaca dan dicari di PDF.",
+        answer: "Agar tidak perlu mesin rendering berat. Teks tetap bisa dibaca dan dicari di PDF.",
       },
     ],
   },
