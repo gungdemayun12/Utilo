@@ -46,6 +46,13 @@ export function Footer() {
               className={`inline-flex min-h-11 items-center rounded-control ${FOOTER_FOCUS}`}
               aria-label={t("Utilo, kembali ke beranda", "Utilo, back to home")}
             >
+              <img
+                src="/logo-u-paper.svg"
+                alt=""
+                width={40}
+                height={40}
+                className="mr-3 h-10 w-10 shrink-0"
+              />
               <span className="font-display text-[34px] leading-none text-spot-ink">
                 utilo
               </span>

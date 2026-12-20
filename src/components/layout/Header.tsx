@@ -45,6 +45,13 @@ export function Header() {
             aria-label={t("Utilo, kembali ke beranda", "Utilo, back to home")}
             className="inline-flex min-h-11 shrink-0 items-center rounded-control px-1 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-500"
           >
+            <img
+              src="/logo-u.svg"
+              alt=""
+              width={32}
+              height={32}
+              className="mr-2 h-8 w-8 shrink-0 rounded-[7px] ring-1 ring-paper-900/10"
+            />
             <span className="font-display text-[28px] leading-none tracking-tight text-paper-900 md:text-[30px]">
               utilo
             </span>

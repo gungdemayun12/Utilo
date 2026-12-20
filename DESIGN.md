@@ -11,7 +11,7 @@ Reading this as: an editorial workbench for everyday documents. Warm paper stock
 ## Identity
 
 - **Motif:** "Meja kerja editorial" — a printed document sheet with margin marks and a sample result stack. It explains what Utilo is (document tools) without illustration or stock art.
-- **Logo:** `utilo.` wordmark with the pine-green period. The period is the only brand mark; no extra icon.
+- **Logo:** a serif `U` monogram (Instrument Serif outline) reversed out of a deep-pine tile. It is the favicon and app icon, and sits beside the `utilo.` wordmark in the header and footer. The footer uses the paper-tile reverse so the mark holds on the deep band. The wordmark period stays pine.
 - **Voice:** plain Indonesian and English, practical, no marketing adjectives or privacy promises.
 - **Icons:** one Lucide-style stroke set for consistent weight at 16-20px, chosen per tool action (file, scissors, rotate, crop, hash, ruler). They label the tool, not decorate the page.
 - **Arrows:** only on forward navigation (quick-start cells, catalog rows, lead cards, primary "Mulai" actions). Secondary and destructive actions carry no arrow.

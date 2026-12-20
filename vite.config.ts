@@ -9,7 +9,16 @@ export default defineConfig({
     tailwindcss(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["favicon.svg", "icon-192.png", "icon-512.png"],
+      includeAssets: [
+        "favicon.ico",
+        "favicon.svg",
+        "favicon-32.png",
+        "apple-touch-icon.png",
+        "logo-u.svg",
+        "logo-u-paper.svg",
+        "icon-192.png",
+        "icon-512.png",
+      ],
       manifest: {
         name: "Utilo",
         short_name: "Utilo",
@@ -31,11 +40,13 @@ export default defineConfig({
             src: "/icon-192.png",
             sizes: "192x192",
             type: "image/png",
+            purpose: "any",
           },
           {
             src: "/icon-512.png",
             sizes: "512x512",
             type: "image/png",
+            purpose: "any",
           },
           {
             src: "/maskable-512.png",
